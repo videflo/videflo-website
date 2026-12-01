@@ -97,6 +97,6 @@ export function proxy(request: NextRequest) {
  */
 export const config = {
   matcher: [
-    "/((?!_next/|\\.well-known/apple-app-site-association|invite/|robots\\.txt|sitemap\\.xml|favicon\\.ico|icon\\.png|apple-icon\\.png).*)",
+    "/((?!_next/|\\.well-known/apple-app-site-association|\\.well-known/assetlinks\\.json|invite/|delete-account|robots\\.txt|sitemap\\.xml|favicon\\.ico|icon\\.png|apple-icon\\.png).*)",
   ],
 };

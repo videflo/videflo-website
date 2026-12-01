@@ -107,8 +107,8 @@ export const privacySections: readonly LegalSection[] = [
           </LI>
           <LI>
             <strong className="text-ink">You subscribe.</strong> {site.name} is
-            a paid app. The subscription is bought from Apple and includes{" "}
-            {site.name} Cloud storage.
+            a paid app. The subscription is bought from Apple on iPhone, or from
+            Google Play on Android, and includes {site.name} Cloud storage.
           </LI>
           <LI>
             <strong className="text-ink">You set up a Profile.</strong> A
@@ -215,8 +215,10 @@ export const privacySections: readonly LegalSection[] = [
           Cloud is on, it is also uploaded to and stored in {site.name} Cloud.
           The original files on your device are never modified. They are
           removed from your device when you choose{" "}
-          <strong className="text-ink">Remove from This iPhone</strong> for a
-          Tape that is already protected in {site.name} Cloud, and in two cases
+          <strong className="text-ink">Remove from This iPhone</strong> (on
+          Android, <strong className="text-ink">Remove from This Phone</strong>)
+          for a Tape that is already protected in {site.name} Cloud, and in two
+          cases
           involving Shared Tapes: a recording you add to a Shared Tape is
           removed from your device automatically once its upload to{" "}
           {site.name} Cloud is confirmed complete (a recording whose upload is
@@ -224,8 +226,9 @@ export const privacySections: readonly LegalSection[] = [
           Download to This iPhone are not removed this way), after which you can
           reach it only through {site.name} Cloud while you have access to the
           Tape; and when the owner of a Shared Tape uses Delete for Everyone,
-          its recordings are removed from {site.name} on every member’s device.
-          Videos you have exported to Apple Photos are never removed by{" "}
+          its recordings are removed from {site.name} on every member’s device,
+          on iPhone and on Android. Videos you have exported to Apple Photos,
+          or saved to your Android phone’s gallery, are never removed by{" "}
           {site.name}.
         </P>
         <P>
@@ -288,14 +291,30 @@ export const privacySections: readonly LegalSection[] = [
           If you allow notifications on your device, {site.name} registers the
           device token Apple assigns to your device, together with the app
           version and whether the app is a test or App Store build, so that it
-          can deliver push notifications through Apple. The text of a push
+          can deliver push notifications through Apple. {site.name} for Android
+          does not currently send push notifications and registers no device
+          token; its notifications appear inside the app. The text of a push
           notification is generic: it never contains a name, a Tape title, a
           username or a file name.
         </P>
 
         <H3>Subscription and purchase information</H3>
         <P>
-          Purchases are made through your Apple Account using Apple’s in-app
+          On Android, purchases are made through your Google Account using
+          Google Play’s billing system, and Google processes the payment. We do
+          not collect or store your card number, bank details or billing
+          address. To confirm the subscription and set your {site.name} Cloud
+          allowance, {site.name} sends the purchase token Google Play gives the
+          app to our servers, which ask Google Play about it directly, and
+          receives the product, its status, when it renews or expires, the
+          order identifier, and whether it is a test purchase. When a purchase
+          is made, Google Play also receives a one-way coded form of your{" "}
+          {site.name} account identifier, so that the purchase stays with your
+          account; it does not reveal the identifier itself.
+        </P>
+        <P>
+          On iPhone, 
+          purchases are made through your Apple Account using Apple’s in-app
           purchase system, and Apple processes the payment. We do not collect or
           store your card number, bank details or billing address. To confirm
           that your subscription is active and to set your {site.name} Cloud
@@ -369,7 +388,10 @@ export const privacySections: readonly LegalSection[] = [
           Choosing a cover photo, or choosing videos from your library to add to
           a new Tape, uses Apple’s own picker: iOS shows you your library and
           hands {site.name} only the items you tap. {site.name} does not see the
-          rest of your library, which is why no permission prompt appears.
+          rest of your library, which is why no permission prompt appears. On
+          Android, {site.name} uses Android’s own photo picker in the same way,
+          and saving a video to your gallery needs no permission on Android 10
+          and later (Android 9 asks for storage access when you first save).
         </P>
         <P>
           If you decline a permission, the related part of the app simply will
@@ -563,6 +585,16 @@ export const privacySections: readonly LegalSection[] = [
             and payment information is governed by Apple’s own privacy policy.
           </LI>
           <LI>
+            <strong className="text-ink">Google Play:</strong> distribution of{" "}
+            {site.name} for Android, and in-app purchases and subscription
+            billing on Android. Google’s handling of your Google Account and
+            payment information is governed by{" "}
+            <A href="https://policies.google.com/privacy">
+              Google’s own privacy policy
+            </A>
+            .
+          </LI>
+          <LI>
             <strong className="text-ink">Google:</strong> Sign in with Google,
             when you choose it. Google confirms who you are and shares the basic
             account information described under{" "}
@@ -585,7 +617,8 @@ export const privacySections: readonly LegalSection[] = [
           </LI>
           <LI>
             <strong className="text-ink">RevenueCat:</strong> subscription
-            infrastructure that records your App Store purchases against your{" "}
+            infrastructure that records your App Store and Google Play
+            purchases against your{" "}
             {site.name} account, so that your subscription and {site.name} Cloud
             allowance follow you to a new phone.
           </LI>
@@ -811,10 +844,15 @@ export const privacySections: readonly LegalSection[] = [
             app, or the Tapes inside it, is a separate step; and
           </LI>
           <LI>
-            your subscription is not cancelled, because it is held by Apple.
-            Cancel it in your Apple Account settings.
+            your subscription is not cancelled, because it is held by Apple or
+            by Google Play. Cancel it in your Apple Account settings, or in
+            the Google Play Store under Payments &amp; subscriptions.
           </LI>
         </UL>
+        <P>
+          You can also ask us to delete your account without using the app:
+          see <A href="/delete-account">Delete your account</A>.
+        </P>
         <P>
           When you use <strong className="text-ink">Delete Account</strong> and
           your account includes Sign in with Apple, {site.name} first asks Apple
@@ -892,11 +930,12 @@ export const privacySections: readonly LegalSection[] = [
           <LI>
             <strong className="text-ink">Permissions.</strong> Camera,
             microphone and Photos access can be granted or withdrawn at any time
-            in iOS Settings.
+            in iOS Settings, or on Android in Settings › Apps › {site.name}.
           </LI>
           <LI>
             <strong className="text-ink">Subscription.</strong> View, change or
-            cancel it in your Apple Account settings; see the{" "}
+            cancel it in your Apple Account settings, or on Android in the Google
+            Play Store under Payments &amp; subscriptions; see the{" "}
             <A href="/support">Support</A> page.
           </LI>
           <LI>
