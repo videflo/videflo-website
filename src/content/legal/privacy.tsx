@@ -840,11 +840,13 @@ export const privacySections: readonly LegalSection[] = [
             longer attributed to you;
           </LI>
           <LI>
-            when you delete your account in the app, the Tapes and recordings
-            stored in {site.name} on that device are deleted too, including any
-            not yet backed up; copies on any other device stay there until you
-            delete them or remove the app, and videos you exported to your photo
-            library or gallery are never deleted; and
+            when you delete your account in {site.name} for Android, or in{" "}
+            {site.name} 1.0.2 or later on iPhone, the Tapes and recordings stored
+            in {site.name} on that device are deleted too, including any not yet
+            backed up. Earlier iPhone versions (1.0.1 and before) leave them on
+            the iPhone. Copies on any other device stay there until you delete
+            them or remove the app, and videos you exported to your photo library
+            or gallery are never deleted; and
           </LI>
           <LI>
             your subscription is not cancelled, because it is held by Apple or

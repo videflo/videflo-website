@@ -59,12 +59,12 @@ export default function DeleteAccountPage() {
               recovery period.
             </LI>
             <LI>
-              When you delete your account in the app, everything {site.name}{" "}
-              keeps for it on that iPhone or Android phone: the Tapes and
-              recordings stored in the app, including any not yet backed up,
-              their covers and thumbnails, and your settings for the account.
-              Export anything you want to keep to your photo library or gallery
-              first.
+              When you delete your account in {site.name} for Android, or in{" "}
+              {site.name} 1.0.2 or later on iPhone, everything the app keeps for
+              it on that phone: the Tapes and recordings stored in the app,
+              including any not yet backed up, their covers and thumbnails, and
+              your settings for the account. Export anything you want to keep to
+              your photo library or gallery first.
             </LI>
           </UL>
 
@@ -84,8 +84,9 @@ export default function DeleteAccountPage() {
               deleted.
             </LI>
             <LI>
-              If you ask by email, or the account is also signed in on another
-              device, the copies stored in {site.name} on those devices stay
+              If you ask by email, if the account is also signed in on another
+              device, or if you delete it in an earlier iPhone version (1.0.1 or
+              before), the copies stored in {site.name} on those devices stay
               there until you delete them or remove the app.
             </LI>
           </UL>
