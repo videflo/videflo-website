@@ -840,8 +840,11 @@ export const privacySections: readonly LegalSection[] = [
             longer attributed to you;
           </LI>
           <LI>
-            videos already on your device are not deleted by this; deleting the
-            app, or the Tapes inside it, is a separate step; and
+            when you delete your account in the app, the Tapes and recordings
+            stored in {site.name} on that device are deleted too, including any
+            not yet backed up; copies on any other device stay there until you
+            delete them or remove the app, and videos you exported to your photo
+            library or gallery are never deleted; and
           </LI>
           <LI>
             your subscription is not cancelled, because it is held by Apple or

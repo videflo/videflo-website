@@ -58,6 +58,14 @@ export default function DeleteAccountPage() {
               other people added to it. This happens immediately, with no
               recovery period.
             </LI>
+            <LI>
+              When you delete your account in the app, everything {site.name}{" "}
+              keeps for it on that iPhone or Android phone: the Tapes and
+              recordings stored in the app, including any not yet backed up,
+              their covers and thumbnails, and your settings for the account.
+              Export anything you want to keep to your photo library or gallery
+              first.
+            </LI>
           </UL>
 
           <H3>What is kept</H3>
@@ -72,8 +80,13 @@ export default function DeleteAccountPage() {
               a device that missed the deletion.
             </LI>
             <LI>
-              Videos already on your devices, or saved to your photo library or
-              gallery, are not deleted.
+              Videos you exported to your photo library or gallery are never
+              deleted.
+            </LI>
+            <LI>
+              If you ask by email, or the account is also signed in on another
+              device, the copies stored in {site.name} on those devices stay
+              there until you delete them or remove the app.
             </LI>
           </UL>
           <P>
