@@ -1,11 +1,14 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "com.videflo.app",
       "sha256_cert_fingerprints": [
-        "AC:09:FD:DB:2C:60:8C:13:B9:7A:34:98:C3:AB:1F:D1:35:A3:D2:22:CA:C1:A4:E2:EC:6C:DB:04:9C:87:F8:7A"
+        "AC:09:FD:DB:2C:60:8C:13:B9:7A:34:98:C3:AB:1F:D1:35:A3:D2:22:CA:C1:A4:E2:EC:6C:DB:04:9C:87:F8:7A",
+        "C6:EB:00:28:A4:7B:6C:21:DA:70:FA:E7:CD:D5:D8:D4:0A:0A:52:F0:ED:B1:AC:51:BB:94:F5:CA:6D:F2:4D:63"
       ]
     }
   }
