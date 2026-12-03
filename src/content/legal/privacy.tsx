@@ -291,9 +291,12 @@ export const privacySections: readonly LegalSection[] = [
           If you allow notifications on your device, {site.name} registers the
           device token Apple assigns to your device, together with the app
           version and whether the app is a test or App Store build, so that it
-          can deliver push notifications through Apple. {site.name} for Android
-          does not currently send push notifications and registers no device
-          token; its notifications appear inside the app. The text of a push
+          can deliver push notifications through Apple. On Android, if you allow
+          notifications, {site.name} registers the registration token Firebase
+          Cloud Messaging assigns to the app on your device, together with the
+          app version, so that it can deliver push notifications through
+          Google. Signing out removes this device’s token, and deleting
+          your account removes all of them. The text of a push
           notification is generic: it never contains a name, a Tape title, a
           username or a file name.
         </P>
@@ -596,7 +599,8 @@ export const privacySections: readonly LegalSection[] = [
           </LI>
           <LI>
             <strong className="text-ink">Google:</strong> Sign in with Google,
-            when you choose it. Google confirms who you are and shares the basic
+            when you choose it, and push notification delivery on Android
+            (Firebase Cloud Messaging). Google confirms who you are and shares the basic
             account information described under{" "}
             <A href="/privacy#information-we-process">
               Information {site.name} processes
