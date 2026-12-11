@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Inter, Nunito } from "next/font/google";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SkipToContent } from "@/components/layout/SkipToContent";
@@ -23,14 +23,19 @@ const inter = Inter({
 });
 
 /*
-  The App Store gallery's headline face. Also self-hosted by `next/font`, so no
-  font request leaves the site. Only the axes the headlines use are loaded.
+  Titles match the app's new UI (owner, Dec 11, 2026): SF Pro Rounded, heavy,
+  as `vfPageTitle`, `vfFirstRunTitle` and Settings set them. Apple devices
+  render the real face through `ui-rounded` in `globals.css` and never use this
+  one; `preload: false` means they never download it either. Everywhere else
+  Nunito, the closest open rounded face, stands in. Self-hosted by `next/font`,
+  so no font request leaves the site.
 */
-const fraunces = Fraunces({
+const nunito = Nunito({
   subsets: ["latin"],
   display: "swap",
-  axes: ["SOFT", "opsz"],
-  variable: "--font-fraunces",
+  weight: ["600", "700", "800", "900"],
+  variable: "--font-rounded",
+  preload: false,
 });
 
 /*
@@ -138,7 +143,7 @@ export default function RootLayout({
     return (
       <html
         lang="en"
-        className={`${inter.variable} ${fraunces.variable} h-full antialiased`}
+        className={`${inter.variable} ${nunito.variable} h-full antialiased`}
       >
         <body className="bg-ink text-paper min-h-full">{children}</body>
       </html>
@@ -148,7 +153,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${fraunces.variable} h-full antialiased`}
+      className={`${inter.variable} ${nunito.variable} h-full antialiased`}
     >
       <body className="bg-paper flex min-h-full flex-col">
         <SkipToContent />

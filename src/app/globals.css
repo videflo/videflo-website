@@ -64,11 +64,14 @@
 
   /* ---- Type ---------------------------------------------------------- */
   /*
-    Headlines use Fraunces, the App Store gallery's face, self-hosted by
-    `next/font`. Body copy uses the system font first (SF on Apple devices, as in
-    the app), with Inter elsewhere.
+    Titles use the app's new UI title face (owner, Dec 11, 2026): SF Pro
+    Rounded on Apple devices through `ui-rounded`, Nunito (self-hosted by
+    `next/font`) elsewhere. Body copy uses the system font first (SF on Apple
+    devices, as in the app), with Inter elsewhere.
   */
-  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-display:
+    ui-rounded, "SF Pro Rounded", var(--font-rounded), -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-sans:
     -apple-system, BlinkMacSystemFont, var(--font-inter), "Segoe UI", Roboto,
     Helvetica, Arial, sans-serif;
@@ -139,12 +142,6 @@
     text-wrap: balance;
   }
 
-  /* The soft, warm cut of Fraunces used by the App Store headlines. */
-  .font-display {
-    font-variation-settings: "SOFT" 100;
-    font-optical-sizing: auto;
-  }
-
   /* Long emails / URLs in legal + support copy must never widen the page. */
   a[href^="mailto:"],
   a[href^="http"] {
@@ -188,4 +185,14 @@
 @utility grain-layer {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
   background-repeat: repeat;
+}
+
+/*
+  The app sets its big titles heavy (`.weight(.heavy)`, 800). A display title
+  the site marks bold takes that weight, so a headline reads as the app does.
+  Deliberately outside every `@layer`: Tailwind's `font-bold` utility lives in
+  the utilities layer, and only an unlayered rule outranks it.
+*/
+.font-display.font-bold {
+  font-weight: 800;
 }
