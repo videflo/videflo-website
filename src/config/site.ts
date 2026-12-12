@@ -91,7 +91,7 @@ export const appStore = {
    */
   badgeAlt: "Download Videflo on the App Store",
   /** Above the badge while the App Store is live. */
-  availableNowLabel: "Available now on the App Store",
+  availableNowLabel: "Available now on the App Store and Google Play",
   /** Beneath the download button while Android is still to come. */
   androidFollowNote: "Follow Videflo for Android launch updates.",
   /** Beneath the live Google Play button while iPhone is still to come. */
@@ -194,7 +194,8 @@ export function appStoreUrlFor(
 }
 
 export const googlePlay = {
-  url: null as string | null,
+  url: "https://play.google.com/store/apps/details?id=com.videflo.app" as
+    string | null,
   /** The live button's default label. */
   downloadLabel: "Get it on Google Play",
   /** Beneath the live App Store button while Android is still to come. */

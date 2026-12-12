@@ -143,7 +143,7 @@ export const gettingStartedArticles: readonly HelpArticle[] = [
       "get",
     ],
     overview: [
-      "Videflo is an iPhone app, and the App Store is the only place to get it for now. An Android version is coming later to Google Play. Installing it works exactly like any other app, and there's nothing special to set up first.",
+      "Videflo is a phone app: get it from the App Store on iPhone or from Google Play on Android. Installing it works exactly like any other app, and there's nothing special to set up first.",
     ],
     sections: [
       {
@@ -160,9 +160,9 @@ export const gettingStartedArticles: readonly HelpArticle[] = [
           },
           {
             kind: "note",
-            title: "iPhone only, for now",
+            title: "Phones only",
             text: [
-              "Videflo isn't available for iPad, Mac, Apple TV, or Android. It's built around holding a phone and filming, so an iPhone is the only thing it runs on today. It's available now on iPhone, and an Android version is coming later to Google Play.",
+              "Videflo isn't available for iPad, Mac, or Apple TV. It's built around holding a phone and filming, so it runs on iPhone (iOS 18 or later) and on Android phones (Android 9 or later, from Google Play).",
             ],
           },
         ],
@@ -263,9 +263,9 @@ export const gettingStartedArticles: readonly HelpArticle[] = [
         ],
       },
       {
-        question: "Will there be an Android version?",
+        question: "Is there an Android version?",
         answer: [
-          "Yes. Videflo is available now on iPhone, and an Android version is coming later to Google Play. There's no Android release date yet.",
+          "Yes. Videflo is on Google Play for Android 9 or later, as well as on the App Store for iPhone.",
         ],
       },
       {

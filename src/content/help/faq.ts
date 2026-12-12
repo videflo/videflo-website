@@ -133,7 +133,7 @@ export const helpFaq: readonly HelpFaqItem[] = [
   {
     question: "Is Videflo available on Android or iPad?",
     answer: [
-      "Not yet. Videflo is available now on iPhone and requires iOS 18 or later. An Android version is coming later to Google Play. There's no iPad or Mac version.",
+      "Android, yes: Videflo is on Google Play for Android 9 or later. On iPhone it's on the App Store and requires iOS 18 or later. There's no iPad or Mac version.",
     ],
     article: "download-videflo",
   },
