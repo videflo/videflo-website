@@ -402,8 +402,9 @@ export const termsSections: readonly LegalSection[] = [
             You may permanently delete a Shared Tape at any time with{" "}
             <strong className="text-ink">Delete for Everyone</strong>. Deletion takes
             effect immediately for every member, and members are not given
-            advance notice. You can recover the Tape from Recently Deleted for
-            30 days; after that it cannot be undone. It removes the Tape and every recording in it from{" "}
+            advance notice. Once Recently Deleted is available, you can recover
+            the Tape from it for 30 days, and after that it cannot be undone;
+            before then, the deletion cannot be undone. It removes the Tape and every recording in it from{" "}
             {site.name}, including recordings other members added, copies
             downloaded to or stored on members’ devices inside {site.name}, and
             recordings that had not finished uploading. Do not delete a Tape
@@ -499,8 +500,9 @@ export const termsSections: readonly LegalSection[] = [
             <strong className="text-ink">The owner uses Delete for Everyone.</strong>{" "}
             The Tape and every recording in it are deleted from {site.name} for
             every member, including copies on members’ phones inside{" "}
-            {site.name}. The owner can recover it for 30 days; after that it is
-            permanently deleted.
+            {site.name}. Once Recently Deleted is available, the owner can
+            recover it for 30 days, and after that it is permanently deleted;
+            before then, it is permanently deleted when the owner deletes it.
           </LI>
           <LI>
             <strong className="text-ink">The owner deletes their account.</strong>{" "}
@@ -621,8 +623,10 @@ export const termsSections: readonly LegalSection[] = [
         <P>
           Each account gets one free Collaborative Tape, once: the first
           Collaborative Tape you create on {site.name} Free. It stays a
-          Collaborative Tape. Deleting it does not give you another, although
-          you can recover the same Tape from Recently Deleted within 30 days.
+          Collaborative Tape. It is used up when that Tape is created, and
+          deleting the Tape, or its permanent deletion, does not give you
+          another. Once Recently Deleted is available, you can recover the same
+          Tape from it within 30 days, and recovering it does not use up another.
           When your free Collaborative Tape reaches 1 GB, uploads to it pause
           until there is room again, and recordings made in the meantime stay
           on the phones that made them.
@@ -1166,8 +1170,8 @@ export const termsSections: readonly LegalSection[] = [
           <strong className="text-ink">Delete Account</strong>, in the app’s
           Settings, permanently deletes your account and every Tape you own in{" "}
           {site.name} Cloud, including every Shared Tape you own and the
-          recordings other people contributed to it. This happens immediately,
-          there is no recovery period, and the members of those Shared Tapes
+          recordings other people contributed to it. This takes effect
+          immediately, there is no recovery period, and the members of those Shared Tapes
           lose access to them at once. Content waiting in Recently Deleted is
           deleted at the same time. Recordings from those Tapes already stored on members’ iPhones are preserved when their devices synchronize. Members can save them to Photos, keep them as personal Tapes, or delete them. Recordings that were kept only in {site.name} Cloud cannot be recovered. Recordings you added to somebody else’s
           Shared Tape

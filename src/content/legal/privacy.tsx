@@ -261,13 +261,16 @@ export const privacySections: readonly LegalSection[] = [
           {site.name}.
         </P>
         <P>
-          In {site.name} 1.0.2 for iPhone and 1.0.1 for Android, or later, when
-          you delete a recording or a Tape that was never backed up to{" "}
+          In {site.name} 1.0.2 for iPhone and 1.0.1 for Android, or later, once
+          Recently Deleted is available, when you delete a recording or a Tape
+          that was never backed up to{" "}
           {site.name} Cloud, {site.name} keeps its video on the device where you
           deleted it, in Recently Deleted, for 30 days so that you can recover
           it, and then removes it. It stays on that device only and is not
           uploaded while it is there. If the device is running low on storage,{" "}
-          {site.name} may remove these videos sooner, oldest first.
+          {site.name} may remove these videos sooner, oldest first. Before
+          Recently Deleted is available, such a video is removed from the
+          device when you delete it.
         </P>
         <P>
           Collections, the groups you organise Tapes into, and your app
@@ -499,9 +502,9 @@ export const privacySections: readonly LegalSection[] = [
             marketing;
           </LI>
           <LI>
-            keep Tapes and recordings you delete in Recently Deleted for 30
-            days, so that you can recover them, and then delete them
-            permanently;
+            once Recently Deleted is available, keep Tapes and recordings you
+            delete there for 30 days, so that you can recover them, and then
+            delete them permanently;
           </LI>
           <LI>
             make sure a Tape or recording that has been deleted stays deleted
@@ -842,11 +845,10 @@ export const privacySections: readonly LegalSection[] = [
             are kept for 30 days from the end of your paid access. After that
             they are no longer available and may be permanently deleted;{" "}
             {site.name} does not yet do this automatically, and we will tell you
-            before we begin. Deleting a Tape removes it from your device and
-            from your library straight away, and from every member’s view of a
-            Collaborative Tape. Its copies in {site.name} Cloud are kept for 30
-            days in Recently Deleted, described below, and are then permanently
-            deleted. When the owner deletes a Collaborative Tape with Delete for
+            before we begin. Deleting a Tape removes it from your library
+            when you delete it, and from every member’s view of a Collaborative
+            Tape. What happens to its copies in {site.name} Cloud is described
+            under Recently Deleted, below. When the owner deletes a Collaborative Tape with Delete for
             Everyone, it disappears for every member at once, including
             recordings other members added. Copies on members’ devices inside{" "}
             {site.name} are removed the next time each device connects to{" "}
@@ -857,19 +859,38 @@ export const privacySections: readonly LegalSection[] = [
             single recording, and a member can delete a recording they added,
             for everyone. On a personal Tape, deleting a single recording
             removes it from your device and from the Tape everywhere. In both
-            cases its copy in {site.name} Cloud is kept in Recently Deleted for
-            30 days. If you are offline, the recording disappears from the Tape
+            cases its copy in {site.name} Cloud is handled as described under
+            Recently Deleted, below. If you are offline, the recording disappears from the Tape
             immediately, and the deletion reaches {site.name} Cloud when your
             phone reconnects. {site.name} may temporarily retain the local file
             until the deletion is confirmed, then removes it.
           </LI>
           <LI>
             <strong className="text-ink">Recently Deleted.</strong> When you
-            delete a Tape or a recording, its copies in {site.name} Cloud are
-            kept for 30 days so that it can be recovered. In {site.name} 1.0.2
-            for iPhone and 1.0.1 for Android, or later, you can see these items
-            in Settings → Recently Deleted, recover them, or delete them
-            permanently straight away with Delete Now. Only the owner of a Tape
+            delete a Tape or a recording, it disappears from the app when you
+            delete it. Whether you can get it back depends on whether Recently
+            Deleted is available yet. We will make it available after the
+            latest version of {site.name} is on the App Store and Google Play,
+            and the app tells you before you confirm whether a deletion can be
+            undone.
+            <span className="mt-3 block">
+              <strong className="text-ink">Before Recently Deleted is
+              available,</strong> what you delete cannot be recovered. Its copies
+              in {site.name} Cloud are permanently deleted, and their files are
+              removed from our storage as described at the end of this section.
+              While we prepare Recently Deleted, there may be a short period in
+              which {site.name} Cloud keeps what you delete for up to 30 days
+              without your being able to see it. Anything kept this way appears
+              in Recently Deleted once it is available, if its 30 days have not
+              ended, and is otherwise permanently deleted when they end.
+            </span>
+            <span className="mt-3 block">
+              <strong className="text-ink">Once Recently Deleted is
+              available,</strong> when you delete a Tape or a recording, its copies
+              in {site.name} Cloud are kept for 30 days so that it can be
+              recovered. In {site.name} 1.0.2 for iPhone and 1.0.1 for Android,
+              or later, you can see these items in Settings → Recently Deleted,
+              recover them, or delete them permanently with Delete Now. Only the owner of a Tape
             can see and recover its deleted Tape or recordings there. That
             includes a recording a member deleted from the owner’s Collaborative
             Tape: it is kept for the owner for 30 days in the same way, and the
@@ -886,6 +907,7 @@ export const privacySections: readonly LegalSection[] = [
               Information {site.name} processes
             </A>
             .
+            </span>
             <span className="mt-3 block">
               You can recover an item from {site.name} Cloud if it fits your
             plan’s storage. If recovering it would take you over your allowance,
@@ -901,8 +923,8 @@ export const privacySections: readonly LegalSection[] = [
             {site.name} Cloud. Recently Deleted does not apply when you delete
             your account or when we delete information because you asked us to,
             and it will not apply if {site.name} begins deleting the Tapes you
-            did not keep after Premium ended. In those cases content is deleted
-            straight away, with no recovery period.
+            did not keep after Premium ended. In those cases there is no recovery period,
+            and content is permanently deleted as described below.
             </span>
           </LI>
           <LI>
@@ -964,10 +986,14 @@ export const privacySections: readonly LegalSection[] = [
         </UL>
         <P>
           When content is permanently deleted from {site.name} Cloud (at the
-          end of its 30 days in Recently Deleted, when you choose Delete Now, or
-          straight away in the cases where Recently Deleted does not apply), it
-          is removed from our storage by a scheduled process shortly
-          afterwards.
+          end of its 30 days in Recently Deleted, when you choose Delete Now,
+          when you delete it before Recently Deleted is available, or in the
+          cases where Recently Deleted does not apply), it can no longer be
+          recovered, and its files are removed from our storage by a background
+          process, usually within minutes. If that process cannot finish, it
+          tries again every hour until it does. The end of an item’s 30 days is
+          checked every hour, so it may be permanently deleted up to an hour
+          after its 30 days end.
         </P>
       </>
     ),
@@ -999,8 +1025,10 @@ export const privacySections: readonly LegalSection[] = [
           <LI>
             every Tape you own is deleted from {site.name} Cloud, together with
             all of its recordings, including every Shared Tape you own and the
-            recordings other people contributed to it. This happens immediately,
-            with no recovery period. Tapes and recordings you had already
+            recordings other people contributed to it. This takes effect
+            immediately, with no recovery period, and their files are then
+            removed from our storage as described under How long information is
+            kept. Tapes and recordings you had already
             deleted and that are waiting in Recently Deleted are permanently
             deleted at the same time, and so are the recordings waiting in
             Recently Deleted on the phone where you delete your account.
@@ -1079,10 +1107,11 @@ export const privacySections: readonly LegalSection[] = [
           </LI>
           <LI>
             <strong className="text-ink">Your content.</strong> Delete a
-            recording, a Tape or a Collection in the app; recover a deleted
-            Tape or recording from Settings → Recently Deleted within 30 days,
-            or delete it permanently there with Delete Now (in {site.name} 1.0.2
-            for iPhone and 1.0.1 for Android, or later); remove a Tape from your
+            recording, a Tape or a Collection in the app; once Recently Deleted
+            is available, recover a deleted Tape or recording from Settings →
+            Recently Deleted within 30 days, or delete it permanently there with
+            Delete Now (in {site.name} 1.0.2 for iPhone and 1.0.1 for Android,
+            or later); remove a Tape from your
             device or download it again; and export a copy to Photos whenever
             you want one.
           </LI>
