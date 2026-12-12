@@ -147,10 +147,10 @@ export const privacyArticles: readonly HelpArticle[] = [
             kind: "list",
             items: [
               "**Turn backup off** in Settings → Videflo Cloud → Backup Settings. New recordings then stay on your phone only.",
-              "**Delete a Tape**, and it's gone from your phone and Videflo Cloud. It's permanent, and Videflo asks you to confirm first.",
+              "**Delete a Tape**, and it's gone from your phone and Videflo Cloud, apart from 30 days in **Recently Deleted** so you can change your mind.",
               "**Remove people from a Tape you own, or leave one** you were invited to.",
               "**Change your name and picture** in Settings → Profile → Edit Profile.",
-              "**Delete your account** from the bottom of Settings. It removes your account, your Profile, your connections and every Tape you own from Videflo Cloud. Recordings you added to somebody else's Shared Tape stay in that Tape without your name.",
+              "**Delete your account** from the bottom of Settings. It removes your account, your Profile, your connections and every Tape you own from Videflo Cloud. Recordings you added to somebody else's Shared Tape stay in that Tape without your name. It also clears **Recently Deleted**.",
             ],
           },
         ],
@@ -189,7 +189,7 @@ export const privacyArticles: readonly HelpArticle[] = [
       {
         question: "How do I delete everything Videflo holds about me?",
         answer: [
-          "Export anything you want to keep to Photos, then use **Delete Account** at the bottom of Settings. That removes your account and every Tape you own from Videflo Cloud. Then delete the app to remove the recordings on your phone, and cancel the subscription in your Apple Account.",
+          "Export anything you want to keep to Photos, then use **Delete Account** at the bottom of Settings. That removes your account and every Tape you own from Videflo Cloud, and it also clears **Recently Deleted**. Then delete the app to remove the recordings on your phone, and cancel the subscription in your Apple Account.",
         ],
       },
     ],

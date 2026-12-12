@@ -61,7 +61,7 @@ export const subscriptionArticles: readonly HelpArticle[] = [
             kind: "list",
             items: [
               "Every account gets **one** free Collaborative Tape, once: the first Collaborative Tape you make on Videflo Free. It stays a Collaborative Tape.",
-              "It's used up when you create it, so deleting it doesn't give you another. Deleting is permanent.",
+              "Deleting it doesn't give you a new one. You can still recover the same Tape from **Recently Deleted** within 30 days.",
               "Everything in it counts toward its 1 GB, including recordings members add and its cover photo.",
               "When it's full, uploads to it pause. New recordings stay on the phones that made them, and members see **Uploads to this Tape are paused**.",
             ],
@@ -134,7 +134,7 @@ export const subscriptionArticles: readonly HelpArticle[] = [
                 title:
                   "**After the deadline**, the Tapes you didn't keep are no longer available from Videflo Cloud.",
                 detail:
-                  "Videflo doesn't delete them automatically yet, and we'll tell you before we start. When we do, that deletion will be permanent.",
+                  "Videflo doesn't delete them automatically yet, and we'll tell you before we start. When we do, they won't go to Recently Deleted first.",
               },
             ],
           },
@@ -208,7 +208,7 @@ export const subscriptionArticles: readonly HelpArticle[] = [
         question:
           "Can I get a second free Collaborative Tape if I delete mine?",
         answer: [
-          "No. Each account gets one, once. It's used up when you create it, so deleting it doesn't give you another.",
+          "No. Each account gets one, once. You can recover the same one from Recently Deleted within 30 days.",
         ],
       },
       {
@@ -222,7 +222,7 @@ export const subscriptionArticles: readonly HelpArticle[] = [
         ],
       },
       {
-        question: "Do recordings I delete count toward my 1 GB?",
+        question: "Does Recently Deleted count toward my 1 GB?",
         answer: ["No."],
       },
       {

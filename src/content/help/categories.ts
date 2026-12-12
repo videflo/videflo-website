@@ -29,7 +29,7 @@ export const helpCategories: readonly HelpCategory[] = [
     id: "tapes",
     title: "Tapes & Library",
     description:
-      "Naming, tidying, pinning, finding, and deleting the Tapes you've made.",
+      "Naming, tidying, pinning, finding, and recovering the Tapes you've made.",
   },
   {
     id: "collections",

@@ -806,7 +806,7 @@ export const recordingArticles: readonly HelpArticle[] = [
       {
         question: "Can Videflo recover a Tape I deleted on purpose?",
         answer: [
-          "No. Deleting a Tape is permanent, and Videflo asks you to confirm first. Export a Tape to Photos first if you might want it later. Recently Deleted is coming soon to Videflo 1.0.2 for iPhone and 1.0.1 for Android, or later.",
+          "You can, for 30 days. Open **Settings → Recently Deleted** and tap **Recover** (Videflo 1.0.2 for iPhone or 1.0.1 for Android, or later). After that it's gone for good, so export a Tape to Photos first if you might want it later.",
         ],
       },
       {

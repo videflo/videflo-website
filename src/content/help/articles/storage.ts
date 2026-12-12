@@ -278,7 +278,7 @@ export const storageArticles: readonly HelpArticle[] = [
               {
                 title: "Delete recordings you genuinely don't want.",
                 detail:
-                  "Open **Manage Recordings**, watch them, and remove what you don't need. Deleting is permanent, and Videflo asks you to confirm first.",
+                  "Open **Manage Recordings**, watch them, and remove what you don't need. Deleted recordings wait in **Recently Deleted** for 30 days.",
               },
               {
                 title: "Tidy up elsewhere on the phone.",
@@ -291,7 +291,7 @@ export const storageArticles: readonly HelpArticle[] = [
             kind: "warning",
             title: "Deleting a Tape removes it everywhere",
             text: [
-              "Delete Tape removes it from your phone and from Videflo Cloud together, and it's permanent. To free space on the phone, remove it from the phone instead.",
+              "Delete Tape removes it from your phone and from Videflo Cloud together, and it waits in **Recently Deleted** for 30 days. To free space on the phone, remove it from the phone instead.",
             ],
           },
         ],
@@ -308,7 +308,7 @@ export const storageArticles: readonly HelpArticle[] = [
             kind: "list",
             items: [
               "**Choose a larger capacity** in **Get More Storage**, or in **Manage Storage → Storage Options**. It's an upgrade to your existing subscription, priced by the store, and takes effect straight away.",
-              "**Delete Tapes you don't want**, which frees their space in Videflo Cloud as well as on the phone. Deleting is permanent, and Videflo asks you to confirm first.",
+              "**Delete Tapes you don't want**, which frees their space in Videflo Cloud as well as on the phone. Deleted Tapes stop counting straight away, even while they wait in **Recently Deleted**.",
               "**On a Shared Tape you own**, every member's recording counts against your allowance, so deleting a recording you don't want frees it for everyone.",
             ],
           },

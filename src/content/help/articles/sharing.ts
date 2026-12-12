@@ -92,7 +92,7 @@ export const sharingArticles: readonly HelpArticle[] = [
             items: [
               "**Each recording shows who filmed it.** Your name and picture sit beside yours; theirs beside theirs.",
               "**Renaming a recording is for the person who filmed it.** Nobody else can retitle your recording.",
-              "**You can delete the recordings you added, and the owner can delete any.** It's removed for everyone, permanently.",
+              "**You can delete the recordings you added, and the owner can delete any.** It's removed for everyone, and the owner can recover it from **Recently Deleted** for 30 days.",
               "**A card lights up** at the edge when somebody else has added to a Tape since you last opened it.",
             ],
           },
@@ -134,7 +134,7 @@ export const sharingArticles: readonly HelpArticle[] = [
               {
                 term: "Delete Tape",
                 description:
-                  "Deletes the Tape for everyone, including recordings other people added. Videflo says so before it does it. It's permanent.",
+                  "Deletes the Tape for everyone, including recordings other people added. Videflo says so before it does it. The owner can recover it for everyone from **Recently Deleted** for 30 days.",
               },
               {
                 term: "Storage",
@@ -155,7 +155,7 @@ export const sharingArticles: readonly HelpArticle[] = [
           },
           {
             kind: "text",
-            text: "If you'd rather a recording of yours didn't stay, delete it before you leave. Deleting is permanent.",
+            text: "If you'd rather a recording of yours didn't stay, delete it before you leave. The owner can still recover it for 30 days.",
           },
         ],
       },
@@ -173,7 +173,7 @@ export const sharingArticles: readonly HelpArticle[] = [
       },
       {
         mistake: "Deleting a Shared Tape to tidy your own library.",
-        fix: "That deletes it for everyone, permanently. If you don't want to see it any more and you're not the owner, **Leave Tape** instead. If you are the owner, export it first, or just leave it be.",
+        fix: "That deletes it for everyone (you can recover it for 30 days). If you don't want to see it any more and you're not the owner, **Leave Tape** instead. If you are the owner, export it first, or just leave it be.",
       },
     ],
     troubleshooting: [

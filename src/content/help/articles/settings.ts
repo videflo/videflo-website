@@ -121,6 +121,11 @@ export const settingsArticles: readonly HelpArticle[] = [
                 description:
                   "Your largest Tapes with **Free Up Space** to remove them from the phone, and **Storage Options** to change capacity.",
               },
+              {
+                term: "Recently Deleted",
+                description:
+                  "Tapes and recordings you deleted in the last 30 days. **Recover** them, or **Delete Now** to remove them for good. See **Recently Deleted**.",
+              },
             ],
           },
         ],
@@ -192,7 +197,7 @@ export const settingsArticles: readonly HelpArticle[] = [
         blocks: [
           {
             kind: "text",
-            text: "On its own at the very bottom, because it's the one thing here that can't be undone. It permanently deletes your Videflo account and every Tape you own in Videflo Cloud, and asks you to confirm first. See **Accounts, signing in, and signing out**.",
+            text: "On its own at the very bottom, because it's the one thing here that can't be undone. It permanently deletes your Videflo account and every Tape you own in Videflo Cloud, and asks you to confirm first. It also clears **Recently Deleted**. See **Accounts, signing in, and signing out**.",
           },
         ],
       },
