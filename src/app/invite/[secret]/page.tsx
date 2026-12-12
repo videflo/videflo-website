@@ -163,9 +163,16 @@ export default async function InvitePage() {
                   href={GOOGLE_PLAY_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="border-line-strong bg-card text-ink hover:bg-shell inline-flex h-12 items-center rounded-[0.55rem] border px-5 text-[0.9375rem] font-semibold transition-colors"
+                  className="focus-visible:outline-gold-mark block rounded-[0.55rem] outline-offset-4 focus-visible:outline-2"
                 >
-                  {googlePlay.downloadLabel}
+                  <Image
+                    src="/brand/google-play-badge.png"
+                    alt={googlePlay.badgeAlt}
+                    width={564}
+                    height={168}
+                    unoptimized
+                    className="block h-12 w-auto"
+                  />
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </li>

@@ -198,6 +198,8 @@ export const googlePlay = {
     string | null,
   /** The live button's default label. */
   downloadLabel: "Get it on Google Play",
+  /** Google's own badge artwork, beside Apple's (live listing only). */
+  badgeAlt: "Get Videflo on Google Play",
   /** Beneath the live App Store button while Android is still to come. */
   comingLaterNote: "Android coming later to Google Play.",
   /**

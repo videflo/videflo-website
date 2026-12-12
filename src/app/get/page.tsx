@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Container } from "@/components/ui/Container";
-import { buttonStyles } from "@/components/ui/buttonStyles";
 import { CampaignAppStoreLink } from "@/components/ui/CampaignAppStoreLink";
 import { SubscriptionRequired } from "@/components/ui/SubscriptionRequired";
 import { appScreens } from "@/components/visuals/appScreens";
@@ -81,7 +80,13 @@ const moments = [
   },
 ] as const;
 
-function AppStoreBadge({ className }: { className?: string }) {
+function AppStoreBadge({
+  className,
+  imageClassName = "h-12 sm:h-16",
+}: {
+  className?: string;
+  imageClassName?: string;
+}) {
   return (
     <CampaignAppStoreLink
       className={cn(
@@ -96,33 +101,62 @@ function AppStoreBadge({ className }: { className?: string }) {
         height={56}
         unoptimized
         priority
-        className="block h-16 w-auto"
+        className={cn("block w-auto", imageClassName)}
       />
     </CampaignAppStoreLink>
   );
 }
 
 /**
- * Google Play (owner, Dec 11, 2026): the Download link in a Tape invite text
- * comes here, so an Android phone needs a way to the live Play listing. The
- * site's own text button, as `StoreBadges` draws a live Play link, not Google's
- * badge artwork; the App Store badge stays the page's main call to action.
- * Only this page changes: the rest of the site still reads `googlePlay.url`.
+ * Google Play (owner, Dec 11, 2026): Google's own "Get it on Google Play"
+ * badge, beside and the same height as Apple's, now that the listing is live
+ * (Google's badge may only link to a live listing). The Download link in a
+ * Tape invite text comes here, so an Android phone needs its store too.
  */
-function GooglePlayLink({ className }: { className?: string }) {
+function GooglePlayBadge({
+  className,
+  imageClassName = "h-12 sm:h-16",
+}: {
+  className?: string;
+  imageClassName?: string;
+}) {
   return (
     <a
       href={GOOGLE_PLAY_URL}
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        "border-line bg-shell text-ink hover:bg-card inline-flex h-12 items-center rounded-[0.55rem] border px-5 text-[0.9375rem] font-semibold transition-colors",
+        "focus-visible:outline-gold-mark inline-block rounded-[0.55rem] outline-offset-4 focus-visible:outline-2",
         className,
       )}
     >
-      {googlePlay.downloadLabel}
+      <Image
+        src="/brand/google-play-badge.png"
+        alt={googlePlay.badgeAlt}
+        width={564}
+        height={168}
+        unoptimized
+        priority
+        className={cn("block w-auto", imageClassName)}
+      />
       <span className="sr-only"> (opens in a new tab)</span>
     </a>
+  );
+}
+
+/** Both stores, side by side, the same height. */
+function StoreBadgeRow({
+  className,
+  imageClassName,
+}: {
+  className?: string;
+  imageClassName?: string;
+}) {
+  return (
+    <div className={cn("flex flex-wrap items-center gap-3", className)}>
+      <AppStoreBadge imageClassName={imageClassName} />
+      <GooglePlayBadge imageClassName={imageClassName} />
+    </div>
   );
 }
 
@@ -170,9 +204,8 @@ export default function GetVidefloPage() {
               </p>
 
               <div className="mt-5 flex flex-col items-start gap-3 sm:mt-7">
-                <AppStoreBadge />
+                <StoreBadgeRow />
                 <SubscriptionRequired className="max-w-md" />
-                <GooglePlayLink />
               </div>
             </div>
 
@@ -227,16 +260,11 @@ export default function GetVidefloPage() {
           </ul>
 
           <div className="mt-10 flex flex-col items-center gap-4 text-center sm:mt-14">
-            <CampaignAppStoreLink
-              className={cn(
-                buttonStyles.primary,
-                "inline-flex h-14 items-center justify-center px-7 text-[0.9375rem]",
-              )}
-            >
-              {appStore.downloadLabel}
-            </CampaignAppStoreLink>
+            <StoreBadgeRow
+              className="justify-center"
+              imageClassName="h-12 sm:h-14"
+            />
             <SubscriptionRequired className="max-w-md" />
-            <GooglePlayLink />
           </div>
         </Container>
       </section>
