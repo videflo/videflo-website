@@ -262,13 +262,44 @@ export default function SupportPage() {
                 </P>
                 <H3>Refunds</H3>
                 <P>
-                  Because Apple bills for App Store purchases, refunds are
-                  handled by Apple under Apple&rsquo;s policies, so we
-                  aren&rsquo;t able to issue one ourselves. Use Apple&rsquo;s
-                  &ldquo;Report a Problem&rdquo; process or contact Apple
-                  Support. If something in {site.name} is broken, please tell us
-                  too at <Mail address={contact.supportEmail} /> so we can fix
-                  it.
+                  {site.name} doesn&rsquo;t process refunds in the app. If you
+                  subscribed on iPhone, request a refund through{" "}
+                  <a
+                    href="https://support.apple.com/en-us/118223"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-ink hover:text-ink-muted font-semibold underline decoration-1 underline-offset-4"
+                  >
+                    Apple
+                  </a>
+                  . If you subscribed on Android, request one through{" "}
+                  <a
+                    href="https://support.google.com/googleplay/answer/2479637"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-ink hover:text-ink-muted font-semibold underline decoration-1 underline-offset-4"
+                  >
+                    Google Play
+                  </a>
+                  .
+                </P>
+                <UL>
+                  <LI>
+                    <strong>iPhone:</strong> Apple bills for App Store
+                    purchases, so refunds are handled by Apple under
+                    Apple&rsquo;s policies. Use Apple&rsquo;s &ldquo;Report a
+                    Problem&rdquo; process or contact Apple Support.
+                  </LI>
+                  <LI>
+                    <strong>Android:</strong> Google Play bills for Play
+                    purchases, so refunds are handled by Google under Google
+                    Play&rsquo;s policies. Follow Google Play&rsquo;s refund
+                    help, linked above.
+                  </LI>
+                </UL>
+                <P>
+                  If something in {site.name} is broken, please tell us too at{" "}
+                  <Mail address={contact.supportEmail} /> so we can fix it.
                 </P>
               </article>
 

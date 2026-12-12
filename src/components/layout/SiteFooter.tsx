@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Wordmark } from "@/components/ui/Wordmark";
-import { contact, footerNav, site, socials } from "@/config/site";
+import { contact, footerNav, googlePlay, site, socials } from "@/config/site";
 import { FooterAppStoreLink } from "./FooterAppStoreLink";
 
 export function SiteFooter() {
@@ -39,8 +39,23 @@ export function SiteFooter() {
                 Videflo
               </h2>
               <ul className="mt-5 flex flex-col gap-3.5">
-                {/* A text link, not a second badge: Apple allows one per layout. */}
+                {/* Text links, not badges: Apple allows one App Store badge
+                    per layout, and the page's badges sit higher up. Google
+                    Play matches Apple's text link (owner, Dec 12, 2026). */}
                 <FooterAppStoreLink />
+                {googlePlay.url ? (
+                  <li>
+                    <a
+                      href={googlePlay.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-ink hover:text-ink-muted text-sm font-semibold transition-colors"
+                    >
+                      {googlePlay.downloadLabel}
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  </li>
+                ) : null}
                 {footerNav.map((item) => (
                   <li key={item.href}>
                     <Link
