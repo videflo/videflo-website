@@ -403,7 +403,7 @@ export const gettingStartedArticles: readonly HelpArticle[] = [
             text: [
               "It deletes your account and Profile, your Friends & Family connections, and every Tape you own from Videflo Cloud, including recordings other people added to your Shared Tapes.",
               "Recordings you added to somebody else's Shared Tape stay in that Tape, because it's their memory, but they're no longer attributed to you.",
-              "In Videflo 1.0.2 or later on iPhone, and in Videflo for Android, the Tapes and recordings stored in Videflo on this phone are deleted too, including any not yet backed up, and **Recently Deleted** is cleared. Videos you exported to Photos are never deleted. Your subscription is not cancelled either. That lives in your Apple Account.",
+              "In Videflo 1.0.2 or later on iPhone, and in Videflo for Android, the Tapes and recordings stored in Videflo on this phone are deleted too, including any not yet backed up. Videos you exported to Photos are never deleted. Your subscription is not cancelled either. That lives in your Apple Account.",
             ],
           },
           {
