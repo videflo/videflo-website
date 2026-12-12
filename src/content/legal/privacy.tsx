@@ -990,10 +990,8 @@ export const privacySections: readonly LegalSection[] = [
           when you delete it before Recently Deleted is available, or in the
           cases where Recently Deleted does not apply), it can no longer be
           recovered, and its files are removed from our storage by a background
-          process, usually within minutes. If that process cannot finish, it
-          tries again every hour until it does. The end of an item’s 30 days is
-          checked every hour, so it may be permanently deleted up to an hour
-          after its 30 days end.
+          process, usually within minutes. We check for expired items every
+          hour and retry file removal if it doesn’t finish.
         </P>
       </>
     ),
