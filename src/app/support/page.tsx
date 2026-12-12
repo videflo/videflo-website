@@ -489,9 +489,11 @@ export default function SupportPage() {
                     well, and export the Tapes you could not replace. And if
                     Premium ends, your Tapes stay on your phone and your account
                     moves to Videflo Free. In {site.name} Cloud you keep one
-                    Collaborative Tape; the others stay available for 30 days,
-                    so download or export them, or return to Premium before then
-                    to keep everything.
+                    Collaborative Tape. Your other cloud Tapes are kept until a
+                    save deadline: open Settings → {site.name} Cloud →{" "}
+                    <strong className="text-ink">Manage Storage</strong> to see
+                    your exact date, then download or export them, or return to
+                    Premium before then to keep everything.
                   </p>
                 </Callout>
               </article>

@@ -55,7 +55,7 @@ const showcases: readonly {
   },
   {
     title: "Preserve what matters.",
-    body: `Videflo Free keeps one Collaborative Tape, up to 1 GB, in Videflo Cloud. Premium backs up all your Tapes, starting with ${subscription.includedStorageLabel} of storage, billed monthly or, where offered, yearly.`,
+    body: `Videflo Free keeps one Collaborative Tape, up to 1 GB, in Videflo Cloud. Back up your personal Tapes with Premium, starting with ${subscription.includedStorageLabel} of cloud storage.`,
     screen: appScreens.cloud,
     panel: "bg-sky",
   },
