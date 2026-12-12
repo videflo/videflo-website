@@ -6,8 +6,9 @@ import { CampaignAppStoreLink } from "@/components/ui/CampaignAppStoreLink";
 import { SubscriptionRequired } from "@/components/ui/SubscriptionRequired";
 import { appScreens } from "@/components/visuals/appScreens";
 import { DeviceFrame } from "@/components/visuals/DeviceFrame";
+import { Wordmark } from "@/components/ui/Wordmark";
 import { TapeRibbon } from "@/components/visuals/TapeRibbon";
-import { appStore, site } from "@/config/site";
+import { appStore } from "@/config/site";
 import { pageMetadata } from "@/lib/metadata";
 import { cn } from "@/lib/cn";
 
@@ -147,9 +148,7 @@ export default function GetVidefloPage() {
                   priority
                   className="shadow-soft size-11 rounded-[0.8rem]"
                 />
-                <p className="text-ink font-sans text-lg leading-none font-semibold tracking-[-0.01em]">
-                  {site.name}
-                </p>
+                <Wordmark />
               </div>
 
               <h1 className="font-display text-display-xl text-ink mt-5 font-bold sm:mt-8">

@@ -27,7 +27,6 @@ const colors = {
   ink: "#222222",
   inkMuted: "#5f564e",
   gold: "#f4a340",
-  goldMark: "#c9974a",
 };
 
 const file = (path: string) => readFile(join(process.cwd(), path));
@@ -37,9 +36,10 @@ async function dataUri(path: string, type: string) {
 }
 
 export default async function OpenGraphImage() {
-  const [photo, icon, regular, semibold, bold] = await Promise.all([
+  const [photo, icon, wordmark, regular, semibold, bold] = await Promise.all([
     dataUri("public/images/onboarding/event-memory.jpg", "image/jpeg"),
     dataUri("public/brand/videflo-app-icon.png", "image/png"),
+    dataUri("public/brand/videflo-wordmark.svg", "image/svg+xml"),
     file("src/assets/fonts/Inter-Regular.ttf"),
     file("src/assets/fonts/Inter-SemiBold.ttf"),
     file("src/assets/fonts/Inter-Bold.ttf"),
@@ -104,17 +104,14 @@ export default async function OpenGraphImage() {
             height={60}
             style={{ width: 60, height: 60, borderRadius: 13 }}
           />
-          <div
-            style={{
-              display: "flex",
-              fontSize: 40,
-              fontWeight: 600,
-              letterSpacing: -0.5,
-            }}
-          >
-            <span>vide</span>
-            <span style={{ color: colors.goldMark }}>flo</span>
-          </div>
+          {/* The apps' W1 wordmark, the same vector art as the site header. */}
+          <img
+            src={wordmark}
+            alt="Videflo"
+            width={146}
+            height={34}
+            style={{ width: 146, height: 34 }}
+          />
         </div>
 
         <div
