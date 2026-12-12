@@ -552,7 +552,7 @@ export const troubleshootingArticles: readonly HelpArticle[] = [
       "plans won't load",
     ],
     overview: [
-      "Videflo checks with the App Store to see whether your subscription is active. When something looks wrong, it's almost always one of three things: the wrong Apple Account, a subscription that's lapsed, or a temporary problem reaching the App Store.",
+      "Videflo checks with the App Store to see whether your subscription is active. When something looks wrong, it's almost always one of three things: the wrong Apple Account, a subscription that's lapsed, or a temporary problem reaching the App Store. If Premium has lapsed, you're on Videflo Free and can still use the app.",
     ],
     sections: [
       {
@@ -642,7 +642,7 @@ export const troubleshootingArticles: readonly HelpArticle[] = [
         blocks: [
           {
             kind: "text",
-            text: "Yes. Your subscription is confirmed on the device, so recording, and watching or exporting any Tape that's on your phone, all work with no connection at all. Backup waits for a connection, a Tape marked In Videflo Cloud needs one to stream, and you need to be online to subscribe, to restore, or to sign in for the first time.",
+            text: "Yes. Recording, and watching or exporting any Tape that's on your phone, all work with no connection at all, on Videflo Free or Premium. Backup waits for a connection, a Tape marked In Videflo Cloud needs one to stream, and you need to be online to subscribe, to restore, or to sign in for the first time.",
           },
         ],
       },
@@ -653,7 +653,7 @@ export const troubleshootingArticles: readonly HelpArticle[] = [
     ],
     faqs: [
       {
-        question: "I lost access mid-month. Why?",
+        question: "Premium ended mid-month. Why?",
         answer: [
           "Usually a failed renewal. An expired card is the common cause. Apple will have emailed about it, and updating the payment method in your Apple Account restores things.",
         ],
@@ -661,7 +661,7 @@ export const troubleshootingArticles: readonly HelpArticle[] = [
       {
         question: "Do I lose my Tapes if my subscription lapses?",
         answer: [
-          "No. Your recordings stay on your phone, and Videflo doesn't currently remove content from Videflo Cloud because a subscription has lapsed. Subscribing again gives you access to them exactly as you left them.",
+          "Not the ones on your phone. In Videflo Cloud you keep one Collaborative Tape; the others stay available for 30 days after Premium ends, and then they're no longer available from Videflo Cloud. Subscribe again before the deadline to keep everything.",
         ],
       },
       {

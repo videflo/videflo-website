@@ -28,7 +28,8 @@ export const helpCategories: readonly HelpCategory[] = [
   {
     id: "tapes",
     title: "Tapes & Library",
-    description: "Naming, tidying, pinning, and finding the Tapes you've made.",
+    description:
+      "Naming, tidying, pinning, finding, and recovering the Tapes you've made.",
   },
   {
     id: "collections",
@@ -61,9 +62,9 @@ export const helpCategories: readonly HelpCategory[] = [
   },
   {
     id: "subscription",
-    title: "Subscription",
+    title: "Free & Premium",
     description:
-      "The plan, storage capacities, restoring a purchase, and cancelling, all through Apple.",
+      "Videflo Free, Premium, storage capacities, monthly or yearly billing, restoring a purchase, and cancelling.",
   },
   {
     id: "privacy",

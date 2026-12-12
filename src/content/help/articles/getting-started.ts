@@ -184,7 +184,7 @@ export const gettingStartedArticles: readonly HelpArticle[] = [
                 title:
                   "Tap **Get**, then confirm with Face ID, Touch ID, or your Apple Account password.",
                 detail:
-                  "Downloading the app is free. A subscription is needed to use it. See the Subscription articles.",
+                  "Downloading the app is free, and so is Videflo Free. Premium is a subscription. See **Videflo Free and Premium**.",
               },
               {
                 title:
@@ -213,9 +213,9 @@ export const gettingStartedArticles: readonly HelpArticle[] = [
                   "One tap and Face ID. This creates your Videflo account. See **Accounts, signing in, and signing out**.",
               },
               {
-                title: "The subscription screen appears.",
+                title: "Choose Videflo Free or Premium.",
                 detail:
-                  "Subscribe, or tap **Restore Purchases** if you've already paid on this Apple Account.",
+                  "Tap **Continue with Videflo Free**, or **See Premium plans** to subscribe. If you've already paid on this Apple Account, tap **Restore Purchases** on the Premium screen.",
               },
               {
                 title: "Set up your Profile.",
@@ -259,7 +259,7 @@ export const gettingStartedArticles: readonly HelpArticle[] = [
       {
         question: "Is Videflo free?",
         answer: [
-          "The app is free to download, and a subscription is required to use it. The subscription screen shows the current price in your own currency before you commit to anything.",
+          "Yes, with Videflo Free: record, import, watch and export personal Tapes on your phone, and have one Collaborative Tape with 1 GB in Videflo Cloud. Premium, a subscription billed monthly or, where offered, yearly, adds 50 GB of Videflo Cloud and backs up your personal Tapes. The store shows the price in your own currency before you commit to anything.",
         ],
       },
       {
@@ -335,7 +335,7 @@ export const gettingStartedArticles: readonly HelpArticle[] = [
             kind: "note",
             title: "The account is separate from the subscription",
             text: [
-              "Your Videflo account is who you are. Your subscription, bought from Apple, is what unlocks the app. Both use your Apple Account, and both come back on a new phone: the account when you sign in, the subscription when you tap **Restore Purchases**.",
+              "Your Videflo account is who you are. Premium, bought from Apple, is what adds Videflo Cloud backup and storage. Both use your Apple Account, and both come back on a new phone: the account when you sign in, the subscription when you tap **Restore Purchases**.",
             ],
           },
         ],
@@ -406,7 +406,7 @@ export const gettingStartedArticles: readonly HelpArticle[] = [
             text: [
               "It deletes your account and Profile, your Friends & Family connections, and every Tape you own from Videflo Cloud, including recordings other people added to your Shared Tapes.",
               "Recordings you added to somebody else's Shared Tape stay in that Tape, because it's their memory, but they're no longer attributed to you.",
-              "Videos already on this phone are not deleted by this. Your subscription is not cancelled either. That lives in your Apple Account.",
+              "In Videflo 1.0.2 or later on iPhone, and in Videflo for Android, the Tapes and recordings stored in Videflo on this phone are deleted too, including any not yet backed up, and **Recently Deleted** is cleared. Videos you exported to Photos are never deleted. Your subscription is not cancelled either. That lives in your Apple Account.",
             ],
           },
           {

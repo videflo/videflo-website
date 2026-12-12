@@ -806,7 +806,7 @@ export const recordingArticles: readonly HelpArticle[] = [
       {
         question: "Can Videflo recover a Tape I deleted on purpose?",
         answer: [
-          "No. Deleting a Tape removes it from your phone and from Videflo Cloud in one step, permanently. Export a Tape to Photos first if you might want it back.",
+          "You can, for 30 days. Open **Settings → Recently Deleted** and tap **Recover** (Videflo 1.0.2 for iPhone or 1.0.1 for Android, or later). After that it's gone for good, so export a Tape to Photos first if you might want it later.",
         ],
       },
       {

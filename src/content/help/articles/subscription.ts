@@ -2,10 +2,256 @@ import type { HelpArticle } from "../types";
 
 export const subscriptionArticles: readonly HelpArticle[] = [
   {
-    slug: "subscription-plans",
-    title: "The subscription, storage capacities, and what's included",
+    slug: "free-and-premium",
+    title: "Videflo Free and Premium, and what happens when Premium ends",
     description:
-      "One monthly subscription with Videflo Cloud included, three storage sizes, and how billing works through the App Store.",
+      "What you get for free, what Premium adds, and what happens to your Tapes if Premium ends.",
+    category: "subscription",
+    keywords: [
+      "free",
+      "free plan",
+      "premium",
+      "upgrade",
+      "downgrade",
+      "lapse",
+      "expired",
+      "cancelled",
+      "refund",
+      "keep tape",
+      "free tape",
+      "1 gb",
+      "50 gb",
+      "deadline",
+      "guest",
+      "yearly",
+      "annual",
+    ],
+    overview: [
+      "Videflo has two plans. **Videflo Free** costs nothing. **Premium** is a subscription that backs up your personal Tapes to Videflo Cloud and gives you more room.",
+      "Your phone's copies are yours on either plan. Nothing on your phone is ever removed because of your plan.",
+    ],
+    sections: [
+      {
+        id: "free",
+        heading: "Videflo Free",
+        blocks: [
+          {
+            kind: "list",
+            items: [
+              "**Record, continue and import** personal Tapes. They're kept on your phone.",
+              "**Watch and export** any Tape on your phone to Photos.",
+              "**One Collaborative Tape**, with up to **1 GB** in Videflo Cloud, including its cover. Invite family, and everyone can add to it.",
+              "**Join other people's Tapes** when they invite you, watch them, and add your own recordings.",
+            ],
+          },
+          {
+            kind: "warning",
+            title: "Personal Tapes on Free live only on your phone",
+            text: [
+              "They aren't backed up to Videflo Cloud. If the phone is lost or replaced, or you delete the app, they go with it. Export the ones that matter to Photos, and keep your phone backup switched on.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "free-collaborative-tape",
+        heading: "Your free Collaborative Tape",
+        blocks: [
+          {
+            kind: "list",
+            items: [
+              "Every account gets **one** free Collaborative Tape, once: the first Collaborative Tape you make on Videflo Free. It stays a Collaborative Tape.",
+              "Deleting it doesn't give you a new one. You can still recover the same Tape from **Recently Deleted** within 30 days.",
+              "Everything in it counts toward its 1 GB, including recordings members add and its cover photo.",
+              "When it's full, uploads to it pause. New recordings stay on the phones that made them, and members see **Uploads to this Tape are paused**.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "joining",
+        heading: "Joining someone else's Tape",
+        blocks: [
+          {
+            kind: "text",
+            text: "You don't need Premium to be a guest. With an invitation you can join, watch, and add recordings on Videflo Free. Joining doesn't use up your own free Collaborative Tape.",
+          },
+          {
+            kind: "text",
+            text: "Your recordings count against the owner's storage, not yours. If the owner's uploads are paused, your new recordings stay on your phone and say **Uploads to this Tape are paused**.",
+          },
+        ],
+      },
+      {
+        id: "premium",
+        heading: "Premium",
+        blocks: [
+          {
+            kind: "list",
+            items: [
+              "**50 GB** of Videflo Cloud, with **100 GB** and **250 GB** available in **Get More Storage**.",
+              "**Automatic backup** of your personal Tapes, so they survive a lost or replaced phone.",
+              "**More Collaborative Tapes**, as many as your storage holds.",
+            ],
+          },
+          {
+            kind: "text",
+            text: "Premium is a subscription, bought from Apple on iPhone or from Google Play on Android. Each storage size can be billed monthly or, where it's offered, yearly; the storage and features are the same, and only the billing period differs. It renews automatically until you cancel, and you cancel in the store, not in Videflo.",
+          },
+        ],
+      },
+      {
+        id: "premium-ends",
+        heading: "What happens when Premium ends",
+        blocks: [
+          {
+            kind: "text",
+            text: "Whether it expired, you cancelled, or it was refunded, your account moves to Videflo Free. You can keep using Videflo.",
+          },
+          {
+            kind: "steps",
+            steps: [
+              {
+                title: "**Your phone is untouched.**",
+                detail:
+                  "Every Tape on your phone stays, and you can keep recording, watching and exporting.",
+              },
+              {
+                title: "**You keep one Collaborative Tape** in Videflo Cloud.",
+                detail:
+                  "Up to 1 GB including its cover. Choose it with **Choose Tape to Keep**.",
+              },
+              {
+                title: "**Your other cloud Tapes get 30 days.**",
+                detail:
+                  "Personal and Collaborative, they stay available to play, download and export for 30 days from the day Premium ended. Videflo shows the exact deadline. During those 30 days, new uploads and new invitations to your Tapes are paused.",
+              },
+              {
+                title:
+                  "**We remind you** 7 days and 1 day before the deadline.",
+              },
+              {
+                title:
+                  "**After the deadline**, the Tapes you didn't keep are no longer available from Videflo Cloud.",
+                detail:
+                  "Videflo doesn't delete them automatically yet, and we'll tell you before we start. When we do, they won't go to Recently Deleted first.",
+              },
+            ],
+          },
+          {
+            kind: "warning",
+            title: "Tapes that live only in Videflo Cloud",
+            text: [
+              "If you removed a Tape from your phone, its only copy is in Videflo Cloud. Download it to your phone, or export it to Photos, before the deadline.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "no-choice",
+        heading: "If you don't choose",
+        blocks: [
+          {
+            kind: "text",
+            text: "Videflo keeps your most recently updated Collaborative Tape that fits within 1 GB. If none of them fits, none is kept.",
+          },
+        ],
+      },
+      {
+        id: "members",
+        heading: "The people on your Tapes",
+        blocks: [
+          {
+            kind: "text",
+            text: "Members can keep watching your Collaborative Tapes until your deadline. After it, a Tape you didn't keep is no longer available to them, including recordings they added that were only in Videflo Cloud. If they'd like a copy, tell them before the deadline so they can export their recordings.",
+          },
+        ],
+      },
+      {
+        id: "changing-your-mind",
+        heading: "Changing your mind",
+        blocks: [
+          {
+            kind: "text",
+            text: "Subscribe to Premium again before the deadline and you keep everything, exactly as it was.",
+          },
+        ],
+      },
+      {
+        id: "ended-before",
+        heading: "If Premium ended before Videflo Free arrived",
+        blocks: [
+          {
+            kind: "text",
+            text: "If your Premium had already ended before Videflo Free became available, your 30 days started on the day it became available, not on the day your Premium ended. Update Videflo to choose the Tape you keep.",
+          },
+        ],
+      },
+    ],
+    tips: [
+      "Choose your kept Tape early rather than leaving it to the deadline.",
+      "Use **Manage Storage** to see how big each Tape is before you choose.",
+      "Export anything you'd hate to lose to Photos. A copy in Photos is never touched by Videflo.",
+    ],
+    faqs: [
+      {
+        question: "Is Videflo Free a trial?",
+        answer: ["No. It's a plan in its own right."],
+      },
+      {
+        question: "Do the people I invite need Premium?",
+        answer: [
+          "No. They can join and add recordings on Videflo Free. Their recordings count against your storage.",
+        ],
+      },
+      {
+        question:
+          "Can I get a second free Collaborative Tape if I delete mine?",
+        answer: [
+          "No. Each account gets one, once. You can recover the same one from Recently Deleted within 30 days.",
+        ],
+      },
+      {
+        question: "Will Videflo delete the videos on my phone if Premium ends?",
+        answer: ["No. Never."],
+      },
+      {
+        question: "What if none of my Collaborative Tapes fits in 1 GB?",
+        answer: [
+          "None is kept. Download or export what you want before the deadline.",
+        ],
+      },
+      {
+        question: "Does Recently Deleted count toward my 1 GB?",
+        answer: ["No."],
+      },
+      {
+        question:
+          "Why does my recording say “Uploads to this Tape are paused”?",
+        answer: [
+          "The Tape's owner is out of storage, or is in the 30 days after their Premium ended. Your recording is safe on your phone.",
+        ],
+      },
+      {
+        question: "Is yearly billing a different plan?",
+        answer: [
+          "No. It's the same Premium at the same storage size, paid once a year instead of every month. If the store doesn't show a yearly option, it isn't available there yet.",
+        ],
+      },
+      {
+        question:
+          "I have an older version of Videflo and it asks me to subscribe.",
+        answer: ["Update Videflo to use Videflo Free."],
+      },
+    ],
+    related: ["subscription-plans", "recently-deleted", "shared-tapes"],
+  },
+
+  {
+    slug: "subscription-plans",
+    title: "Premium, storage capacities, and what's included",
+    description:
+      "Videflo Premium: Videflo Cloud included, three storage sizes, monthly or yearly billing, and how billing works through the App Store or Google Play.",
     category: "subscription",
     keywords: [
       "price",
@@ -23,8 +269,8 @@ export const subscriptionArticles: readonly HelpArticle[] = [
       "250 gb",
     ],
     overview: [
-      "Videflo is a subscription app. Downloading it is free, and one subscription unlocks everything: the camcorder, the library, Shared Tapes, exporting, and Videflo Cloud with **50 GB** of storage included.",
-      "There is one plan, billed monthly. The only choice you make is how much Videflo Cloud you'd like: 50 GB comes with the subscription, and 100 GB or 250 GB are available as an upgrade to it. Everything about the payment itself is handled by Apple, through the same Apple Account you use for any other App Store purchase.",
+      "Videflo has a free plan and a paid one. **Videflo Free** gives you the camcorder, your library, exporting and one Collaborative Tape. **Premium** adds Videflo Cloud backup for your personal Tapes, with **50 GB** of storage included, and more Collaborative Tapes. See **Videflo Free and Premium**.",
+      "With Premium, you choose how much Videflo Cloud you'd like: 50 GB, or 100 GB or 250 GB as an upgrade, and whether to pay monthly or, where it's offered, yearly. The storage and features are the same either way; only the billing period differs. Everything about the payment itself is handled by Apple on iPhone or Google Play on Android.",
     ],
     sections: [
       {
@@ -33,11 +279,11 @@ export const subscriptionArticles: readonly HelpArticle[] = [
         blocks: [
           {
             kind: "text",
-            text: "All of it. There's no free tier and no locked features. Unlimited Tapes, recordings and Collections at every quality, playback, cover photos, Shared Tapes, exporting to Photos, and automatic backup to Videflo Cloud. One subscription, the whole app.",
+            text: "Everything Videflo Free has, plus automatic backup of your personal Tapes to Videflo Cloud, so they survive a lost or replaced phone and play on your other devices, 50 GB of storage, and as many Collaborative Tapes as your storage holds.",
           },
           {
             kind: "text",
-            text: "Storage is part of the subscription, because Videflo Cloud is where your Tapes are protected. The base subscription includes 50 GB; if you fill it, a larger capacity is a tap away.",
+            text: "Storage is part of Premium, because Videflo Cloud is where your Tapes are protected. The base plan includes 50 GB; if you fill it, a larger capacity is a tap away in **Get More Storage**.",
           },
         ],
       },
@@ -51,7 +297,7 @@ export const subscriptionArticles: readonly HelpArticle[] = [
               {
                 term: "50 GB",
                 description:
-                  "Included with the subscription. Plenty for most families' everyday Tapes at Standard quality.",
+                  "Included with Premium. Plenty for most families' everyday Tapes at Standard quality.",
               },
               {
                 term: "100 GB",
@@ -67,13 +313,13 @@ export const subscriptionArticles: readonly HelpArticle[] = [
           },
           {
             kind: "text",
-            text: "Change capacity in **Settings → Videflo Cloud → Manage Storage → Storage Options**. Moving up takes effect straight away, and Apple prorates what you've already paid. Moving down takes effect at your next renewal, and until then you keep the room you paid for.",
+            text: "Move up in **Get More Storage**, or in **Settings → Videflo Cloud → Manage Storage → Storage Options**. Moving up takes effect straight away, and the store credits what's left of your current plan. **Change Plan**, in **Settings → Videflo Plan**, switches between monthly and yearly billing or moves you to a smaller plan; those changes start at your next renewal, and until then you keep the room you paid for.",
           },
           {
             kind: "note",
             title: "Prices are always shown before you buy",
             text: [
-              "In the United States the subscription is $9.99 a month; the App Store shows every price in your own currency, and the larger capacities are priced on the subscription screen. Apple sets the local price, so it varies by country.",
+              "In the United States the 50 GB plan is $9.99 a month. The App Store or Google Play shows every price, monthly and yearly, in your own currency before you buy, and the store sets the local price, so it varies by country.",
               "Videflo never shows an estimated or placeholder price. If the subscription can't be loaded from the App Store, it tells you so rather than guessing.",
             ],
           },
@@ -86,8 +332,8 @@ export const subscriptionArticles: readonly HelpArticle[] = [
           {
             kind: "list",
             items: [
-              "**Apple takes the payment**, using whatever payment method your Apple Account uses. We never see your card details.",
-              "**It renews automatically** every month until you cancel, which you do in your Apple Account rather than in Videflo.",
+              "**Apple or Google takes the payment**, using whatever payment method your Apple Account or Google Account uses. We never see your card details.",
+              "**It renews automatically** every month, or every year on yearly billing, until you cancel, which you do in your Apple Account or in Google Play rather than in Videflo.",
               "**Receipts come from Apple**, by email and in your Apple Account purchase history.",
               "**Changing capacity is a change, not a second subscription**, so you can never end up paying for two.",
             ],
@@ -100,7 +346,7 @@ export const subscriptionArticles: readonly HelpArticle[] = [
         blocks: [
           {
             kind: "text",
-            text: "The owner. Every recording in a Tape counts against the allowance of the person who created it, including recordings other members add. Recordings you add to somebody else's Tape don't use your allowance at all.",
+            text: "The owner. Every recording in a Tape counts against the allowance of the person who created it, including recordings other members add. That's true whether the members use Free or Premium. Recordings you add to somebody else's Tape don't use your allowance at all.",
           },
         ],
       },
@@ -119,35 +365,36 @@ export const subscriptionArticles: readonly HelpArticle[] = [
       },
       {
         question: "Is there a yearly plan?",
-        answer: ["Not today. Videflo is billed monthly."],
+        answer: [
+          "Yes, where it's offered. Premium can be billed yearly at every storage size, with the same storage and features as monthly. If the store doesn't show a yearly option, it isn't available there yet.",
+        ],
       },
       {
         question: "What happens to my Tapes if my subscription ends?",
         answer: [
-          "Nothing is deleted when it ends. Your recordings stay on your phone, and Videflo doesn't currently remove content from Videflo Cloud because a subscription has lapsed.",
-          "You'll need an active subscription to open the app, and subscribing again restores access to everything exactly as it was. If Videflo ever sets retention rules for accounts that stay lapsed, we'll give notice first, as the Terms describe.",
+          "Your account moves to Videflo Free, and nothing on your phone is touched. You keep one Collaborative Tape. Your other Tapes in Videflo Cloud stay available for 30 days. After that they're no longer available from Videflo Cloud. See **Videflo Free and Premium**.",
         ],
       },
       {
         question: "Can I buy Videflo outright instead of subscribing?",
         answer: [
-          "There's no one-off purchase option today. The subscription is how Videflo is offered.",
+          "There's no one-off purchase option today. Videflo Free costs nothing, and Premium is a subscription.",
         ],
       },
       {
         question: "Is there a family plan?",
         answer: [
-          "Videflo's subscription isn't set up for Family Sharing today, so it applies to the Apple Account that bought it. Each person on a Shared Tape has their own account and subscription; the Tape's storage comes out of the owner's allowance.",
+          "Videflo's subscription isn't set up for Family Sharing today, so it applies to the account that bought it. Each person on a Collaborative Tape has their own account, and Videflo Free is enough to join; the Tape's storage comes out of the owner's allowance.",
         ],
       },
       {
-        question: "Why is Videflo a subscription?",
+        question: "Why is Premium a subscription?",
         answer: [
           "Videflo is made by a very small team and has no advertising, no data to sell, and nobody's attention to resell. The subscription pays for the app being built and kept working, and for the storage that keeps your memories safe.",
         ],
       },
     ],
-    related: ["manage-subscription", "restore-purchases", "videflo-cloud"],
+    related: ["free-and-premium", "manage-subscription", "restore-purchases"],
   },
 
   {
@@ -169,8 +416,8 @@ export const subscriptionArticles: readonly HelpArticle[] = [
       "downgrade",
     ],
     overview: [
-      "Subscriptions are managed in your Apple Account, not inside Videflo. Apple takes the payment, so Apple holds the controls, including cancelling and refunds.",
-      "Videflo's Settings screen has a **Manage Subscription** link, under **Videflo Plan**, that takes you straight there. Changing storage capacity is the one thing you do inside Videflo, in **Manage Storage**.",
+      "Subscriptions are managed in your Apple Account, not inside Videflo. Apple takes the payment, so Apple holds the controls, including cancelling and refunds. On Android, the same controls are in the Google Play Store under **Payments & subscriptions**.",
+      "Videflo's Settings screen has a **Manage Subscription** link, under **Videflo Plan**, that takes you straight there. Changing storage, or switching between monthly and yearly billing, is done inside Videflo, in **Get More Storage** and **Change Plan**.",
     ],
     sections: [
       {
@@ -219,9 +466,9 @@ export const subscriptionArticles: readonly HelpArticle[] = [
           {
             kind: "list",
             items: [
-              "Cancelling stops the **next** renewal. You keep access until the end of the period you've already paid for.",
-              "Your Tapes are not deleted. They stay on your phone, and Videflo doesn't currently remove content from Videflo Cloud because a subscription has ended.",
-              "Subscribing again later restores access to everything, exactly as you left it.",
+              "Cancelling stops the **next** renewal. You keep Premium until the end of the period you've already paid for.",
+              "When Premium ends, your account moves to Videflo Free. Your phone's copies are never touched.",
+              "You keep one Collaborative Tape. Download or export the rest within 30 days, or subscribe again before the deadline to keep everything.",
             ],
           },
           {
@@ -245,7 +492,8 @@ export const subscriptionArticles: readonly HelpArticle[] = [
           {
             kind: "list",
             items: [
-              "**Moving up** takes effect straight away. Apple prorates the difference for the rest of the current month.",
+              "**Moving up** takes effect straight away. The store credits what's left of your current plan.",
+              "**Switching between monthly and yearly** at the same size is in **Change Plan**, and starts at your next renewal.",
               "**Moving down** takes effect at your next renewal. Until then you keep the allowance you've paid for, and Videflo shows the change as scheduled.",
               "If you'll be using more than the smaller capacity holds, Videflo keeps everything and gives you 30 days after the change to free space or move back up. Nothing is deleted on its own.",
             ],
@@ -287,7 +535,7 @@ export const subscriptionArticles: readonly HelpArticle[] = [
     tips: [
       "Cancel a day or two before the renewal date rather than on it. Apple charges for the next period slightly in advance.",
       "Check when it renews in that same Subscriptions screen. It's shown right under the plan.",
-      "If you're cancelling for good and want your memories outside Videflo, export the Tapes you care about to Photos first. Nothing is deleted when you cancel, but you won't be able to open the app to export later.",
+      "If you're cancelling for good and want your memories outside Videflo, export the Tapes you care about to Photos first. You'll still be able to open Videflo after Premium ends, but Tapes in Videflo Cloud that you don't keep are only available for 30 days.",
     ],
     pitfalls: [
       {
@@ -325,7 +573,7 @@ export const subscriptionArticles: readonly HelpArticle[] = [
       {
         question: "Will I lose my Tapes if I cancel?",
         answer: [
-          "No. Your recordings stay on your phone, and Videflo doesn't currently remove content from Videflo Cloud because a subscription has ended. You'll need a subscription to use the app, and resubscribing brings everything back exactly as it was.",
+          "Not the ones on your phone. In Videflo Cloud you keep one Collaborative Tape; the others stay available for 30 days after Premium ends, and then they're no longer available from Videflo Cloud. Subscribe again before the deadline to keep everything.",
         ],
       },
       {

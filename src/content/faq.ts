@@ -7,9 +7,9 @@
  * structured data.
  *
  * ACCURACY RULE: every answer must describe the app as it actually behaves
- * (Videflo 1.0). Nothing here may promise iPad, web playback, a free trial, a
- * yearly plan, or Family Sharing — none of those exist. Android may be named
- * only as coming later to Google Play, never with a date.
+ * (Videflo 1.0.2 for iPhone / 1.0.1 for Android: Videflo Free and Premium,
+ * Premium billed monthly or, where offered, yearly). Nothing here may promise
+ * iPad, web playback, a free trial, or Family Sharing — none of those exist.
  */
 export type FaqItem = {
   question: string;
@@ -41,6 +41,13 @@ export const faq: readonly FaqItem[] = [
     link: { href: "/support#account", label: "Accounts and signing in" },
   },
   {
+    question: "Is there a free version?",
+    answer: [
+      "Yes. Videflo Free lets you record, import, watch and export Tapes on your phone, and have one Collaborative Tape with 1 GB in Videflo Cloud. Premium adds 50 GB of Videflo Cloud and backs up your personal Tapes, billed monthly or, where offered, yearly.",
+    ],
+    link: { href: "/help/free-and-premium", label: "Videflo Free and Premium" },
+  },
+  {
     question: "Where are my Tapes stored?",
     answer: [
       "On your phone first, inside Videflo’s own storage. While Back Up to Videflo Cloud is on (it is on by default), every recording is also copied to Videflo Cloud, so a Tape survives a lost or replaced phone. Your original files on the phone are never changed.",
@@ -53,7 +60,7 @@ export const faq: readonly FaqItem[] = [
   {
     question: "Does Videflo back up my videos to the cloud?",
     answer: [
-      "Yes. Videflo Cloud is included with your subscription, and backup is automatic. A recording is protected once its upload has finished; until then it exists only on your phone, so it is still worth keeping a phone backup switched on as well.",
+      "With Premium, yes: Videflo Cloud is included and backup is automatic. With Videflo Free, your one Collaborative Tape is in Videflo Cloud and personal Tapes stay on your phone. A recording is protected once its upload has finished; until then it exists only on your phone, so it is still worth keeping a phone backup switched on as well.",
       "Once a Tape is fully protected you can remove its files from your phone to free space and it will play by streaming. You can download it again whenever you like.",
     ],
     link: {
@@ -87,7 +94,7 @@ export const faq: readonly FaqItem[] = [
     question: "How do I cancel my subscription?",
     answer: [
       "Subscriptions are billed and managed by Apple, not inside Videflo. On your iPhone, open the Settings app, tap your name at the top, then Subscriptions, and select Videflo.",
-      "Cancelling stops the next renewal; you keep access until the end of the period you have already paid for. Nothing is deleted when you cancel. Your Tapes stay on your phone, and Videflo does not currently remove content from Videflo Cloud because a subscription has ended. If the option is somewhere else on your version of iOS, Apple Support has the current steps.",
+      "Cancelling stops the next renewal; you keep access until the end of the period you have already paid for. When Premium ends, your account moves to Videflo Free. Your Tapes stay on your phone. In Videflo Cloud you keep one Collaborative Tape, and the others stay available for 30 days, after which they are no longer available from Videflo Cloud. If the option is somewhere else on your version of iOS, Apple Support has the current steps.",
     ],
     link: {
       href: "https://support.apple.com",

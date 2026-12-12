@@ -100,12 +100,12 @@ export const settingsArticles: readonly HelpArticle[] = [
               {
                 term: "Status",
                 description:
-                  "Whether Videflo Cloud is active for your account.",
+                  "Your plan, Videflo Free or Premium, and whether Videflo Cloud is active for it.",
               },
               {
                 term: "Storage",
                 description:
-                  "How much of your allowance is used, for example **12.4 GB of 50 GB**.",
+                  "How much of your allowance is used, for example **12.4 GB of 50 GB**, or **0.3 GB of 1 GB** on Videflo Free.",
               },
               {
                 term: "Last Backup",
@@ -121,6 +121,11 @@ export const settingsArticles: readonly HelpArticle[] = [
                 description:
                   "Your largest Tapes with **Free Up Space** to remove them from the phone, and **Storage Options** to change capacity.",
               },
+              {
+                term: "Recently Deleted",
+                description:
+                  "Tapes and recordings you deleted in the last 30 days. **Recover** them, or **Delete Now** to remove them for good. See **Recently Deleted**.",
+              },
             ],
           },
         ],
@@ -135,7 +140,7 @@ export const settingsArticles: readonly HelpArticle[] = [
               {
                 term: "Videflo Plan",
                 description:
-                  "Shows whether your subscription is active. It only says so when the App Store has actually confirmed it. Videflo never guesses.",
+                  "Shows your plan, Videflo Free or Premium. It only shows Premium when the App Store or Google Play has actually confirmed it. Videflo never guesses. For a Premium plan the App Store bills, **Change Plan** switches between monthly and yearly billing or to a smaller plan.",
               },
               {
                 term: "Manage Subscription",
@@ -192,7 +197,7 @@ export const settingsArticles: readonly HelpArticle[] = [
         blocks: [
           {
             kind: "text",
-            text: "On its own at the very bottom, because it's the one thing here that can't be undone. It permanently deletes your Videflo account and every Tape you own in Videflo Cloud, and asks you to confirm first. See **Accounts, signing in, and signing out**.",
+            text: "On its own at the very bottom, because it's the one thing here that can't be undone. It permanently deletes your Videflo account and every Tape you own in Videflo Cloud, and asks you to confirm first. It also clears **Recently Deleted**. See **Accounts, signing in, and signing out**.",
           },
         ],
       },
@@ -336,7 +341,7 @@ export const settingsArticles: readonly HelpArticle[] = [
     faqs: [
       {
         question: "Do I have to pay for updates?",
-        answer: ["No. Updates are included with your subscription."],
+        answer: ["No. Updates are free, on Videflo Free and on Premium."],
       },
       {
         question: "Where can I see what changed?",

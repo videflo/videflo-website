@@ -5,7 +5,7 @@ export const tapeArticles: readonly HelpArticle[] = [
     slug: "managing-your-tapes",
     title: "Renaming, deleting, and tidying your Tapes",
     description:
-      "The Tape menu, what each action does, and which ones can't be undone.",
+      "The Tape menu, what each action does, and how to get a deleted Tape back.",
     category: "tapes",
     keywords: [
       "rename",
@@ -21,7 +21,7 @@ export const tapeArticles: readonly HelpArticle[] = [
     ],
     overview: [
       "Everything you can do to a Tape lives in one menu. Press and hold a Tape, on Home, in the Tapes tab, or inside a Collection, and it appears.",
-      "One of those actions permanently deletes video, from your phone and from Videflo Cloud together. It's marked clearly here, and the app asks you to confirm it.",
+      "One of those actions deletes the Tape everywhere. You can still recover it from **Recently Deleted** for 30 days. It's marked clearly here, and the app asks you to confirm it.",
     ],
     sections: [
       {
@@ -73,7 +73,7 @@ export const tapeArticles: readonly HelpArticle[] = [
               {
                 term: "Delete Tape",
                 description:
-                  "Permanently removes the Tape and all its video, from your phone and from Videflo Cloud. On a Tape somebody shared with you, this row is **Leave Tape** instead.",
+                  "Removes the Tape and all its video from your phone and Videflo Cloud. It waits in **Recently Deleted** for 30 days in case you change your mind. On a Tape somebody shared with you, this row is **Leave Tape** instead.",
               },
             ],
           },
@@ -103,9 +103,10 @@ export const tapeArticles: readonly HelpArticle[] = [
         blocks: [
           {
             kind: "warning",
-            title: "This cannot be undone, anywhere",
+            title: "You have 30 days to change your mind",
             text: [
-              "Deleting a Tape deletes every recording inside it from your phone **and** from Videflo Cloud, in one step. There's no bin to fish it out of, and on a Shared Tape it disappears for every member, including recordings they added.",
+              "Deleting a Tape removes every recording inside it from your phone **and** from Videflo Cloud, in one step. On a Collaborative Tape it disappears for every member, including recordings they added.",
+              "It waits in **Settings → Recently Deleted** for 30 days, where you can recover it with Videflo 1.0.2 for iPhone or 1.0.1 for Android, or later. After that, or after **Delete Now**, it's gone for good.",
               "If there's any chance you'll want it, export it first. That leaves a copy in your Photos library that survives the deletion.",
             ],
           },
@@ -158,9 +159,8 @@ export const tapeArticles: readonly HelpArticle[] = [
         fix: "**Remove from This iPhone** frees the same space and keeps the Tape safe in Videflo Cloud. Delete is for memories you genuinely don't want.",
       },
       {
-        mistake:
-          "Assuming a deleted Tape is in the Photos app's Recently Deleted.",
-        fix: "It isn't. Videflo's recordings never lived in Photos unless you exported them. Recently Deleted only holds things that were in your photo library.",
+        mistake: "Looking for a deleted Tape in the Photos app.",
+        fix: "Videflo has its own **Recently Deleted**, in Videflo's Settings. The Photos app's one only holds things that were in your photo library.",
       },
     ],
     troubleshooting: [
@@ -182,7 +182,7 @@ export const tapeArticles: readonly HelpArticle[] = [
       {
         question: "Can I undo deleting a Tape?",
         answer: [
-          "No. Deletion is permanent and removes the copy in Videflo Cloud as well. The only way back is a copy you exported to Photos, or a phone backup made before the deletion.",
+          "Yes, for 30 days. Open **Settings → Recently Deleted** and tap **Recover** (Videflo 1.0.2 for iPhone or 1.0.1 for Android, or later). After 30 days, or after **Delete Now**, it can't be undone.",
         ],
       },
       {
@@ -199,7 +199,12 @@ export const tapeArticles: readonly HelpArticle[] = [
         ],
       },
     ],
-    related: ["manage-recordings", "collections", "videflo-cloud"],
+    related: [
+      "recently-deleted",
+      "manage-recordings",
+      "collections",
+      "videflo-cloud",
+    ],
   },
 
   {
@@ -270,7 +275,7 @@ export const tapeArticles: readonly HelpArticle[] = [
               {
                 term: "Delete",
                 description:
-                  "Removes that recording from the Tape and deletes its video from your phone. Permanent. See the note below for what happens to the copy in Videflo Cloud.",
+                  "Removes that recording from the Tape on every device, and from Videflo Cloud. The Tape's owner can recover it from **Recently Deleted** for 30 days.",
               },
             ],
           },
@@ -278,8 +283,8 @@ export const tapeArticles: readonly HelpArticle[] = [
             kind: "note",
             title: "Deleting one recording, and Videflo Cloud",
             text: [
-              "On a **personal** Tape, deleting a recording removes it from this phone. Its copy in Videflo Cloud isn't removed today. It still counts toward your allowance, and it would be rebuilt if the Tape came back to a new phone. To remove a memory everywhere, delete the whole Tape.",
-              "On a **Shared** Tape, only the owner can delete a recording, and doing so removes it from Videflo Cloud for everyone, including a recording somebody else added. Renaming stays with the person who filmed it.",
+              "Deleting a recording removes it from the Tape everywhere: this phone, your other phones, and Videflo Cloud. It stops counting toward your storage straight away.",
+              "On a **Collaborative** Tape, the owner can delete any recording, and you can delete the ones you added. Either way it goes to the owner's **Recently Deleted** for 30 days, not yours. Renaming stays with the person who filmed it.",
             ],
           },
         ],
@@ -296,7 +301,8 @@ export const tapeArticles: readonly HelpArticle[] = [
               },
               {
                 title: "Confirm.",
-                detail: "Videflo asks once, because it can't be undone.",
+                detail:
+                  "Videflo asks once. If you change your mind, it's in **Recently Deleted** for 30 days.",
               },
               {
                 title: "The Tape closes the gap by itself.",
@@ -328,7 +334,7 @@ export const tapeArticles: readonly HelpArticle[] = [
       {
         mistake:
           "Deleting several recordings to free up space without checking what they were.",
-        fix: "Play each one first. Deleted footage is gone for good. If space is the problem, **Remove from This iPhone** on the whole Tape frees far more without deleting anything.",
+        fix: "Play each one first. Deleted footage can be recovered for 30 days, then it's gone for good. If space is the problem, **Remove from This iPhone** on the whole Tape frees far more without deleting anything.",
       },
       {
         mistake:
@@ -362,7 +368,7 @@ export const tapeArticles: readonly HelpArticle[] = [
       {
         question: "Does deleting a recording free up space straight away?",
         answer: [
-          "On your phone, yes. The video file is removed at that point. On a personal Tape the copy in Videflo Cloud stays until you delete the Tape, so your allowance doesn't change; on a Shared Tape an owner's delete frees the cloud copy too.",
+          "Yes. On your phone the video file is removed at that point, and in Videflo Cloud the recording stops counting toward your storage straight away. If you recover it, it counts again.",
         ],
       },
       {
@@ -374,6 +380,7 @@ export const tapeArticles: readonly HelpArticle[] = [
     ],
     related: [
       "managing-your-tapes",
+      "recently-deleted",
       "export-a-single-recording",
       "storage-space",
     ],
@@ -600,5 +607,185 @@ export const tapeArticles: readonly HelpArticle[] = [
       },
     ],
     related: ["managing-your-tapes", "collections", "finding-your-way-around"],
+  },
+  {
+    slug: "recently-deleted",
+    title: "Recently Deleted: getting back a Tape or recording you deleted",
+    description:
+      "Deleted Tapes and recordings wait 30 days before they're gone for good. Here's how to bring one back.",
+    category: "tapes",
+    keywords: [
+      "undo",
+      "undelete",
+      "recover",
+      "restore deleted",
+      "deleted by mistake",
+      "bin",
+      "trash",
+      "delete now",
+    ],
+    overview: [
+      "When you delete a Tape or a recording, Videflo doesn't remove it for good straight away. It keeps it in **Settings → Recently Deleted** for 30 days, so you can change your mind.",
+      "Each item has its own 30 days, counted from when it was deleted. After that it's deleted permanently.",
+      "Recently Deleted is in Videflo 1.0.2 for iPhone and 1.0.1 for Android, or later. If you don't see it in Settings, update Videflo.",
+    ],
+    sections: [
+      {
+        id: "recover",
+        heading: "Getting something back",
+        blocks: [
+          {
+            kind: "steps",
+            steps: [
+              { title: "Open **Settings → Recently Deleted**." },
+              {
+                title: "Find the Tape or recording.",
+                detail: "Each one shows how many days it has left.",
+              },
+              {
+                title: "Tap **Recover**.",
+                detail:
+                  "It goes back where it was. A recovered recording returns to its Tape in its place.",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: "delete-now",
+        heading: "Deleting something for good, now",
+        blocks: [
+          {
+            kind: "text",
+            text: "Tap **Delete Now** on an item to remove it permanently straight away instead of waiting 30 days. Videflo asks you to confirm, because this one can't be undone.",
+          },
+        ],
+      },
+      {
+        id: "who",
+        heading: "Who can recover",
+        blocks: [
+          {
+            kind: "list",
+            items: [
+              "**Only the Tape's owner.** Recently Deleted shows the Tapes you own and the recordings from them.",
+              "**On your Collaborative Tape**, if a member deletes a recording they added, it goes to your Recently Deleted, not theirs. Videflo tells them that when they delete it.",
+              "**When you recover a Collaborative Tape**, it comes back for the people who had joined it.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "on-this-phone",
+        heading: "Items on this phone",
+        blocks: [
+          {
+            kind: "text",
+            text: "A recording that was never backed up to Videflo Cloud is kept only on the phone where you deleted it. Recently Deleted marks it **On This iPhone** (on Android, **On this phone**). It isn't uploaded while it waits.",
+          },
+          {
+            kind: "warning",
+            title: "It may go sooner",
+            text: [
+              "If that phone gets low on storage, Videflo may remove these recordings before their 30 days are up, oldest first. If one matters, recover it now.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "storage",
+        heading: "Storage",
+        blocks: [
+          {
+            kind: "text",
+            text: "Deleted items stop counting toward your Videflo Cloud storage straight away. Recovering one counts it again, so it can only come back if it fits your plan's storage. If it doesn't, make room first, then recover it. If it doesn't fit, you can still **Save a Copy** to Photos while it waits.",
+          },
+          {
+            kind: "text",
+            text: "Recovering something doesn't change its 30 days, or any deadline after Premium ends. On Videflo Free, once that deadline has passed, items from Tapes you didn't keep can no longer be recovered or saved.",
+          },
+        ],
+      },
+      {
+        id: "not-kept",
+        heading: "What isn't kept in Recently Deleted",
+        blocks: [
+          {
+            kind: "list",
+            items: [
+              "**Deleting your account.** Everything goes straight away, including what's in Recently Deleted, in Videflo Cloud and on the phone where you delete the account.",
+              "**Things we delete because you asked us to.** They're removed straight away.",
+              "**Tapes you didn't keep after Premium ended.** If Videflo starts deleting them from Videflo Cloud after your deadline, they won't come here first. See **Videflo Free and Premium**.",
+            ],
+          },
+        ],
+      },
+    ],
+    tips: [
+      "Delete Now is for things you're sure about. Otherwise, let the 30 days run.",
+      "Recently Deleted isn't a place to store things. Recover what you want to keep.",
+      "Videflo's Recently Deleted is separate from the Photos app's. Videos you exported to Photos are never affected by deleting a Tape in Videflo.",
+    ],
+    pitfalls: [
+      {
+        mistake:
+          "Waiting until the last day to recover something marked On This iPhone.",
+        fix: "Recover it now. It can go sooner if the phone runs low on space.",
+      },
+      {
+        mistake: "Using Delete Now to free space in Videflo Cloud.",
+        fix: "There's no need. Deleted items already stop counting toward Videflo Cloud. To free space on the phone, use **Remove from This iPhone** on a backed-up Tape.",
+      },
+    ],
+    troubleshooting: [
+      {
+        problem: "I can't find a recording a member deleted.",
+        solutions: [
+          "Only the Tape's owner sees it. Ask the owner to recover it.",
+        ],
+      },
+      {
+        problem: "Recover didn't work.",
+        solutions: [
+          "Check you're online.",
+          "If it's a Videflo Cloud item, it may not fit your plan's storage. Free some space, then try again, or use **Save a Copy**.",
+        ],
+      },
+      {
+        problem: "Something I deleted isn't there.",
+        solutions: [
+          "Check it's been less than 30 days.",
+          "Recordings marked On This iPhone may have gone sooner because the phone was low on space, and they only appear on the phone where you deleted them.",
+          "Make sure you have Videflo 1.0.2 for iPhone or 1.0.1 for Android, or later.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How long do I have?",
+        answer: [
+          "30 days from when you deleted it. Each item counts its own 30 days.",
+        ],
+      },
+      {
+        question: "Does Recently Deleted use my storage?",
+        answer: ["No. Deleted items stop counting straight away."],
+      },
+      {
+        question: "Can a member recover a recording they deleted from my Tape?",
+        answer: ["No. It's kept for you, the owner."],
+      },
+      {
+        question: "Is it really gone after Delete Now?",
+        answer: [
+          "Yes. It's removed from Videflo Cloud and can't be brought back.",
+        ],
+      },
+      {
+        question: "What if I delete my account?",
+        answer: ["Recently Deleted is cleared too. Nothing waits 30 days."],
+      },
+    ],
+    related: ["managing-your-tapes", "manage-recordings", "free-and-premium"],
   },
 ] as const;

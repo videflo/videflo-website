@@ -15,6 +15,14 @@
  *  per-member "Allow Full Tape Download and Export" permission, and member
  *  deletion of their own recordings. Not yet approved or published.
  *
+ *  REVISION (December 2026, Videflo 1.0.2 for iPhone / 1.0.1 for Android):
+ *  Videflo Free and Premium (new section `plans`), Premium billed monthly or
+ *  yearly (same storage and features per size), When Premium ends (replaces
+ *  "If your subscription ends"; automatic deletion after the 30 days is OFF
+ *  and the text says so), Recently Deleted (30 days), Collaborative Tape
+ *  terminology, and Google Play alongside the App Store for billing,
+ *  cancellation, refunds and restoring. No prices are printed here.
+ *
  *  This is a drafting starting point, not legal advice, and it has not been
  *  reviewed by a lawyer. Before publication:
  *
@@ -113,24 +121,34 @@ export const termsSections: readonly LegalSection[] = [
           library.
         </P>
         <P>
-          With a {site.name} account and an active subscription, {site.name}{" "}
-          also protects your recordings in {site.name} Cloud, plays them back
-          from {site.name} Cloud on any device you sign in to, and lets you
-          share a Tape with people you invite so that they can add their own
-          recordings to it.
+          With {site.name} Free, you can also have one Collaborative Tape in{" "}
+          {site.name} Cloud. With Premium, a paid subscription, {site.name} also
+          protects your personal Tapes in {site.name} Cloud, plays them back
+          from {site.name} Cloud on any device you sign in to, and lets you have
+          more Collaborative Tapes. On either plan, you can share a Tape with
+          people you invite so that they can add their own recordings to it.
+          See <A href="/terms#plans">{site.name} Free and Premium</A>.
         </P>
         <P>
-          {site.name} is an iPhone app. It does not currently offer an iPad,
-          Mac, web or Android version, and nothing in these Terms should be read
-          as a commitment to build one.
+          In the app, a Tape you share is called a{" "}
+          <strong className="text-ink">Collaborative Tape</strong>. Earlier
+          versions of {site.name}, and parts of these Terms, call it a{" "}
+          <strong className="text-ink">Shared Tape</strong>. Both names mean the
+          same thing.
         </P>
         <P>
-          {site.name} is currently offered through the Apple App Store in{" "}
-          {formatList(availability.launchMarkets)}. We expect to add more
-          countries over time. Pricing, currency, and the languages the app is
-          offered in vary by region and can change. Being able to download{" "}
-          {site.name} in your country is not a representation that it complies
-          with any local requirement beyond those Apple applies, and you are
+          {site.name} is an app for iPhone and for Android phones. It does not
+          currently offer an iPad, Mac or web version, and nothing in these
+          Terms should be read as a commitment to build one.
+        </P>
+        <P>
+          {site.name} is currently offered through the Apple App Store and
+          Google Play in {formatList(availability.launchMarkets)}. We expect to
+          add more countries over time. Pricing, currency, and the languages the
+          app is offered in vary by region and can change. Being able to
+          download {site.name} in your country is not a representation that it
+          complies with any local requirement beyond those Apple or Google
+          applies, and you are
           responsible for your own compliance with the law where you use it.
         </P>
       </>
@@ -219,7 +237,8 @@ export const termsSections: readonly LegalSection[] = [
           you, to render an export you request, and to show a Shared Tape to its
           members. This licence exists only for that purpose, does not let us
           use your Content for advertising, promotion or training any model, and
-          ends when you delete the Content or your account, except to the extent
+          ends when you delete the Content (or, for Content in Recently
+          Deleted, when it is permanently deleted) or your account, except to the extent
           it has been shared with others as described below or we are required
           by law to retain it. It also lets us review Content that has been
           reported and act on it as described in{" "}
@@ -241,10 +260,11 @@ export const termsSections: readonly LegalSection[] = [
     content: (
       <>
         <P>
-          While{" "}
+          With Premium, while{" "}
           <strong className="text-ink">Back Up to {site.name} Cloud</strong> is
           on, each recording you make and its Tape details are copied to{" "}
-          {site.name} Cloud. The original file stays on your device and is never
+          {site.name} Cloud. With {site.name} Free, personal Tapes stay on your
+          device only and are not copied to {site.name} Cloud. The original file stays on your device and is never
           modified by a backup. You can turn backup off, and you can choose
           whether it may use cellular data, in the app’s Settings. Recordings
           you add to a Shared Tape work differently; see{" "}
@@ -252,10 +272,12 @@ export const termsSections: readonly LegalSection[] = [
         </P>
         <H3>Storage allowance</H3>
         <P>
-          Your subscription includes {subscription.includedStorageLabel} of{" "}
-          {site.name} Cloud storage. Larger capacities are available as upgrades
-          within the same subscription, at the price the App Store shows you.
-          The owner of a Tape pays for that Tape’s storage, including recordings
+          {site.name} Free includes up to 1 GB of {site.name} Cloud storage for
+          your one Collaborative Tape, including its cover. Premium includes{" "}
+          {subscription.includedStorageLabel}. Larger capacities are available
+          as upgrades within the same subscription, at the price the App Store
+          or Google Play shows you. Content waiting in Recently Deleted does not
+          count toward your allowance. The owner of a Tape pays for that Tape’s storage, including recordings
           other members add to a Shared Tape. Recordings you add to somebody
           else’s Shared Tape count against their allowance, not yours.
         </P>
@@ -268,6 +290,8 @@ export const termsSections: readonly LegalSection[] = [
           delete stored content automatically because an account is over its
           allowance; if that ever changes, we will give you notice and a
           reasonable opportunity to download or export your Content first.
+          This is separate from what happens when Premium ends; see{" "}
+          <A href="/terms#videflo-cloud">When Premium ends</A> below.
         </P>
         <H3>Removing and downloading</H3>
         <P>
@@ -282,54 +306,69 @@ export const termsSections: readonly LegalSection[] = [
           <p>
             {site.name} Cloud materially reduces the chance of losing a memory,
             and we work to keep it reliable. It is still a service that depends
-            on your device, your network, Apple, and our providers, and it can
+            on your device, your network, Apple, Google, and our providers, and
+            it can
             be interrupted. Keep your own device backup, and export the Tapes
             you could not bear to lose. We are not responsible for loss of
             Content that was never uploaded, that was removed from your device
             before its upload completed, or that you deleted.
           </p>
         </Callout>
-        <H3>If your subscription ends</H3>
+        <H3>When Premium ends</H3>
         <P>
-          {site.name} is a paid service with no free version. You need an
-          active subscription to use it, including to view, play, download or
-          export your Tapes. If you turn off automatic renewal, your
-          subscription stays active, with full access, until the end of the
-          period you have paid for.
+          If you turn off automatic renewal, Premium stays active, with
+          everything it includes, until the end of the period you have paid
+          for. When your paid access ends, whether because Premium expired or
+          was cancelled or refunded, your account moves to {site.name} Free.
+          You can keep using {site.name}.
         </P>
         <P>
-          When your paid access ends, whether because your subscription expired
-          or was cancelled or refunded, {site.name} locks. You can still sign
-          in, subscribe again, restore a purchase, manage your subscription and
-          contact support, but you cannot otherwise use {site.name} until you
-          subscribe again.
-        </P>
-        <P>
-          <strong className="text-ink">Retention period.</strong> We keep the
-          Content you stored in {site.name} Cloud, locked, for 30 days from the
-          end of your verified paid access, including any billing grace period
-          Apple provides. The 30 days do not start when you turn off automatic
-          renewal. If you subscribe again within those 30 days, access to all
-          of it is restored.
-        </P>
-        <P>
-          <strong className="text-ink">After the retention period.</strong> We
-          may permanently delete your Content from {site.name} Cloud once the
-          retention period has passed, and Content deleted this way cannot be
-          recovered. {site.name} does not currently delete Content automatically
-          when the retention period ends. We will tell you before we begin
-          doing so. We do not promise to keep Content after the retention
-          period.
-        </P>
-        <P>
-          <strong className="text-ink">Your iPhone.</strong> {site.name} does
-          not delete the recordings stored on your iPhone because your
-          subscription ended. They become available in {site.name} again when
-          you subscribe again. Deleting the app deletes them; see{" "}
+          <strong className="text-ink">Your device.</strong> {site.name} does
+          not delete anything stored on your device because Premium ended.
+          Deleting the app deletes it; see{" "}
           <A href="/terms#device-storage">Device storage</A>.
         </P>
         <P>
-          Shared Tapes follow their owner’s subscription; see{" "}
+          <strong className="text-ink">The Tape you keep.</strong> You keep one
+          Collaborative Tape, up to 1 GB including its cover, as your free
+          Collaborative Tape. You choose it in the app. If you have not chosen
+          by your deadline, {site.name} keeps your most recently updated
+          Collaborative Tape that fits within 1 GB. If none fits, none is kept.
+        </P>
+        <P>
+          <strong className="text-ink">Your other Tapes.</strong> Every other
+          Tape you have in {site.name} Cloud, personal or Collaborative, stays
+          available to play, download and export for 30 days from the end of
+          your verified paid access, including any billing grace period the App
+          Store or Google Play provides. The 30 days do not start when you turn
+          off automatic renewal. During those 30 days, new uploads to your Tapes
+          and new invitations and members are paused. We remind you in the app
+          7 days and 1 day before your deadline, and show you the exact date
+          and time. A Tape you removed from your device exists only in{" "}
+          {site.name} Cloud, so download it or export it before the deadline if
+          you want to keep it.
+        </P>
+        <P>
+          <strong className="text-ink">After the deadline.</strong> The Tapes
+          you did not keep are no longer available from {site.name} Cloud, for
+          you or for their members, and their copies there may be permanently
+          deleted. {site.name} does not yet delete them automatically, and we
+          will tell you before we begin. When it does, they will not go to
+          Recently Deleted and cannot be recovered. We do not promise to keep
+          them after the deadline.
+        </P>
+        <P>
+          <strong className="text-ink">Subscribing again.</strong> If you
+          subscribe to Premium again before your deadline, you keep everything.
+        </P>
+        <P>
+          <strong className="text-ink">If Premium had already ended.</strong>{" "}
+          If your paid access ended before {site.name} Free became available on
+          iPhone and Android, your 30 days began on the day it became
+          available, not on the day your paid access ended.
+        </P>
+        <P>
+          Collaborative Tapes follow their owner’s plan; see{" "}
           <A href="/terms#shared-tapes">Shared Tapes</A>.
         </P>
       </>
@@ -344,8 +383,11 @@ export const termsSections: readonly LegalSection[] = [
           You may invite other {site.name} users to a Tape you own, by username
           or by a single-use link sent as a text message. A person who accepts
           becomes a member of that Tape: they can watch the whole Tape and add
-          their own recordings to it. Each person who owns or adds to a Shared
-          Tape needs their own {site.name}{" "}subscription. Being connected to
+          their own recordings to it. Each person needs their own {site.name}{" "}
+          account, but nobody needs Premium to join or add to a Collaborative
+          Tape: a person on {site.name} Free can accept an invitation, watch
+          the Tape and add recordings to it. Recordings any member adds count
+          against the owner’s storage. Being connected to
           somebody in Friends &amp; Family does not, on its own, give them
           access to any of your Tapes.
         </P>
@@ -359,8 +401,9 @@ export const termsSections: readonly LegalSection[] = [
           <LI>
             You may permanently delete a Shared Tape at any time with{" "}
             <strong className="text-ink">Delete for Everyone</strong>. Deletion takes
-            effect immediately, members are not given advance notice, and it
-            cannot be undone. It removes the Tape and every recording in it from{" "}
+            effect immediately for every member, and members are not given
+            advance notice. You can recover the Tape from Recently Deleted for
+            30 days; after that it cannot be undone. It removes the Tape and every recording in it from{" "}
             {site.name}, including recordings other members added, copies
             downloaded to or stored on members’ devices inside {site.name}, and
             recordings that had not finished uploading. Do not delete a Tape
@@ -373,7 +416,9 @@ export const termsSections: readonly LegalSection[] = [
           </LI>
           <LI>
             The Tape’s storage, including members’ recordings, counts against
-            your allowance.
+            your allowance. If your allowance is full, or during the 30 days
+            after your Premium ends, uploads to the Tape pause, and recordings
+            members make in the meantime stay on their phones.
           </LI>
           <LI>
             You are responsible for whom you invite. Anyone who receives a link
@@ -399,7 +444,8 @@ export const termsSections: readonly LegalSection[] = [
           </LI>
           <LI>
             You may delete recordings you added. You cannot delete the Shared
-            Tape or recordings other people added.
+            Tape or recordings other people added. The Tape’s owner can recover
+            a recording you delete for 30 days.
           </LI>
           <LI>
             If you leave the Tape or delete your account, recordings you added
@@ -421,8 +467,9 @@ export const termsSections: readonly LegalSection[] = [
             recordings in it, and any
             copies of the Tape on your devices inside {site.name}, are removed
             too. Videos you have already exported to Apple Photos are not
-            affected. If you want to keep a copy of a recording, export it to
-            Apple Photos while you still have access.
+            affected. If the owner recovers the Tape within 30 days, it returns
+            with your recordings. If you want to keep a copy of a recording,
+            export it to Apple Photos while you still have access.
           </LI>
           <LI>
             You grant the Tape’s owner and its members permission to watch the
@@ -443,15 +490,17 @@ export const termsSections: readonly LegalSection[] = [
             <strong className="text-ink">Loss of access.</strong> If you leave
             the Tape or the owner removes you, you can no longer watch or export
             its recordings, including the ones you added, but they stay in the
-            Tape. While the owner’s subscription has lapsed, nobody can watch,
-            download or export the Tape, and it returns as it was if the owner
-            subscribes again.
+            Tape. If the owner’s Premium ends, you can keep watching the Tape
+            until the owner’s deadline described in{" "}
+            <A href="/terms#videflo-cloud">When Premium ends</A>. After it, if
+            the owner did not keep the Tape, it is no longer available to you.
           </LI>
           <LI>
             <strong className="text-ink">The owner uses Delete for Everyone.</strong>{" "}
-            The Tape and every recording in it are permanently deleted from{" "}
-            {site.name}, including copies on members’ iPhones inside{" "}
-            {site.name}.
+            The Tape and every recording in it are deleted from {site.name} for
+            every member, including copies on members’ phones inside{" "}
+            {site.name}. The owner can recover it for 30 days; after that it is
+            permanently deleted.
           </LI>
           <LI>
             <strong className="text-ink">The owner deletes their account.</strong>{" "}
@@ -462,10 +511,12 @@ export const termsSections: readonly LegalSection[] = [
             Cloud cannot be recovered.
           </LI>
           <LI>
-            <strong className="text-ink">The owner’s subscription is not renewed.</strong>{" "}
-            After the retention period described in{" "}
-            <A href="/terms#videflo-cloud">{site.name} Cloud</A>, the Tape may be
-            permanently deleted. {site.name} does not currently do this
+            <strong className="text-ink">The owner’s Premium ends.</strong>{" "}
+            Unless the owner keeps this Tape as their free Collaborative Tape,
+            it is no longer available after the owner’s deadline, 30 days after
+            their paid access ends, and may then be permanently deleted,
+            together with every recording in it that was kept only in{" "}
+            {site.name} Cloud, including yours. {site.name} does not yet do this
             automatically, and we will tell you before we begin.
           </LI>
         </UL>
@@ -483,17 +534,21 @@ export const termsSections: readonly LegalSection[] = [
             with people you trust.
           </p>
         </Callout>
-        <H3>If the owner’s subscription ends</H3>
+        <H3>If the owner’s Premium ends</H3>
         <P>
-          While the owner’s subscription has lapsed, the Shared Tape is
-          unavailable to its members: nobody can play, download or export it.
-          If the owner subscribes again within the retention period described
-          in <A href="/terms#videflo-cloud">{site.name} Cloud</A>, the Shared
-          Tape returns as it was. After that period, it may be permanently
-          deleted from {site.name} Cloud, including recordings other members
-          added, on the same terms as the owner’s other Content. If a member’s
-          own subscription ends, the Tape is unaffected for everyone else, and
-          the recordings that member added stay in it.
+          The owner’s account moves to {site.name} Free. Members can keep
+          watching the Collaborative Tape until the owner’s deadline, 30 days
+          after the owner’s paid access ends, but uploads, invitations and new
+          members pause. If the owner keeps the Tape as their free
+          Collaborative Tape and it fits within 1 GB, it carries on after the
+          deadline. Otherwise, after the deadline it is no longer available to
+          members, and its {site.name} Cloud copy, including recordings other
+          members added, may be permanently deleted; {site.name} does not yet do
+          this automatically, and we will tell you before we begin. If the
+          owner subscribes to Premium again before the deadline, the Tape
+          carries on as it was. If a member’s own Premium ends, the Tape is
+          unaffected for everyone else, and the recordings that member added
+          stay in it.
         </P>
         <P>
           You are responsible for every recording you add to a Shared Tape and
@@ -530,7 +585,64 @@ export const termsSections: readonly LegalSection[] = [
           upload of a recording you added to a Shared Tape is confirmed
           complete, and when the owner of a Shared Tape uses Delete for
           Everyone. Copies you download with Download to This iPhone are not
-          removed after an upload.
+          removed after an upload. When you delete a recording or a Tape that
+          was never backed up, {site.name} keeps it on that device in Recently
+          Deleted for 30 days, or less if the device runs low on storage, and
+          then removes it.
+        </P>
+      </>
+    ),
+  },
+  {
+    id: "plans",
+    heading: "Videflo Free and Premium",
+    content: (
+      <>
+        <P>{site.name} has two plans.</P>
+        <P>
+          <strong className="text-ink">{site.name} Free</strong> costs nothing.
+          With it you can:
+        </P>
+        <UL>
+          <LI>
+            record, continue and import personal Tapes, which are kept on your
+            device and are not copied to {site.name} Cloud;
+          </LI>
+          <LI>watch your Tapes and export them to your photo library;</LI>
+          <LI>
+            own one Collaborative Tape, with up to 1 GB of {site.name} Cloud
+            storage, including its cover; and
+          </LI>
+          <LI>
+            join other people’s Collaborative Tapes when they invite you, watch
+            them, and add your own recordings to them.
+          </LI>
+        </UL>
+        <P>
+          Each account gets one free Collaborative Tape, once: the first
+          Collaborative Tape you create on {site.name} Free. It stays a
+          Collaborative Tape. Deleting it does not give you another, although
+          you can recover the same Tape from Recently Deleted within 30 days.
+          When your free Collaborative Tape reaches 1 GB, uploads to it pause
+          until there is room again, and recordings made in the meantime stay
+          on the phones that made them.
+        </P>
+        <P>
+          Personal Tapes on {site.name} Free exist only on your device. If you
+          lose or replace the device, or delete the app, they are lost unless
+          you exported them or kept your own device backup.
+        </P>
+        <P>
+          <strong className="text-ink">Premium</strong> is a paid,
+          auto-renewing subscription, bought through the Apple App Store or
+          Google Play. It includes {subscription.includedStorageLabel} of{" "}
+          {site.name} Cloud storage, with larger capacities available, backs up
+          your personal Tapes to {site.name} Cloud, and lets you have more
+          Collaborative Tapes within your storage.
+        </P>
+        <P>
+          We may change what each plan includes, as described in{" "}
+          <A href="/terms#availability">Service availability and changes</A>.
         </P>
       </>
     ),
@@ -541,23 +653,28 @@ export const termsSections: readonly LegalSection[] = [
     content: (
       <>
         <P>
-          {site.name} requires a paid subscription; there is no free version
-          and no free tier. It is sold as one
-          auto-renewable monthly subscription through the Apple App Store, and
-          includes {site.name} Cloud storage. The same subscription is offered
-          at more than one storage capacity; moving between capacities is a
-          change to your existing subscription, not a second subscription.
+          You do not need to pay to use {site.name}; see{" "}
+          <A href="/terms#plans">{site.name} Free and Premium</A>. Premium is
+          sold as an auto-renewable subscription through the Apple App Store
+          and Google Play, and includes {site.name} Cloud storage. The same
+          subscription is offered at more than one storage capacity, and each
+          capacity may be billed monthly or, where offered, yearly. The storage
+          and features of a capacity are the same whichever billing period you
+          choose; only the billing period differs. Moving between capacities or
+          billing periods is a change to your existing subscription, not a
+          second subscription.
         </P>
         <P>
           The price and billing period that apply to you are the ones shown to
-          you by Apple at the moment of purchase. Prices are set and displayed
-          by Apple, are charged in your local currency, and may differ by region
-          and change over time.
+          you by Apple or Google Play at the moment of purchase. Prices are set
+          and displayed by the store, are charged in your local currency, and
+          may differ by region and change over time.
         </P>
         <P>
           {site.name} does not currently offer a free trial, an introductory
-          offer, or Family Sharing. If any is made available in future, its
-          terms will be shown by Apple before you purchase.
+          offer, or Family Sharing. {site.name} Free is a plan, not a trial. If
+          any of these is made available in future, its terms will be shown by
+          the store before you purchase.
         </P>
       </>
     ),
@@ -569,27 +686,30 @@ export const termsSections: readonly LegalSection[] = [
       <>
         <UL>
           <LI>
-            Payment is charged to your Apple Account at confirmation of
-            purchase.
+            Payment is charged to your Apple Account, or on Android to your
+            Google Account through Google Play, at confirmation of purchase.
           </LI>
           <LI>
-            A subscription renews automatically for the same period unless you
-            cancel it at least 24 hours before the end of the current period.
+            A subscription renews automatically for the same period (a month or
+            a year) unless you cancel it at least 24 hours before the end of the
+            current period.
           </LI>
           <LI>
-            Your Apple Account is charged for the renewal within 24 hours before
-            the end of the current period, at the then-current price for your
-            capacity.
+            The store charges you for the renewal before the end of the current
+            period, within the time its own terms allow, at the then-current
+            price for your capacity and billing period.
           </LI>
           <LI>
-            Changing to a larger capacity takes effect when Apple processes the
-            change and is prorated by Apple. Changing to a smaller capacity
-            takes effect at your next renewal; until then you keep the allowance
-            you have paid for.
+            Changing to a larger capacity takes effect when the store processes
+            the change, and the store credits or prorates what is left of your
+            current period under its own rules. Changing to a smaller capacity,
+            or between monthly and yearly billing at the same capacity, takes
+            effect at your next renewal; until then you keep the allowance you
+            have paid for.
           </LI>
           <LI>
-            Apple manages billing, receipts, and renewal notices. We do not
-            process or store your payment details.
+            Apple and Google manage billing, receipts, and renewal notices. We
+            do not process or store your payment details.
           </LI>
         </UL>
       </>
@@ -602,16 +722,18 @@ export const termsSections: readonly LegalSection[] = [
       <>
         <P>
           You can cancel at any time in your Apple Account subscription settings
-          on your iPhone. Cancelling stops future renewals; your subscription
-          remains active until the end of the period you have already paid for.
-          After that, {site.name} locks and your Content is kept for the
-          retention period described in{" "}
-          <A href="/terms#videflo-cloud">{site.name} Cloud</A>.
+          on your iPhone, or on Android in the Google Play Store under Payments
+          &amp; subscriptions. Cancelling stops future renewals; your
+          subscription remains active until the end of the period you have
+          already paid for. After that, your account moves to {site.name} Free,
+          as described in{" "}
+          <A href="/terms#videflo-cloud">When Premium ends</A>.
         </P>
         <P>
           Deleting the {site.name} app, signing out, or deleting your{" "}
           {site.name} account does not cancel a subscription. The subscription
-          is held in your Apple Account, so it must be cancelled there. The{" "}
+          is held in your Apple Account or Google Account, so it must be
+          cancelled there. The{" "}
           <A href="/support">Support</A> page explains where to find it.
         </P>
       </>
@@ -624,19 +746,22 @@ export const termsSections: readonly LegalSection[] = [
       <>
         <P>
           Purchases made through the App Store are billed by Apple, and refunds
-          are handled by Apple under Apple’s policies. We are not able to issue
-          a refund for an App Store purchase ourselves.
+          are handled by Apple under Apple’s policies. Purchases made through
+          Google Play are billed by Google, and refunds are handled under Google
+          Play’s policies. We are not able to issue a refund for a store
+          purchase ourselves.
         </P>
         <P>
           To request a refund, use Apple’s “Report a Problem” process or contact
-          Apple Support. If you believe something in {site.name} is not working
+          Apple Support, or on Android request it through Google Play. If you
+          believe something in {site.name} is not working
           as it should, please also write to{" "}
           <Mail address={contact.supportEmail} /> so we can try to fix it.
         </P>
         <P>
-          A refund ends your paid access. When it does, {site.name} locks and
-          your Content is kept for the retention period described in{" "}
-          <A href="/terms#videflo-cloud">{site.name} Cloud</A>.
+          A refund ends your paid access. When it does, your account moves to{" "}
+          {site.name} Free, as described in{" "}
+          <A href="/terms#videflo-cloud">When Premium ends</A>.
         </P>
       </>
     ),
@@ -647,12 +772,12 @@ export const termsSections: readonly LegalSection[] = [
     content: (
       <>
         <P>
-          Your subscription belongs to your Apple Account. If you reinstall{" "}
-          {site.name} or set up a new phone, sign in to your {site.name} account
-          the same way as before (with Apple or with Google) and, if the
-          subscription screen appears, use{" "}
+          Your subscription belongs to the Apple Account or Google Account you
+          bought it with. If you reinstall {site.name} or set up a new phone,
+          sign in to your {site.name} account the same way as before (with Apple
+          or with Google) and, if the subscription screen appears, use{" "}
           <strong className="text-ink">Restore Purchases</strong> to restore an
-          eligible active subscription bought with the same Apple Account.
+          eligible active subscription bought with the same store account.
         </P>
         <P>
           Restoring a purchase restores access. Your Tapes come back separately,
@@ -895,7 +1020,9 @@ export const termsSections: readonly LegalSection[] = [
           {site.name} is distributed by Apple and uses Apple services for
           downloads, sign-in, purchases, restoring purchases and notification
           delivery. Your use of the App Store and your Apple Account is governed
-          by Apple’s terms, not ours.
+          by Apple’s terms, not ours. On Android, {site.name} is distributed
+          through Google Play, which also handles purchases, and your use of
+          Google Play is governed by Google’s terms, not ours.
         </P>
         <P>
           If you choose to sign in with Google, Google provides that sign-in.
@@ -925,7 +1052,7 @@ export const termsSections: readonly LegalSection[] = [
         <P>
           We may add, change, or remove features, change the storage capacities
           we offer, or stop offering {site.name} altogether. We may also stop
-          supporting older versions of iOS. {site.name} Cloud may occasionally
+          supporting older versions of iOS or Android. {site.name} Cloud may occasionally
           be unavailable for maintenance or for reasons outside our control; the
           app is built so that recording and watching Tapes already on your
           device continue to work without a connection.
@@ -1041,11 +1168,16 @@ export const termsSections: readonly LegalSection[] = [
           {site.name} Cloud, including every Shared Tape you own and the
           recordings other people contributed to it. This happens immediately,
           there is no recovery period, and the members of those Shared Tapes
-          lose access to them at once. Recordings from those Tapes already stored on members’ iPhones are preserved when their devices synchronize. Members can save them to Photos, keep them as personal Tapes, or delete them. Recordings that were kept only in {site.name} Cloud cannot be recovered. Recordings you added to somebody else’s
+          lose access to them at once. Content waiting in Recently Deleted is
+          deleted at the same time. Recordings from those Tapes already stored on members’ iPhones are preserved when their devices synchronize. Members can save them to Photos, keep them as personal Tapes, or delete them. Recordings that were kept only in {site.name} Cloud cannot be recovered. Recordings you added to somebody else’s
           Shared Tape
-          remain in that Tape without attribution. Videos already on your device
-          are not deleted by this, and your subscription is not cancelled;
-          cancel it separately in your Apple Account settings. Deletion cannot
+          remain in that Tape without attribution. In {site.name} for Android,
+          and in {site.name} 1.0.2 or later on iPhone, the Tapes and recordings
+          stored in {site.name} on that device are deleted too; videos you
+          exported to your photo library are not. Your subscription is not
+          cancelled;
+          cancel it separately in your Apple Account settings or in Google Play.
+          Deletion cannot
           be undone.
         </P>
         <P>

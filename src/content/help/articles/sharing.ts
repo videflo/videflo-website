@@ -92,7 +92,7 @@ export const sharingArticles: readonly HelpArticle[] = [
             items: [
               "**Each recording shows who filmed it.** Your name and picture sit beside yours; theirs beside theirs.",
               "**Renaming a recording is for the person who filmed it.** Nobody else can retitle your recording.",
-              "**Deleting a recording is for the Tape's owner.** Only the owner can remove a recording from a Shared Tape, including their own and everyone else's, and doing so removes it for everyone.",
+              "**You can delete the recordings you added, and the owner can delete any.** It's removed for everyone, and the owner can recover it from **Recently Deleted** for 30 days.",
               "**A card lights up** at the edge when somebody else has added to a Tape since you last opened it.",
             ],
           },
@@ -134,12 +134,12 @@ export const sharingArticles: readonly HelpArticle[] = [
               {
                 term: "Delete Tape",
                 description:
-                  "Deletes the Tape for everyone, including recordings other people added. Videflo says so before it does it.",
+                  "Deletes the Tape for everyone, including recordings other people added. Videflo says so before it does it. The owner can recover it for everyone from **Recently Deleted** for 30 days.",
               },
               {
                 term: "Storage",
                 description:
-                  "The owner's Videflo Cloud allowance pays for the whole Tape, including other people's recordings. A Tape can't take new members while its owner's storage is full.",
+                  "The owner's Videflo Cloud allowance pays for the whole Tape, including other people's recordings. A Tape can't take new members while its owner's storage is full. When the owner's uploads are paused, members' new recordings stay on their phones and say **Uploads to this Tape are paused**.",
               },
             ],
           },
@@ -155,7 +155,7 @@ export const sharingArticles: readonly HelpArticle[] = [
           },
           {
             kind: "text",
-            text: "If you'd rather a recording of yours didn't stay, ask the owner to delete it; only they can.",
+            text: "If you'd rather a recording of yours didn't stay, delete it before you leave. The owner can still recover it for 30 days.",
           },
         ],
       },
@@ -173,7 +173,7 @@ export const sharingArticles: readonly HelpArticle[] = [
       },
       {
         mistake: "Deleting a Shared Tape to tidy your own library.",
-        fix: "That deletes it for everyone. If you don't want to see it any more and you're not the owner, **Leave Tape** instead. If you are the owner, export it first, or just leave it be.",
+        fix: "That deletes it for everyone (you can recover it for 30 days). If you don't want to see it any more and you're not the owner, **Leave Tape** instead. If you are the owner, export it first, or just leave it be.",
       },
     ],
     troubleshooting: [
@@ -209,13 +209,13 @@ export const sharingArticles: readonly HelpArticle[] = [
       {
         question: "Can I share a Tape with someone who doesn't have Videflo?",
         answer: [
-          "Yes. **Invite by Text** sends them a link. To join and add recordings they'll need Videflo, an account, and a subscription of their own. If you'd only like them to watch, export the Tape to Photos and send them the video instead.",
+          "Yes. **Invite by Text** sends them a link. To join and add recordings they'll need Videflo and an account. Videflo Free is enough. If you'd only like them to watch, export the Tape to Photos and send them the video instead.",
         ],
       },
       {
         question: "Does a member need their own subscription?",
         answer: [
-          "Yes. Videflo requires a subscription to open, for everyone. Storage for the Shared Tape itself comes out of the owner's allowance, not the member's.",
+          "No. Anyone you invite can join, watch and add recordings with Videflo Free. Their recordings count against your storage, not theirs.",
         ],
       },
       {
@@ -231,7 +231,12 @@ export const sharingArticles: readonly HelpArticle[] = [
         ],
       },
     ],
-    related: ["friends-and-family", "notifications", "export-a-tape"],
+    related: [
+      "free-and-premium",
+      "friends-and-family",
+      "notifications",
+      "export-a-tape",
+    ],
   },
 
   {
