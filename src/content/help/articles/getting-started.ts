@@ -208,14 +208,9 @@ export const gettingStartedArticles: readonly HelpArticle[] = [
                   "A few screens, and you can go back at any point. You can replay it later from Settings → About Videflo.",
               },
               {
-                title: "Sign in with Apple.",
+                title: "Sign in with Apple or Google.",
                 detail:
-                  "One tap and Face ID. This creates your Videflo account. See **Accounts, signing in, and signing out**.",
-              },
-              {
-                title: "Choose Videflo Free or Premium.",
-                detail:
-                  "Tap **Continue with Videflo Free**, or **See Premium plans** to subscribe. If you've already paid on this Apple Account, tap **Restore Purchases** on the Premium screen.",
+                  "This creates your Videflo account. See **Accounts, signing in, and signing out**.",
               },
               {
                 title: "Set up your Profile.",
@@ -224,7 +219,9 @@ export const gettingStartedArticles: readonly HelpArticle[] = [
               },
               {
                 title:
-                  "Videflo opens on the Home screen, ready for your first Tape.",
+                  "Videflo opens on the Home screen with Videflo Free, ready for your first Tape.",
+                detail:
+                  "Nothing to pay. Premium is optional: tap **Free** at the top of Home to see the plans. If you've already subscribed, tap **Restore Purchases** on the Premium screen.",
               },
             ],
           },
