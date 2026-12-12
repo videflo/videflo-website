@@ -11,16 +11,16 @@ import { buttonStyles } from "@/components/ui/buttonStyles";
 
 export const metadata = pageMetadata({
   title: "Support",
-  description: `Help with ${site.name}: your account, subscriptions, Videflo Cloud, Shared Tapes, exporting, permissions, and how to reach a person.`,
+  description: `Help with ${site.name}: your account, Videflo Free and Premium, Videflo Cloud, Collaborative Tapes, exporting, permissions, and how to reach a person.`,
   path: "/support",
 });
 
 const topics = [
   { id: "account", label: "Account & signing in" },
-  { id: "subscriptions", label: "Subscriptions & storage" },
+  { id: "subscriptions", label: "Free, Premium & storage" },
   { id: "restore", label: "Restore Purchases" },
   { id: "storage", label: "Videflo Cloud & backups" },
-  { id: "sharing", label: "Shared Tapes" },
+  { id: "sharing", label: "Collaborative Tapes" },
   { id: "permissions", label: "Camera & microphone" },
   { id: "photos", label: "Photos access" },
   { id: "export", label: "Exporting a Tape" },
@@ -151,11 +151,12 @@ export default function SupportPage() {
                 </h2>
                 <P>
                   {site.name} uses{" "}
-                  <strong className="text-ink">Sign in with Apple</strong> and
-                  nothing else. There is no {site.name} password to create or
-                  forget: tap the button, confirm with Face ID, and your account
-                  exists. If you are asked for a password, it is Apple asking
-                  for your Apple Account password, and Apple can reset it.
+                  <strong className="text-ink">Sign in with Apple</strong> or{" "}
+                  <strong className="text-ink">Sign in with Google</strong>.
+                  There is no {site.name} password to create or forget: tap a
+                  button, confirm it&rsquo;s you, and your account exists. If
+                  you are asked for a password, it is Apple or Google asking for
+                  that account&rsquo;s password, and they can reset it.
                 </P>
                 <P>
                   On first sign-in {site.name} asks for a Profile: a display
@@ -174,9 +175,10 @@ export default function SupportPage() {
                     <strong className="text-ink">Delete Account</strong> is at
                     the bottom of Settings. It permanently deletes your account
                     and every Tape you own in {site.name} Cloud, and it cannot
-                    be undone. Recordings you added to someone else’s Shared
-                    Tape stay in that Tape. It does not cancel your
-                    subscription; do that in your Apple Account.
+                    be undone. Recordings you added to someone else’s
+                    Collaborative Tape stay in that Tape. If you have Premium,
+                    deleting your account doesn&rsquo;t cancel it; cancel it in
+                    the App Store or Google Play.
                   </LI>
                 </UL>
               </article>
@@ -186,46 +188,63 @@ export default function SupportPage() {
                 className="border-line mt-12 scroll-mt-28 border-t pt-10"
               >
                 <h2 className="font-display text-display-sm text-ink font-semibold">
-                  Subscriptions, storage and App Store billing
+                  Videflo Free, Premium and billing
                 </h2>
                 <P>
-                  {site.name} is one monthly subscription that includes{" "}
-                  {subscription.includedStorageLabel} of {site.name} Cloud.
-                  Larger capacities are available from Settings → {site.name}{" "}
-                  Cloud → Manage Storage. It is purchased through the Apple App
-                  Store and billed to your Apple Account. Apple handles the
-                  payment, the receipts, and the renewals. We never see your
-                  card details.
+                  {site.name} is free to start, and Premium is optional.{" "}
+                  <strong className="text-ink">Videflo Free</strong> lets you
+                  record, import, watch and export Tapes on your phone, and keep
+                  one Collaborative Tape with up to 1 GB in {site.name} Cloud.
+                  Anyone you invite can join and add videos for free.
+                </P>
+                <P>
+                  <strong className="text-ink">Videflo Premium</strong> is an
+                  optional subscription, billed monthly or, where offered,
+                  yearly. It includes {subscription.includedStorageLabel} of{" "}
+                  {site.name} Cloud, with 100 GB and 250 GB available from
+                  Settings → {site.name} Cloud → Manage Storage. It backs up
+                  your personal Tapes and lets you have more Collaborative
+                  Tapes. Premium is bought from Apple on iPhone or from Google
+                  Play on Android, and the store handles the payment, the
+                  receipts, and the renewals. We never see your card details.
                 </P>
                 <H3>Where to manage or cancel it</H3>
                 <P>
-                  Subscriptions are managed in your Apple Account, not inside{" "}
-                  {site.name}. On your iPhone, open the{" "}
+                  Premium is managed in the store you bought it from, not inside{" "}
+                  {site.name}. On iPhone, open the{" "}
                   <strong className="text-ink">Settings</strong> app, tap your
                   name at the top, then{" "}
                   <strong className="text-ink">Subscriptions</strong>, and
-                  select {site.name}.
+                  select {site.name}. On Android, open{" "}
+                  <strong className="text-ink">Google Play</strong>, tap your
+                  profile picture, then{" "}
+                  <strong className="text-ink">
+                    Payments &amp; subscriptions → Subscriptions
+                  </strong>
+                  , and select {site.name}.
                 </P>
                 <UL>
                   <LI>
-                    Cancelling stops the next renewal. You keep access until the
-                    end of the period you have already paid for.
+                    Cancelling stops the next renewal. You keep Premium until
+                    the end of the period you have already paid for, and then
+                    your account moves to Videflo Free.
                   </LI>
                   <LI>
-                    Deleting the app does not cancel a subscription. It has to
-                    be cancelled in your Apple Account.
+                    Deleting the app does not cancel Premium. It has to be
+                    cancelled in the App Store or Google Play.
                   </LI>
                   <LI>
-                    Prices are shown by Apple in your local currency and can
-                    differ by region. In the United States the base subscription
-                    is {subscription.basePriceUSD} a{" "}
-                    {subscription.billingPeriod}; the larger capacities are
-                    priced on the subscription screen.
+                    Prices are shown by the store in your local currency and can
+                    differ by region. In the United States, Premium with{" "}
+                    {subscription.includedStorageLabel} is{" "}
+                    {subscription.basePriceUSD} a {subscription.billingPeriod};
+                    yearly billing and the larger sizes are priced in the app
+                    before you buy.
                   </LI>
                   <LI>
                     Moving to a larger capacity takes effect straight away and
-                    Apple prorates it. Moving to a smaller one takes effect at
-                    your next renewal.
+                    the store prorates it. Moving to a smaller one takes effect
+                    at your next renewal.
                   </LI>
                 </UL>
                 <P>
@@ -261,33 +280,37 @@ export default function SupportPage() {
                   Restoring a purchase
                 </h2>
                 <P>
-                  If you reinstall {site.name}, or set up a new phone, your
-                  subscription can be restored. It belongs to your Apple Account
-                  rather than to the app.
+                  If you had Premium and reinstall {site.name}, or set up a new
+                  phone, it can be restored. It belongs to your Apple Account or
+                  Google Account rather than to the app.
                 </P>
                 <UL>
                   <LI>
                     Make sure the phone is signed in to the same Apple Account
-                    you used to buy the subscription.
+                    or Google Account you used to buy Premium.
                   </LI>
                   <LI>
-                    Open {site.name} and sign in with Apple. If the subscription
-                    screen appears, tap{" "}
+                    Open {site.name} and sign in. Tap{" "}
+                    <strong className="text-ink">Free</strong> at the top of
+                    Home, then{" "}
                     <strong className="text-ink">Restore Purchases</strong> on
-                    it.
+                    the Premium screen.
                   </LI>
                   <LI>
-                    If nothing is found, check that the subscription is still
-                    active in{" "}
+                    If nothing is found, check that Premium is still active in{" "}
                     <strong className="text-ink">
                       Settings → your name → Subscriptions
-                    </strong>
-                    .
+                    </strong>{" "}
+                    on iPhone, or{" "}
+                    <strong className="text-ink">
+                      Google Play → Payments &amp; subscriptions
+                    </strong>{" "}
+                    on Android.
                   </LI>
                 </UL>
                 <Callout>
                   <p>
-                    Restoring a purchase brings back access. Your Tapes come
+                    Restoring a purchase brings back Premium. Your Tapes come
                     back separately, from {site.name} Cloud, as soon as you sign
                     in to the same {site.name} account. They appear in your
                     library and play by streaming, and{" "}
@@ -405,8 +428,8 @@ export default function SupportPage() {
                     <strong className="text-ink">Export with Timestamp</strong>.
                   </LI>
                   <LI>
-                    On a Shared Tape, only the owner can export the whole Tape.
-                    Every member can watch it.
+                    On a Collaborative Tape, only the owner can export the whole
+                    Tape. Every member can watch it.
                   </LI>
                 </UL>
               </article>
@@ -464,10 +487,11 @@ export default function SupportPage() {
                     backup switched off, or before an upload finishes, it exists
                     on your phone alone, so keep a phone backup switched on as
                     well, and export the Tapes you could not replace. And if
-                    your subscription lapses, your Tapes stay on your phone, and{" "}
-                    {site.name} does not currently remove content from{" "}
-                    {site.name} Cloud because a subscription has ended.
-                    Subscribe again and everything is there.
+                    Premium ends, your Tapes stay on your phone and your account
+                    moves to Videflo Free. In {site.name} Cloud you keep one
+                    Collaborative Tape; the others stay available for 30 days,
+                    so download or export them, or return to Premium before then
+                    to keep everything.
                   </p>
                 </Callout>
               </article>
@@ -477,7 +501,7 @@ export default function SupportPage() {
                 className="border-line mt-12 scroll-mt-28 border-t pt-10"
               >
                 <h2 className="font-display text-display-sm text-ink font-semibold">
-                  Shared Tapes
+                  Collaborative Tapes
                 </h2>
                 <P>
                   Any Tape you own can be shared. Open the Tape&rsquo;s menu and
@@ -486,12 +510,14 @@ export default function SupportPage() {
                   by @username, or send a link by text with{" "}
                   <strong className="text-ink">Invite by Text</strong>. Someone
                   who accepts sees the whole Tape, can watch it, and can add
-                  their own recordings with Continue Recording.
+                  their own recordings with Continue Recording. Joining and
+                  adding videos is free.
                 </P>
                 <UL>
                   <LI>
                     A Tape with invitations out but nobody accepted yet is still
-                    private. It becomes Shared when the first person joins.
+                    private. It becomes Collaborative when the first person
+                    joins.
                   </LI>
                   <LI>
                     The owner can cancel invitations, remove someone, stop the

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { CampaignAppStoreLink } from "@/components/ui/CampaignAppStoreLink";
-import { SubscriptionRequired } from "@/components/ui/SubscriptionRequired";
+import { PlanDisclosure } from "@/components/ui/PlanDisclosure";
 import { appScreens } from "@/components/visuals/appScreens";
 import { DeviceFrame } from "@/components/visuals/DeviceFrame";
 import { Wordmark } from "@/components/ui/Wordmark";
@@ -18,9 +18,10 @@ import { cn } from "@/lib/cn";
  * 2026" App Store screenshots.
  *
  * A real page, not a redirect: it explains Videflo, shows the real app, and
- * leaves the decision to the visitor. It says a subscription is required beside
- * each download call to action, without the price (owner decision, 2026-11-05).
- * The App Store listing and the paywall state the price before any charge.
+ * leaves the decision to the visitor. Beside each download call to action it
+ * says Videflo is free to start and Premium is optional (owner, Dec 12, 2026,
+ * replacing "Subscription required." from 2026-11-05), without a price. The
+ * store listing and the Premium screen state the price before any charge.
  * Nothing here navigates on its own: no timers, no pop-ups, no scripts.
  *
  * It has no top navigation: `SiteHeader` renders nothing on this path, and the
@@ -74,7 +75,7 @@ const moments = [
   },
   {
     title: "Make memories together.",
-    body: "Family and friends add to the same Tape. Each person who adds recordings needs their own subscription.",
+    body: "Family and friends add to the same Tape. Anyone you invite can join and add videos for free.",
     screen: appScreens.sharedTapes,
     panel: "bg-card ring-line ring-1",
   },
@@ -205,7 +206,7 @@ export default function GetVidefloPage() {
 
               <div className="mt-5 flex flex-col items-start gap-3 sm:mt-7">
                 <StoreBadgeRow />
-                <SubscriptionRequired className="max-w-md" />
+                <PlanDisclosure className="max-w-md" />
               </div>
             </div>
 
@@ -264,7 +265,7 @@ export default function GetVidefloPage() {
               className="justify-center"
               imageClassName="h-12 sm:h-14"
             />
-            <SubscriptionRequired className="max-w-md" />
+            <PlanDisclosure className="max-w-md" detail />
           </div>
         </Container>
       </section>

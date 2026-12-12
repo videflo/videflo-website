@@ -10,7 +10,7 @@ import { DeviceFrame } from "@/components/visuals/DeviceFrame";
 
 /**
  * The homepage's trust details, in one place. Everything here must be true of
- * the app today. Export is worded for "your Tapes" because only a Shared Tape's
+ * the app today. Export is worded for "your Tapes" because only a Collaborative Tape's
  * owner may export it.
  */
 const assurances: readonly {
@@ -42,8 +42,8 @@ const showcases: readonly {
 }[] = [
   {
     title: "Make memories together.",
-    body: "Invite family and friends to a Shared Tape, and everyone's recordings come together in one place.",
-    note: "Each person who adds recordings needs their own active Videflo subscription.",
+    body: "Invite family and friends to a Collaborative Tape, and everyone's recordings come together in one place.",
+    note: "Anyone you invite can join and add videos for free.",
     screen: appScreens.sharedTapes,
     panel: "bg-peach",
   },
@@ -55,7 +55,7 @@ const showcases: readonly {
   },
   {
     title: "Preserve what matters.",
-    body: `Back up your Tapes to Videflo Cloud. Your subscription includes ${subscription.includedStorageLabel} of storage.`,
+    body: `Videflo Free keeps one Collaborative Tape, up to 1 GB, in Videflo Cloud. Premium backs up all your Tapes, starting with ${subscription.includedStorageLabel} of storage, billed monthly or, where offered, yearly.`,
     screen: appScreens.cloud,
     panel: "bg-sky",
   },

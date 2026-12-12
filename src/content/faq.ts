@@ -84,10 +84,10 @@ export const faq: readonly FaqItem[] = [
     ],
   },
   {
-    question: "How do I restore my subscription?",
+    question: "How do I restore Premium?",
     answer: [
-      "If you reinstall Videflo or set up a new phone, sign in with Apple and, if the subscription screen appears, tap Restore Purchases while signed in to the same Apple Account you bought the subscription with.",
-      "Restoring brings back access. Your Tapes come back separately, from Videflo Cloud, as soon as you sign in to the same Videflo account.",
+      "If you reinstall Videflo or set up a new phone, sign in, tap Free at the top of Home, then tap Restore Purchases while signed in to the same Apple Account or Google Account you bought Premium with.",
+      "Restoring brings back Premium. Your Tapes come back separately, from Videflo Cloud, as soon as you sign in to the same Videflo account.",
     ],
   },
   {

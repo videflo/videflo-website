@@ -1,6 +1,6 @@
 import { Container } from "@/components/ui/Container";
 import { StoreBadges } from "@/components/ui/StoreBadges";
-import { SubscriptionRequired } from "@/components/ui/SubscriptionRequired";
+import { PlanDisclosure } from "@/components/ui/PlanDisclosure";
 import { appScreens } from "@/components/visuals/appScreens";
 import { DeviceFrame } from "@/components/visuals/DeviceFrame";
 import { TapeRibbon } from "@/components/visuals/TapeRibbon";
@@ -31,7 +31,7 @@ export function Hero() {
             </p>
             {/* The page's one App Store badge (Apple: one per layout). */}
             <StoreBadges className="mt-8" />
-            <SubscriptionRequired className="mt-4" />
+            <PlanDisclosure className="mt-4" />
           </div>
 
           <div className="mx-auto h-[27rem] w-full max-w-[20rem] overflow-hidden sm:h-[34rem] sm:max-w-[24rem] lg:h-[40rem] lg:max-w-none">

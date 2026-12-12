@@ -2,7 +2,7 @@ import Image from "next/image";
 import { AppStoreButton, AppStoreNote } from "@/components/ui/AppStoreButton";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
-import { SubscriptionRequired } from "@/components/ui/SubscriptionRequired";
+import { PlanDisclosure } from "@/components/ui/PlanDisclosure";
 
 export function FinalCta() {
   return (
@@ -51,7 +51,7 @@ export function FinalCta() {
         <Reveal delay={140}>
           <div className="mt-10 flex flex-col items-start gap-4">
             <AppStoreButton size="lg" />
-            <SubscriptionRequired />
+            <PlanDisclosure className="max-w-md" detail />
             <AppStoreNote />
           </div>
         </Reveal>
