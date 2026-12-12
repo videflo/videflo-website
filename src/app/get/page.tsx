@@ -8,7 +8,8 @@ import { appScreens } from "@/components/visuals/appScreens";
 import { DeviceFrame } from "@/components/visuals/DeviceFrame";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { TapeRibbon } from "@/components/visuals/TapeRibbon";
-import { appStore } from "@/config/site";
+import { appStore, googlePlay } from "@/config/site";
+import { GOOGLE_PLAY_URL } from "@/lib/inviteStore";
 import { pageMetadata } from "@/lib/metadata";
 import { cn } from "@/lib/cn";
 
@@ -102,24 +103,26 @@ function AppStoreBadge({ className }: { className?: string }) {
 }
 
 /**
- * Google Play, not yet available. Deliberately not Google's badge (its artwork
- * may only link to a live Play listing) and deliberately not a link or button:
- * a quiet, non-focusable line of text, so the App Store stays the one call to
- * action on the page.
+ * Google Play (owner, Dec 11, 2026): the Download link in a Tape invite text
+ * comes here, so an Android phone needs a way to the live Play listing. The
+ * site's own text button, as `StoreBadges` draws a live Play link, not Google's
+ * badge artwork; the App Store badge stays the page's main call to action.
+ * Only this page changes: the rest of the site still reads `googlePlay.url`.
  */
-function GooglePlayComingSoon({ className }: { className?: string }) {
+function GooglePlayLink({ className }: { className?: string }) {
   return (
-    <p
+    <a
+      href={GOOGLE_PLAY_URL}
+      target="_blank"
+      rel="noopener noreferrer"
       className={cn(
-        "text-ink-muted cursor-default text-sm select-none",
+        "border-line bg-shell text-ink hover:bg-card inline-flex h-12 items-center rounded-[0.55rem] border px-5 text-[0.9375rem] font-semibold transition-colors",
         className,
       )}
     >
-      <span className="sr-only">
-        Google Play: coming soon. Videflo is not available on Android yet.
-      </span>
-      <span aria-hidden="true">Google Play: Coming soon</span>
-    </p>
+      {googlePlay.downloadLabel}
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
   );
 }
 
@@ -169,7 +172,7 @@ export default function GetVidefloPage() {
               <div className="mt-5 flex flex-col items-start gap-3 sm:mt-7">
                 <AppStoreBadge />
                 <SubscriptionRequired className="max-w-md" />
-                <GooglePlayComingSoon />
+                <GooglePlayLink />
               </div>
             </div>
 
@@ -233,7 +236,7 @@ export default function GetVidefloPage() {
               {appStore.downloadLabel}
             </CampaignAppStoreLink>
             <SubscriptionRequired className="max-w-md" />
-            <GooglePlayComingSoon />
+            <GooglePlayLink />
           </div>
         </Container>
       </section>

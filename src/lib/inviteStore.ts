@@ -10,7 +10,8 @@
  *
  * The invitation secret never goes with the visitor: the store URL is fixed.
  */
-export const GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=com.videflo.app";
+export const GOOGLE_PLAY_URL =
+  "https://play.google.com/store/apps/details?id=com.videflo.app";
 
 export type InviteStore = "appStore" | "googlePlay" | null;
 
@@ -24,7 +25,9 @@ export type InviteStore = "appStore" | "googlePlay" | null;
 const PREVIEW_FETCHER =
   /facebookexternalhit|Facebot|Twitterbot|WhatsApp|TelegramBot|Slackbot|Discordbot|LinkedInBot|SkypeUriPreview|Google-PageRenderer|GoogleOther|Googlebot|Google-Read-Aloud|Snapchat|Pinterest|redditbot|Iframely|Embedly|bot\b|crawler|spider|preview/i;
 
-export function inviteStoreFor(userAgent: string | null | undefined): InviteStore {
+export function inviteStoreFor(
+  userAgent: string | null | undefined,
+): InviteStore {
   const ua = userAgent ?? "";
   if (PREVIEW_FETCHER.test(ua)) return null;
   // Android first: some Android browsers also mention "iPhone"-like tokens in

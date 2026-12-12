@@ -85,7 +85,14 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: `You're invited to a Tape on ${site.name}`,
     description: "Add your videos. It's free to join.",
-    images: [{ url: "/invite/preview-card", width: 1200, height: 630, alt: `You're invited on ${site.name}` }],
+    images: [
+      {
+        url: "/invite/preview-card",
+        width: 1200,
+        height: 630,
+        alt: `You're invited on ${site.name}`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
@@ -123,11 +130,11 @@ export default async function InvitePage() {
           <p className="text-ink-soft text-[0.9375rem]">
             {/* Word for word the line in the invite text itself (owner, Dec 11, 2026). */}
             <span className="text-ink block font-semibold">
-              New to {site.name}? Install it, then come back to this text and
-              tap the link again.
+              New to {site.name}? Download it first, then come back to this text
+              and tap Join.
             </span>
             That&rsquo;s what opens your invitation. Already have {site.name}?
-            Tap the link in your text now.
+            Tap Join in your text now.
           </p>
         </div>
 
@@ -172,7 +179,12 @@ export default async function InvitePage() {
             </p>
           </Step>
 
-          <Step number={3} title="Go back to your text and tap the link again" highlight id="return-to-text">
+          <Step
+            number={3}
+            title="Go back to your text and tap the link again"
+            highlight
+            id="return-to-text"
+          >
             <p className="text-ink-soft">
               This is the step that opens your invitation. Installing{" "}
               {site.name} doesn&rsquo;t bring the invite with it, so return to
@@ -239,12 +251,14 @@ function MessagePicture() {
     <div aria-hidden="true" className="bg-shell mt-5 rounded-xl p-4">
       <div className="bg-card text-ink-muted max-w-[17rem] rounded-2xl rounded-bl-md px-4 py-3 text-[0.9375rem] shadow-sm">
         You&rsquo;ve been invited to a Tape on {site.name}!
-        <span className="text-ink mt-1 flex items-center gap-1.5 font-semibold underline decoration-gold decoration-2 underline-offset-4">
+        <span className="text-ink decoration-gold mt-1 flex items-center gap-1.5 font-semibold underline decoration-2 underline-offset-4">
           videflo.com/invite/&hellip;
           <TapIcon className="size-5" />
         </span>
       </div>
-      <p className="text-ink-faint mt-3 text-sm">Tap the link in your message.</p>
+      <p className="text-ink-faint mt-3 text-sm">
+        Tap the link in your message.
+      </p>
     </div>
   );
 }
@@ -252,7 +266,12 @@ function MessagePicture() {
 /** A pointing finger: "tap here". Decorative. */
 function TapIcon({ className = "size-6" }: { className?: string }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" className={`text-gold shrink-0 ${className}`} fill="currentColor">
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 20 20"
+      className={`text-gold shrink-0 ${className}`}
+      fill="currentColor"
+    >
       <path d="M8.5 2.75a1.25 1.25 0 0 1 2.5 0v6.1l3.9.78A2 2 0 0 1 16.5 11.6v1.4a5 5 0 0 1-5 5h-1.2a5 5 0 0 1-3.95-1.94L3.9 12.9a1.3 1.3 0 0 1 1.95-1.7l2.65 2.3Z" />
     </svg>
   );

@@ -80,7 +80,12 @@ function FilmStrip({
       {holes.map((_, i) => (
         <div
           key={i}
-          style={{ width: 8, height: 11, borderRadius: 2, background: film.sprocket }}
+          style={{
+            width: 8,
+            height: 11,
+            borderRadius: 2,
+            background: film.sprocket,
+          }}
         />
       ))}
     </div>
