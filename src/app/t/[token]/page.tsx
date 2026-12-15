@@ -32,7 +32,9 @@ import { SHARE_TOKEN, fetchSharePlaylist, shareAppLink } from "@/lib/sharePlayli
  * ## What it does not show
  *
  * No owner name, no account, no Recording titles, no per-Recording list. The preview card is generic: a link pasted
- * into a group chat must not put a family's Tape title in every preview fetcher's cache.
+ * into a group chat must not put a family's Tape title in every preview fetcher's cache. The app's *Share Link* sends
+ * its own card — who shared, which Tape, its cover — made on the iPhone and carried by Messages; this page's card is
+ * the same design without them (`../preview-card/route.tsx`).
  */
 export const dynamic = "force-dynamic";
 
@@ -47,11 +49,13 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: `A Tape shared with you on ${site.name}`,
     description: "Watch it in your browser. No app needed.",
+    images: [{ url: "/t/preview-card", width: 1200, height: 630, alt: `A Tape on ${site.name}` }],
   },
   twitter: {
     card: "summary_large_image",
     title: `A Tape shared with you on ${site.name}`,
     description: "Watch it in your browser. No app needed.",
+    images: ["/t/preview-card"],
   },
 };
 
