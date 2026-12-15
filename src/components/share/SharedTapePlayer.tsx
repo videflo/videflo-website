@@ -216,6 +216,15 @@ export function SharedTapePlayer({ token, initial }: { token: string; initial: R
           <img src={playlist.cover} alt="" aria-hidden className="pointer-events-none absolute inset-0 h-full w-full object-cover" />
         )}
 
+        {/* The Videflo wordmark on the video: small, white, partly see-through, with a soft shadow, the same as the
+            apps' Share to social video (owner, Dec 15, 2026: "smaller and subtle"). */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/brand/videflo-wordmark.svg"
+          alt="Videflo"
+          className="pointer-events-none absolute right-[4.5%] bottom-[4%] w-[17%] max-w-[180px] opacity-75 brightness-0 invert drop-shadow-[0_0_6px_rgb(0_0_0/0.35)]"
+        />
+
         {(!playing || ended) && (
           <button
             type="button"

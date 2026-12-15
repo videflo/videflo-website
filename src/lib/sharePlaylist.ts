@@ -6,22 +6,32 @@
  * its Recordings as sealed, short-lived media addresses (about 15 minutes). Nothing here can change a Tape, and
  * nothing here learns who owns it.
  *
- * The function's address is fixed to production. `SHARE_PLAYLIST_URL` overrides it for a local preview against the
- * development project, and `SHARE_APP_SCHEME` names the app the *Add my video* button opens (`videflo-dev` for the
- * development app). Neither is a secret.
+ * The function's address is production's, except on a Vercel **preview** deployment, which is the website's dev:
+ * there it is the development project's, and *Add my video* opens the development app (`videflo-dev`), so a link made
+ * in Videflo Dev plays (owner, Dec 15, 2026: "deploy the web page to dev"). `SHARE_PLAYLIST_URL` and
+ * `SHARE_APP_SCHEME` override both for a local preview. Neither is a secret.
  */
 export const SHARE_TOKEN = /^[0-9a-f]{64}$/;
 
 const PRODUCTION_PLAYLIST_URL =
   "https://kpugkbeyrnbvoxejudia.supabase.co/functions/v1/share-playlist";
+const DEVELOPMENT_PLAYLIST_URL =
+  "https://wppzfnzulwbxuqyqoshc.supabase.co/functions/v1/share-playlist";
+
+/** Vercel sets this on the server; only `production` serves videflo.com. */
+const isPreviewDeployment = () => process.env.VERCEL_ENV === "preview";
 
 export function sharePlaylistUrl(): string {
-  return process.env.SHARE_PLAYLIST_URL || PRODUCTION_PLAYLIST_URL;
+  return (
+    process.env.SHARE_PLAYLIST_URL ||
+    (isPreviewDeployment() ? DEVELOPMENT_PLAYLIST_URL : PRODUCTION_PLAYLIST_URL)
+  );
 }
 
 /** The app's own scheme for *Add my video*: `videflo://t/<token>` opens Ask to join in an installed app. */
 export function shareAppLink(token: string): string {
-  const scheme = process.env.SHARE_APP_SCHEME === "videflo-dev" ? "videflo-dev" : "videflo";
+  const scheme =
+    process.env.SHARE_APP_SCHEME === "videflo-dev" || isPreviewDeployment() ? "videflo-dev" : "videflo";
   return `${scheme}://t/${token}`;
 }
 
