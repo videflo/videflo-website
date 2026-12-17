@@ -46,6 +46,8 @@ export type SharedTape = {
   title: string | null;
   orientation: string | null;
   date_recorded: string | null;
+  /** wordmark1: false only when the Tape's owner is Premium and turned the wordmark off. */
+  show_wordmark: boolean;
 };
 
 export type SharePlaylist =
@@ -87,6 +89,7 @@ export async function fetchSharePlaylist(token: string): Promise<SharePlaylist> 
         title: body.tape.title ?? null,
         orientation: body.tape.orientation ?? null,
         date_recorded: body.tape.date_recorded ?? null,
+        show_wordmark: body.tape.show_wordmark !== false,
       },
       cover: typeof body.cover === "string" ? body.cover : null,
       recordings: body.recordings.map((r) => ({

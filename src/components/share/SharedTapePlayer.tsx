@@ -216,14 +216,10 @@ export function SharedTapePlayer({ token, initial }: { token: string; initial: R
           <img src={playlist.cover} alt="" aria-hidden className="pointer-events-none absolute inset-0 h-full w-full object-cover" />
         )}
 
-        {/* The Videflo wordmark on the video: small, white, partly see-through, with a soft shadow, the same as the
-            apps' Share to social video (owner, Dec 15, 2026: "smaller and subtle"). */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/brand/videflo-wordmark.svg"
-          alt="Videflo"
-          className="pointer-events-none absolute right-[4.5%] bottom-[4%] w-[17%] max-w-[180px] opacity-75 brightness-0 invert drop-shadow-[0_0_6px_rgb(0_0_0/0.35)]"
-        />
+        {/* The apps' stamp line (owner, Dec 15, 2026, option A): "DEC 15 2026 · 10:11 PM · videflo", bottom-left, the
+            Recording's own time where it was filmed. The wordmark is left out when the Tape's owner is Premium and
+            turned it off (wordmark1). */}
+        <StampLine recording={items[index]} showWordmark={playlist.tape.show_wordmark} />
 
         {(!playing || ended) && (
           <button
@@ -264,6 +260,33 @@ export function SharedTapePlayer({ token, initial }: { token: string; initial: R
       </div>
       {problem && <p className="text-ink-soft mt-3 text-center">{problem}</p>}
     </figure>
+  );
+}
+
+/** "DEC 15 2026 · 10:11 PM" in the zone the Recording was filmed in, as the apps draw it. */
+export function oneLineStamp(capturedAt: string | null, utcOffsetSeconds: number | null): string | null {
+  if (!capturedAt) return null;
+  const at = new Date(capturedAt);
+  if (Number.isNaN(at.getTime())) return null;
+  const local = new Date(at.getTime() + (utcOffsetSeconds ?? 0) * 1000);
+  const month = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"][local.getUTCMonth()];
+  const hours = local.getUTCHours();
+  const minutes = String(local.getUTCMinutes()).padStart(2, "0");
+  return `${month} ${local.getUTCDate()} ${local.getUTCFullYear()} · ${hours % 12 || 12}:${minutes} ${hours < 12 ? "AM" : "PM"}`;
+}
+
+function StampLine({ recording, showWordmark }: { recording: { captured_at: string | null; utc_offset_seconds: number | null } | undefined; showWordmark: boolean }) {
+  const stamp = recording ? oneLineStamp(recording.captured_at, recording.utc_offset_seconds) : null;
+  if (!stamp && !showWordmark) return null;
+  return (
+    <div className="pointer-events-none absolute bottom-[4%] left-[4%] flex max-w-[92%] items-baseline gap-[0.35em] text-[11px] font-semibold tracking-[0.5px] whitespace-nowrap text-white [text-shadow:0_1px_3px_rgb(0_0_0/0.5)] sm:text-[13px]">
+      {stamp && <span>{stamp}</span>}
+      {stamp && showWordmark && <span aria-hidden>·</span>}
+      {showWordmark && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src="/brand/videflo-wordmark-on-video.svg" alt="Videflo" className="h-[1.1em] w-auto drop-shadow-[0_1px_2px_rgb(0_0_0/0.55)]" />
+      )}
+    </div>
   );
 }
 
