@@ -502,7 +502,7 @@ export const troubleshootingArticles: readonly HelpArticle[] = [
         blocks: [
           {
             kind: "text",
-            text: "On a Shared Tape, only the owner can export the whole Tape. Every member can still watch it, and can save individual recordings from **Manage Recordings**.",
+            text: "On a Group Tape, only the owner can export the whole Tape. Every member can still watch it, and can save individual recordings from **Manage Recordings**.",
           },
         ],
       },
@@ -661,7 +661,7 @@ export const troubleshootingArticles: readonly HelpArticle[] = [
       {
         question: "Do I lose my Tapes if my subscription lapses?",
         answer: [
-          "Not the ones on your phone. In Videflo Cloud you keep one Collaborative Tape; the others stay available for 30 days after Premium ends, and then they're no longer available from Videflo Cloud. Subscribe again before the deadline to keep everything.",
+          "No. Your account moves to Videflo Free, and nothing on your phone or in Videflo Cloud is locked or deleted because Premium ended. If your Tapes use more than 5 GB in total, new backups pause until you free up space or get more storage.",
         ],
       },
       {
@@ -675,7 +675,7 @@ export const troubleshootingArticles: readonly HelpArticle[] = [
   },
   {
     slug: "troubleshooting-cloud",
-    title: "Sign-in, backup, and Shared Tape problems",
+    title: "Sign-in, backup, and Group Tape problems",
     description:
       "Can't sign in, a backup that won't finish, a Tape that won't stream, or an invitation that opens the wrong thing.",
     category: "troubleshooting",
@@ -728,7 +728,7 @@ export const troubleshootingArticles: readonly HelpArticle[] = [
               {
                 title: "Check your allowance.",
                 detail:
-                  "**Settings → Videflo Cloud** shows how full it is. When it's full, uploads pause until you free space or choose a larger capacity in **Manage Storage**.",
+                  "**Settings → Videflo Cloud** shows how full it is. When it's full, uploads pause until you free space in **Manage Storage** or tap **Get More Storage**.",
               },
               {
                 title: "Open Videflo and leave it on screen for a minute.",
@@ -775,7 +775,7 @@ export const troubleshootingArticles: readonly HelpArticle[] = [
       },
       {
         id: "shared",
-        heading: "Shared Tape oddities",
+        heading: "Group Tape oddities",
         blocks: [
           {
             kind: "list",
@@ -783,14 +783,14 @@ export const troubleshootingArticles: readonly HelpArticle[] = [
               "**A Tape I was invited to isn't in my library.** Accept the invitation first, in the bell or under **Settings → Profile → Tape Invitations**, then pull the Tapes tab down to refresh.",
               "**Someone joined but the Tape still looks personal to me.** Open the Tape, or pull to refresh. Videflo updates the Tape's status when it next checks, not the instant they accept.",
               "**I can't see their recording.** Their upload has to finish from their phone. Ask them to check their backup switches and connection.",
-              "**I can't add a recording.** The owner may have chosen **Stop Accepting Recordings**, or your own backup is off, and a recording made with backup off stays on your phone.",
+              "**I can't add a recording.** The owner may have chosen **Stop Accepting Recordings**, the owner's Videflo Cloud may be almost full, or your own backup is off, and a recording made with backup off stays on your phone.",
             ],
           },
         ],
       },
     ],
     tips: [
-      "When in doubt, pull to refresh. Most Shared Tape state arrives on the next refresh rather than instantly.",
+      "When in doubt, pull to refresh. Most Group Tape state arrives on the next refresh rather than instantly.",
       "Keep an eye on the cloud mark on a Tape's card. **Backed Up** means the whole Tape is safe; anything else is still work in progress.",
     ],
     faqs: [

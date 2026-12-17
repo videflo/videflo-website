@@ -228,12 +228,12 @@ export const googlePlay = {
  *  than here.
  *  --------------------------------------------------------------------- */
 export const subscription = {
-  basePriceUSD: "$9.99",
+  basePriceUSD: "$5.99",
   billingPeriod: "month",
   /** The Videflo Cloud allowance included with the base subscription. */
   includedStorageLabel: "50 GB",
   /** Every capacity on sale, smallest first, as the app labels them. */
-  storageCapacityLabels: ["50 GB", "100 GB", "250 GB"] as readonly string[],
+  storageCapacityLabels: ["50 GB"] as readonly string[],
   /** Days an account may stay over its allowance before it is asked to act. */
   overAllowanceGraceDays: 30,
 } as const;

@@ -21,7 +21,7 @@ export const storageArticles: readonly HelpArticle[] = [
       "download",
     ],
     overview: [
-      "With Premium, Videflo Cloud is included and backup is automatic. With Videflo Free, your Collaborative Tape is in Videflo Cloud, and personal Tapes stay on your phone. Every recording you finish is copied to Videflo Cloud in the background, so a Tape survives a lost, broken or replaced phone and follows you to a new phone the moment you sign in.",
+      "Videflo Cloud comes with both plans, and backup is automatic: up to 5 GB in total on Videflo Free, and 50 GB in total with Premium. Every recording you finish is copied to Videflo Cloud in the background, so a Tape survives a lost, broken or replaced phone and follows you to a new phone the moment you sign in.",
       "It's a copy, never a replacement. The original file on your phone is never edited by a backup, and it stays there until you decide to remove it.",
     ],
     sections: [
@@ -121,9 +121,9 @@ export const storageArticles: readonly HelpArticle[] = [
           },
           {
             kind: "warning",
-            title: "Off means off, for Shared Tapes too",
+            title: "Off means off, for Group Tapes too",
             text: [
-              "With Back Up to Videflo Cloud off, a recording you add to a Shared Tape never reaches the other members. Videflo honours your setting rather than making an exception.",
+              "With Back Up to Videflo Cloud off, a recording you add to a Group Tape never reaches the other members. Videflo honours your setting rather than making an exception.",
             ],
           },
         ],
@@ -180,7 +180,7 @@ export const storageArticles: readonly HelpArticle[] = [
       {
         problem: "Videflo Cloud says it's full.",
         solutions: [
-          "Open **Settings → Videflo Cloud → Manage Storage**. **Free Up Space** lists your largest Tapes; **Storage Options** offers a larger capacity.",
+          "Open **Settings → Videflo Cloud → Manage Storage**. **Free Up Space** lists your largest Tapes; **Storage Options** offers more storage.",
           "Nothing already backed up is at risk. Videflo pauses new uploads until there's room.",
         ],
       },
@@ -208,7 +208,7 @@ export const storageArticles: readonly HelpArticle[] = [
       {
         question: "Can I back up to iCloud instead?",
         answer: [
-          "Videflo Cloud is Videflo's own service. Premium includes 50 GB; Videflo Free includes 1 GB for your Collaborative Tape. Separately, your phone's own iCloud or computer backup includes Videflo's data like any other app's, and that's worth keeping on too.",
+          "Videflo Cloud is Videflo's own service. Videflo Free includes 5 GB in total, and Premium includes 50 GB in total. Separately, your phone's own iCloud or computer backup includes Videflo's data like any other app's, and that's worth keeping on too.",
         ],
       },
     ],
@@ -253,7 +253,7 @@ export const storageArticles: readonly HelpArticle[] = [
               {
                 term: "Videflo Cloud",
                 description:
-                  "Where recordings are protected. The limit is your allowance: **50 GB** with Premium, with larger capacities available, or **1 GB** for your Collaborative Tape on Videflo Free. You can see it in **Settings → Videflo Cloud**.",
+                  "Where recordings are protected. The limit is your allowance, shared by all your Tapes: **5 GB** in total on Videflo Free, or **50 GB** in total with Premium. You can see it in **Settings → Videflo Cloud**.",
               },
             ],
           },
@@ -302,21 +302,21 @@ export const storageArticles: readonly HelpArticle[] = [
         blocks: [
           {
             kind: "text",
-            text: "Videflo tells you as your allowance fills: a notice in the bell, and the Videflo Cloud card in Settings. When it's full, new uploads pause; nothing already stored is touched. On a Collaborative Tape, members' new recordings wait on their phones until there's room.",
+            text: "Videflo tells you as your allowance fills: a notice in the bell, and the Videflo Cloud card in Settings. When it's full, new uploads pause; nothing already stored is touched. On a Group Tape, members' new recordings wait on their phones until there's room.",
           },
           {
             kind: "list",
             items: [
-              "**Choose a larger capacity** in **Get More Storage**, or in **Manage Storage → Storage Options**. It's an upgrade to your existing subscription, priced by the store, and takes effect straight away.",
+              "**Tap Get More Storage**, or go to **Manage Storage → Storage Options**. Premium gives you 50 GB in total, ten times the room of Videflo Free, and takes effect straight away.",
               "**Delete Tapes you don't want**, which frees their space in Videflo Cloud as well as on the phone. Deleted Tapes stop counting straight away, even while they wait in **Recently Deleted**.",
-              "**On a Shared Tape you own**, every member's recording counts against your allowance, so deleting a recording you don't want frees it for everyone.",
+              "**On a Group Tape you own**, every member's recording counts against your allowance, so deleting a recording you don't want frees it for everyone.",
             ],
           },
           {
             kind: "note",
             title: "Over your allowance",
             text: [
-              "If you move to a smaller capacity and you're using more than it holds, Videflo keeps everything and gives you 30 days to free space or change back. It doesn't delete anything on its own.",
+              "If Premium ends and your Tapes use more than 5 GB, Videflo keeps everything. New backups pause until you free up space or get more storage. It doesn't delete anything on its own.",
             ],
           },
         ],
@@ -372,7 +372,7 @@ export const storageArticles: readonly HelpArticle[] = [
       {
         question: "Do my Tapes count against my iCloud storage?",
         answer: [
-          "Not directly. Videflo Cloud is separate from iCloud and comes with Premium. Your phone's own iCloud backup, if you have one, includes Videflo's data like any other app's.",
+          "Not directly. Videflo Cloud is separate from iCloud and comes with both Videflo Free and Premium. Your phone's own iCloud backup, if you have one, includes Videflo's data like any other app's.",
         ],
       },
       {
@@ -437,7 +437,7 @@ export const storageArticles: readonly HelpArticle[] = [
               {
                 title: "Install Videflo and sign in with Apple.",
                 detail:
-                  "Use the same Apple Account. Your Videflo account, Profile, Friends & Family and Shared Tapes all come with it.",
+                  "Use the same Apple Account. Your Videflo account, Profile, Friends & Family and Group Tapes all come with it.",
               },
               {
                 title:
@@ -490,7 +490,7 @@ export const storageArticles: readonly HelpArticle[] = [
         blocks: [
           {
             kind: "text",
-            text: "Sign in to the same Videflo account on both, and every backed-up Tape appears in the library on each. Videflo is designed around one phone at a time, though: Shared Tapes stay in step on both phones, but a personal Tape you keep adding to from both isn't kept in step, so treat one phone as the one you record into. Collections and settings are per phone.",
+            text: "Sign in to the same Videflo account on both, and every backed-up Tape appears in the library on each. Videflo is designed around one phone at a time, though: Group Tapes stay in step on both phones, but a personal Tape you keep adding to from both isn't kept in step, so treat one phone as the one you record into. Collections and settings are per phone.",
           },
         ],
       },

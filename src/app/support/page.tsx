@@ -11,7 +11,7 @@ import { buttonStyles } from "@/components/ui/buttonStyles";
 
 export const metadata = pageMetadata({
   title: "Support",
-  description: `Help with ${site.name}: your account, Videflo Free and Premium, Videflo Cloud, Collaborative Tapes, exporting, permissions, and how to reach a person.`,
+  description: `Help with ${site.name}: your account, Videflo Free and Premium, Videflo Cloud, Group Tapes, exporting, permissions, and how to reach a person.`,
   path: "/support",
 });
 
@@ -20,7 +20,7 @@ const topics = [
   { id: "subscriptions", label: "Free, Premium & storage" },
   { id: "restore", label: "Restore Purchases" },
   { id: "storage", label: "Videflo Cloud & backups" },
-  { id: "sharing", label: "Collaborative Tapes" },
+  { id: "sharing", label: "Group Tapes" },
   { id: "permissions", label: "Camera & microphone" },
   { id: "photos", label: "Photos access" },
   { id: "export", label: "Exporting a Tape" },
@@ -176,7 +176,7 @@ export default function SupportPage() {
                     the bottom of Settings. It permanently deletes your account
                     and every Tape you own in {site.name} Cloud, and it cannot
                     be undone. Recordings you added to someone else’s
-                    Collaborative Tape stay in that Tape. If you have Premium,
+                    Group Tape stay in that Tape. If you have Premium,
                     deleting your account doesn&rsquo;t cancel it; cancel it in
                     the App Store or Google Play.
                   </LI>
@@ -193,18 +193,20 @@ export default function SupportPage() {
                 <P>
                   {site.name} is free to start, and Premium is optional.{" "}
                   <strong className="text-ink">Videflo Free</strong> lets you
-                  record, import, watch and export Tapes on your phone, and keep
-                  one Collaborative Tape with up to 1 GB in {site.name} Cloud.
-                  Anyone you invite can join and add videos for free.
+                  record, import, watch and export Tapes, and back them up to{" "}
+                  {site.name} Cloud with 5 GB of storage in total. You can make
+                  Group Tapes and Share Links as you like. Anyone you invite can
+                  join and add videos for free.
                 </P>
                 <P>
                   <strong className="text-ink">Videflo Premium</strong> is an
-                  optional subscription, billed monthly or, where offered,
-                  yearly. It includes {subscription.includedStorageLabel} of{" "}
-                  {site.name} Cloud, with 100 GB and 250 GB available from
-                  Settings → {site.name} Cloud → Manage Storage. It backs up
-                  your personal Tapes and lets you have more Collaborative
-                  Tapes. Premium is bought from Apple on iPhone or from Google
+                  optional subscription, billed monthly or yearly. It gives you{" "}
+                  {subscription.includedStorageLabel} of {site.name} Cloud
+                  storage in total, ten times the room of Videflo Free.
+                  Everything else is the same on both plans: backup, Group
+                  Tapes and Share Links. Tap{" "}
+                  <strong className="text-ink">Get More Storage</strong> in{" "}
+                  {site.name} to get it. Premium is bought from Apple on iPhone or from Google
                   Play on Android, and the store handles the payment, the
                   receipts, and the renewals. We never see your card details.
                 </P>
@@ -237,14 +239,13 @@ export default function SupportPage() {
                     Prices are shown by the store in your local currency and can
                     differ by region. In the United States, Premium with{" "}
                     {subscription.includedStorageLabel} is{" "}
-                    {subscription.basePriceUSD} a {subscription.billingPeriod};
-                    yearly billing and the larger sizes are priced in the app
-                    before you buy.
+                    {subscription.basePriceUSD} a {subscription.billingPeriod}{" "}
+                    or $49.99 a year.
                   </LI>
                   <LI>
-                    Moving to a larger capacity takes effect straight away and
-                    the store prorates it. Moving to a smaller one takes effect
-                    at your next renewal.
+                    Switching between monthly and yearly billing is in{" "}
+                    <strong className="text-ink">Change Plan</strong>, and
+                    starts at your next renewal.
                   </LI>
                 </UL>
                 <P>
@@ -459,7 +460,7 @@ export default function SupportPage() {
                     <strong className="text-ink">Export with Timestamp</strong>.
                   </LI>
                   <LI>
-                    On a Collaborative Tape, only the owner can export the whole
+                    On a Group Tape, only the owner can export the whole
                     Tape. Every member can watch it.
                   </LI>
                 </UL>
@@ -502,14 +503,15 @@ export default function SupportPage() {
                   <LI>
                     <strong className="text-ink">Manage Storage</strong> shows
                     how much of your allowance is used, lets you free space by
-                    removing your largest Tapes from the phone, and offers the
-                    larger capacities.
+                    removing your largest Tapes from the phone, and offers more
+                    storage.
                   </LI>
                   <LI>
                     If you go over your allowance, {site.name} keeps everything
-                    already stored and pauses new uploads. You have{" "}
-                    {subscription.overAllowanceGraceDays} days to free space or
-                    choose a larger capacity; nothing is deleted automatically.
+                    already stored and pauses new uploads until you free up
+                    space or tap{" "}
+                    <strong className="text-ink">Get More Storage</strong>.
+                    Nothing is deleted automatically.
                   </LI>
                 </UL>
                 <Callout title="Cloud protection starts when the upload finishes">
@@ -518,13 +520,10 @@ export default function SupportPage() {
                     backup switched off, or before an upload finishes, it exists
                     on your phone alone, so keep a phone backup switched on as
                     well, and export the Tapes you could not replace. And if
-                    Premium ends, your Tapes stay on your phone and your account
-                    moves to Videflo Free. In {site.name} Cloud you keep one
-                    Collaborative Tape. Your other cloud Tapes are kept until a
-                    save deadline: open Settings → {site.name} Cloud →{" "}
-                    <strong className="text-ink">Manage Storage</strong> to see
-                    your exact date, then download or export them, or return to
-                    Premium before then to keep everything.
+                    Premium ends, your account moves to Videflo Free. Nothing is
+                    locked or deleted because Premium ended. If your Tapes use
+                    more than 5 GB in total, new backups pause until you free up
+                    space or get more storage.
                   </p>
                 </Callout>
               </article>
@@ -534,7 +533,7 @@ export default function SupportPage() {
                 className="border-line mt-12 scroll-mt-28 border-t pt-10"
               >
                 <h2 className="font-display text-display-sm text-ink font-semibold">
-                  Collaborative Tapes
+                  Group Tapes
                 </h2>
                 <P>
                   Any Tape you own can be shared. Open the Tape&rsquo;s menu and
@@ -549,7 +548,7 @@ export default function SupportPage() {
                 <UL>
                   <LI>
                     A Tape with invitations out but nobody accepted yet is still
-                    private. It becomes Collaborative when the first person
+                    private. It becomes a Group Tape when the first person
                     joins.
                   </LI>
                   <LI>

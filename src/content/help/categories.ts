@@ -50,7 +50,7 @@ export const helpCategories: readonly HelpCategory[] = [
   },
   {
     id: "sharing",
-    title: "Shared Tapes",
+    title: "Group Tapes",
     description:
       "Inviting family to a Tape, adding to someone else's, Friends & Family, and notifications.",
   },

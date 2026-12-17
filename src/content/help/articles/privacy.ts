@@ -51,10 +51,15 @@ export const privacyArticles: readonly HelpArticle[] = [
             items: [
               {
                 term: "A personal Tape",
-                description: "You, and nobody else.",
+                description: "You, and nobody else, unless you share it with a link.",
               },
               {
-                term: "A Shared Tape",
+                term: "A Tape shared with a link",
+                description:
+                  "Anyone who has the link can watch it in a web browser, without an account. Turn the link off and it stops working.",
+              },
+              {
+                term: "A Group Tape",
                 description:
                   "The owner and every member who accepted an invitation. They can watch every recording in it and see who filmed each one.",
               },
@@ -150,7 +155,7 @@ export const privacyArticles: readonly HelpArticle[] = [
               "**Delete a Tape**, and it's gone from your phone and Videflo Cloud, apart from 30 days in **Recently Deleted** so you can change your mind.",
               "**Remove people from a Tape you own, or leave one** you were invited to.",
               "**Change your name and picture** in Settings → Profile → Edit Profile.",
-              "**Delete your account** from the bottom of Settings. It removes your account, your Profile, your connections and every Tape you own from Videflo Cloud. Recordings you added to somebody else's Shared Tape stay in that Tape without your name. It also clears **Recently Deleted**.",
+              "**Delete your account** from the bottom of Settings. It removes your account, your Profile, your connections and every Tape you own from Videflo Cloud. Recordings you added to somebody else's Group Tape stay in that Tape without your name. It also clears **Recently Deleted**.",
             ],
           },
         ],
@@ -165,7 +170,7 @@ export const privacyArticles: readonly HelpArticle[] = [
       {
         question: "Can Videflo see my videos?",
         answer: [
-          "Your recordings are stored in Videflo Cloud so they can be protected and played back to you and the people you share with. Nobody browses them, nothing analyses them, and access is enforced per account on the server: a personal Tape is reachable only by your account, a Shared Tape only by its members.",
+          "Your recordings are stored in Videflo Cloud so they can be protected and played back to you and the people you share with. Nobody browses them, nothing analyses them, and access is enforced per account on the server: a personal Tape is reachable only by your account, a Group Tape only by its members, and a Tape you share with a link only by people who have that link, until you turn it off.",
         ],
       },
       {

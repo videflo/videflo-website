@@ -3,7 +3,7 @@ import type { HelpArticle } from "../types";
 export const sharingArticles: readonly HelpArticle[] = [
   {
     slug: "shared-tapes",
-    title: "Shared Tapes: one memory, filmed by everyone",
+    title: "Group Tapes: one memory, filmed by everyone",
     description:
       "Inviting people to a Tape, joining one, adding your own recordings, and what the owner controls.",
     category: "sharing",
@@ -18,10 +18,14 @@ export const sharingArticles: readonly HelpArticle[] = [
       "contributor",
       "owner",
       "leave",
+      "group tape",
+      "shared tape",
+      "collaborative tape",
+      "share link",
     ],
     overview: [
-      "A Shared Tape is a Tape with more than one person on it. You invite the people who were there; they can watch the whole Tape and add their own recordings to it, and so can you. Everyone sees one continuous memory, with each recording marked by who filmed it.",
-      "Sharing is by invitation only. There's no feed, no followers, and nothing public. A Tape is seen by exactly the people its owner invited.",
+      "A Group Tape is a Tape with more than one person on it. You invite the people who were there; they can watch the whole Tape and add their own recordings to it, and so can you. Everyone sees one continuous memory, with each recording marked by who filmed it.",
+      "Joining is by invitation only. There's no feed and no followers. Only the people its owner invited can add to a Tape. If you'd like someone to just watch, **Share Tape** makes a link anyone can watch in a web browser, and you can turn it off any time.",
     ],
     sections: [
       {
@@ -47,9 +51,9 @@ export const sharingArticles: readonly HelpArticle[] = [
                   "You can cancel an invitation from the same screen at any time.",
               },
               {
-                title: "When the first person joins, the Tape becomes Shared.",
+                title: "When the first person joins, the Tape becomes a Group Tape.",
                 detail:
-                  "It gets a Shared badge, appears under the **Shared** filter, and the menu row becomes **Manage Shared Tape**.",
+                  "It's marked as a Group Tape, appears under the **Group** filter, and the menu row becomes **Manage Group Tape**.",
               },
             ],
           },
@@ -81,7 +85,7 @@ export const sharingArticles: readonly HelpArticle[] = [
       },
       {
         id: "contribute",
-        heading: "Adding to a Shared Tape",
+        heading: "Adding to a Group Tape",
         blocks: [
           {
             kind: "text",
@@ -100,7 +104,7 @@ export const sharingArticles: readonly HelpArticle[] = [
             kind: "warning",
             title: "Your backup setting applies to what you contribute",
             text: [
-              "If you've switched off **Back Up to Videflo Cloud**, a recording you add to a Shared Tape stays on your phone and never reaches the other members. Turn backup on for contributions to be seen.",
+              "If you've switched off **Back Up to Videflo Cloud**, a recording you add to a Group Tape stays on your phone and never reaches the other members. Turn backup on for contributions to be seen.",
             ],
           },
         ],
@@ -161,7 +165,7 @@ export const sharingArticles: readonly HelpArticle[] = [
       },
     ],
     tips: [
-      "Invite people at the start of an occasion, not the end. Grandma filming the candles from the other side of the table is exactly what Shared Tapes are for.",
+      "Invite people at the start of an occasion, not the end. Grandma filming the candles from the other side of the table is exactly what Group Tapes are for.",
       "A Friends & Family connection makes inviting quicker, but it isn't required. You can invite anyone by @username or by text.",
       "If you're the owner and space is tight, remember every member's recording counts against your allowance. **Manage Storage** shows the largest Tapes.",
     ],
@@ -172,7 +176,7 @@ export const sharingArticles: readonly HelpArticle[] = [
         fix: "A link is an invitation. They're on the Tape when they've installed Videflo, signed in, and tapped **Join Tape**. Until then the people screen shows them as invited.",
       },
       {
-        mistake: "Deleting a Shared Tape to tidy your own library.",
+        mistake: "Deleting a Group Tape to tidy your own library.",
         fix: "That deletes it for everyone (you can recover it for 30 days). If you don't want to see it any more and you're not the owner, **Leave Tape** instead. If you are the owner, export it first, or just leave it be.",
       },
     ],
@@ -181,7 +185,7 @@ export const sharingArticles: readonly HelpArticle[] = [
         problem: "The Tape still says Invite to Tape after I invited someone.",
         solutions: [
           "Look again. With invitations out and nobody accepted, the row reads **Manage Invites**, and the Tape stays personal until someone joins.",
-          "Once they accept, the Tape becomes Shared the next time your library refreshes: open the Tape, or pull the Tapes tab down. It isn't instant.",
+          "Once they accept, the Tape becomes a Group Tape the next time your library refreshes: open the Tape, or pull the Tapes tab down. It isn't instant.",
         ],
       },
       {
@@ -192,7 +196,7 @@ export const sharingArticles: readonly HelpArticle[] = [
         ],
       },
       {
-        problem: "Continue Recording isn't offered on a Shared Tape.",
+        problem: "Continue Recording isn't offered on a Group Tape.",
         solutions: [
           "The owner may have chosen **Stop Accepting Recordings**. The Tape can still be watched.",
           "Check you're signed in. Videflo can't offer a contribution to an account it can't identify.",
@@ -201,7 +205,7 @@ export const sharingArticles: readonly HelpArticle[] = [
       {
         problem: "I couldn't invite someone: “storage is full”.",
         solutions: [
-          "The owner's Videflo Cloud allowance is full, and a Tape can't take new members while it is. Free up space or choose a larger capacity in **Settings → Videflo Cloud → Manage Storage**, then invite again.",
+          "The owner's Videflo Cloud allowance is full, and a Tape can't take new members while it is. Free up space in **Settings → Videflo Cloud → Manage Storage**, or tap **Get More Storage**, then invite again.",
         ],
       },
     ],
@@ -209,7 +213,7 @@ export const sharingArticles: readonly HelpArticle[] = [
       {
         question: "Can I share a Tape with someone who doesn't have Videflo?",
         answer: [
-          "Yes. **Invite by Text** sends them a link. To join and add recordings they'll need Videflo and an account. Videflo Free is enough. If you'd only like them to watch, export the Tape to Photos and send them the video instead.",
+          "Yes. **Invite by Text** sends them a link. To join and add recordings they'll need Videflo and an account. Videflo Free is enough. If you'd only like them to watch, use **Share Tape** to send a link anyone can watch in a web browser, or export the Tape to Photos and send them the video.",
         ],
       },
       {
@@ -219,9 +223,9 @@ export const sharingArticles: readonly HelpArticle[] = [
         ],
       },
       {
-        question: "Can I turn a Shared Tape back into a private one?",
+        question: "Can I turn a Group Tape back into a private one?",
         answer: [
-          "Not today. You can remove every member and stop accepting recordings, which leaves it effectively yours, but the Tape stays marked as shared.",
+          "Not today. You can remove every member and stop accepting recordings, which leaves it effectively yours, but the Tape stays a Group Tape.",
         ],
       },
       {
@@ -359,7 +363,7 @@ export const sharingArticles: readonly HelpArticle[] = [
       "turn off notifications",
     ],
     overview: [
-      "The bell on Home is Videflo's notification centre. It shows the things that deserve a look: invitations to Tapes, Friends & Family requests, a request being accepted, somebody adding a new memory to a Shared Tape, and notices about your storage or account.",
+      "The bell on Home is Videflo's notification centre. It shows the things that deserve a look: invitations to Tapes, Friends & Family requests, a request being accepted, somebody adding a new memory to a Group Tape, and notices about your storage or account.",
       "The bell always works, whether or not you allow notifications on your phone. Allowing them additionally lets Videflo tap you on the shoulder when the app is closed.",
     ],
     sections: [
@@ -372,7 +376,7 @@ export const sharingArticles: readonly HelpArticle[] = [
             items: [
               "**A dot on the bell** means something unread.",
               "**An invitation or request** offers its answer right there: Accept, or decline. Reading it doesn't answer it; it waits until you do.",
-              "**A new memory** on a Shared Tape opens that Tape when tapped. Several recordings from the same person arrive as one notification with a count.",
+              "**A new memory** on a Group Tape opens that Tape when tapped. Several recordings from the same person arrive as one notification with a count.",
               "**Answered and read** items leave the list on their own. There's nothing to clear, and nothing to delete.",
             ],
           },
@@ -389,7 +393,7 @@ export const sharingArticles: readonly HelpArticle[] = [
           {
             kind: "list",
             items: [
-              "**The lock-screen text is deliberately plain**: “You're invited to a Shared Tape.” or “Someone added a new memory to a Tape you share.”, never who or which Tape. A lock screen is read by whoever is standing nearby; the detail is inside the app, behind your passcode.",
+              "**The lock-screen text is deliberately plain**: “You're invited to a Group Tape.” or “Someone added a new memory to a Tape you share.”, never who or which Tape. A lock screen is read by whoever is standing nearby; the detail is inside the app, behind your passcode.",
               "**Tapping one** opens the bell at that notification.",
               "**While Videflo is open**, nothing pops up. The bell simply updates.",
             ],
@@ -412,7 +416,7 @@ export const sharingArticles: readonly HelpArticle[] = [
       },
     ],
     tips: [
-      "If you share Tapes with family, leave notifications on. A new memory appearing while you're on the sofa is one of the nicest things about a Shared Tape.",
+      "If you share Tapes with family, leave notifications on. A new memory appearing while you're on the sofa is one of the nicest things about a Group Tape.",
       "Notifications aren't a history. Once you've acted on something, the Tape or the person is where the record lives.",
     ],
     troubleshooting: [
@@ -436,7 +440,7 @@ export const sharingArticles: readonly HelpArticle[] = [
       {
         question: "Does Videflo notify me about my own recordings?",
         answer: [
-          "No. Adding to a Shared Tape notifies the other members, never you.",
+          "No. Adding to a Group Tape notifies the other members, never you.",
         ],
       },
       {

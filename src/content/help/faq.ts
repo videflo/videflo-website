@@ -95,7 +95,7 @@ export const helpFaq: readonly HelpFaqItem[] = [
   {
     question: "How much does Videflo cost?",
     answer: [
-      "Videflo Free costs nothing. Premium is a subscription with 50 GB of Videflo Cloud included, $9.99 a month in the United States and shown in your own currency in the App Store or Google Play. Where it's offered, you can pay yearly instead, with the same storage. 100 GB and 250 GB are available as upgrades.",
+      "Videflo Free costs nothing and includes 5 GB of Videflo Cloud storage in total. Premium gives you 50 GB in total for $5.99 a month or $49.99 a year in the United States, shown in your own currency in the App Store or Google Play.",
     ],
     article: "subscription-plans",
   },
@@ -103,7 +103,7 @@ export const helpFaq: readonly HelpFaqItem[] = [
     question: "How do I cancel my subscription?",
     answer: [
       "Subscriptions are billed and managed by Apple. On your iPhone, open the Settings app, tap your name at the top, then Subscriptions, and select Videflo.",
-      "Cancelling stops the next renewal; you keep access until the end of the period you've already paid for. When Premium ends, your account moves to Videflo Free. Nothing on your phone is touched. In Videflo Cloud you keep one Collaborative Tape, and the others stay available for 30 days.",
+      "Cancelling stops the next renewal; you keep access until the end of the period you've already paid for. When Premium ends, your account moves to Videflo Free. Nothing is locked or deleted. If your Tapes use more than 5 GB, new backups pause until you free up space or get more storage.",
     ],
     article: "manage-subscription",
   },

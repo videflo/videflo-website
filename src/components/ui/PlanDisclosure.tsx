@@ -6,9 +6,10 @@ import { cn } from "@/lib/cn";
  * "Subscription required.", which stopped being true with Videflo Free.
  *
  * `detail` adds one sentence on what Free includes and what Premium adds. It
- * may only state what both stores' live builds offer: one Collaborative Tape
- * with up to 1 GB on Free; Premium from 50 GB, billed monthly or, where
- * offered, yearly. No price, trial or lifetime claim.
+ * may only state what both stores' live builds offer: 5 GB of Videflo Cloud in
+ * total on Free (free5gb1, Dec 16, 2026), shared by all of a person's Tapes;
+ * Premium 50 GB in total, billed monthly or yearly. No
+ * price, trial or lifetime claim.
  */
 export function PlanDisclosure({
   className,
@@ -28,10 +29,9 @@ export function PlanDisclosure({
       <p>Free to start. Premium is optional.</p>
       {detail ? (
         <p className="mt-1">
-          Videflo Free includes one Collaborative Tape with up to 1&nbsp;GB in
-          Videflo Cloud, and anyone you invite can join and add videos for free.
-          Premium starts with 50&nbsp;GB, billed monthly or, where offered,
-          yearly.
+          Videflo Free includes 5&nbsp;GB of Videflo Cloud storage in total, and
+          anyone you invite can join a Group Tape and add videos for free.
+          Premium gives you 50&nbsp;GB, billed monthly or yearly.
         </p>
       ) : null}
     </div>

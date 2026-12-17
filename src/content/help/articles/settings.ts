@@ -105,7 +105,7 @@ export const settingsArticles: readonly HelpArticle[] = [
               {
                 term: "Storage",
                 description:
-                  "How much of your allowance is used, for example **12.4 GB of 50 GB**, or **0.3 GB of 1 GB** on Videflo Free.",
+                  "How much of your allowance is used, for example **12.4 GB of 50 GB**, or **0.3 GB of 5 GB** on Videflo Free.",
               },
               {
                 term: "Last Backup",
@@ -119,7 +119,7 @@ export const settingsArticles: readonly HelpArticle[] = [
               {
                 term: "Manage Storage",
                 description:
-                  "Your largest Tapes with **Free Up Space** to remove them from the phone, and **Storage Options** to change capacity.",
+                  "Your largest Tapes with **Free Up Space** to remove them from the phone, and **Storage Options** to get more storage.",
               },
               {
                 term: "Recently Deleted",
@@ -140,7 +140,7 @@ export const settingsArticles: readonly HelpArticle[] = [
               {
                 term: "Videflo Plan",
                 description:
-                  "Shows your plan, Videflo Free or Premium. It only shows Premium when the App Store or Google Play has actually confirmed it. Videflo never guesses. For a Premium plan the App Store bills, **Change Plan** switches between monthly and yearly billing or to a smaller plan.",
+                  "Shows your plan, Videflo Free or Premium. It only shows Premium when the App Store or Google Play has actually confirmed it. Videflo never guesses. On Videflo Free, **Get More Storage** shows Premium. For a Premium plan the App Store bills, **Change Plan** switches between monthly and yearly billing.",
               },
               {
                 term: "Manage Subscription",

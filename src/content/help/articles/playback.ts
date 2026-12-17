@@ -363,7 +363,7 @@ export const playbackArticles: readonly HelpArticle[] = [
           },
           {
             kind: "text",
-            text: "It's never the current time, and never your position in the Tape. On a Shared Tape, a recording somebody else made shows the time where they were.",
+            text: "It's never the current time, and never your position in the Tape. On a Group Tape, a recording somebody else made shows the time where they were.",
           },
         ],
       },

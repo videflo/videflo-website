@@ -63,7 +63,7 @@ export const exportingArticles: readonly HelpArticle[] = [
           {
             kind: "list",
             items: [
-              "**The whole Tape, in order**, at the quality it was recorded at. On a Shared Tape that includes everyone's recordings.",
+              "**The whole Tape, in order**, at the quality it was recorded at. On a Group Tape that includes everyone's recordings.",
               "**A new file.** Your original recordings are never touched, whatever happens during the export.",
               "**With or without the date stamp**, depending on **Export with Timestamp** in Settings → Export Settings. See **Timestamps**.",
             ],
@@ -91,14 +91,14 @@ export const exportingArticles: readonly HelpArticle[] = [
               "**A Tape built over a holiday can be several gigabytes**, past what Messages, Mail or WhatsApp will carry, and some services quietly squash the video to fit.",
               "**AirDrop** is best for someone in the same room: full quality, no size limit, nothing uploaded anywhere.",
               "**A single recording** is often the friendlier thing to send. See **Saving one recording to Photos**.",
-              "**Want them to have the memory itself, not a copy?** Invite them to the Tape instead. See **Shared Tapes**. They can watch it in Videflo and add their own recordings.",
+              "**Want them to have the memory itself, not a copy?** Invite them to the Tape instead. See **Group Tapes**. They can watch it in Videflo and add their own recordings.",
             ],
           },
         ],
       },
       {
         id: "who-can-export",
-        heading: "Who can export a Shared Tape",
+        heading: "Who can export a Group Tape",
         blocks: [
           {
             kind: "text",
@@ -288,7 +288,7 @@ export const exportingArticles: readonly HelpArticle[] = [
       },
       {
         question:
-          "Can I export a recording somebody else added to a Shared Tape?",
+          "Can I export a recording somebody else added to a Group Tape?",
         answer: [
           "Export to Photos is offered for every recording you can play, so yes. It's part of the Tape you're on. Exporting the whole Tape in one go is for the owner only.",
         ],

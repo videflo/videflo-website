@@ -264,7 +264,7 @@ export const recordingArticles: readonly HelpArticle[] = [
     tips: [
       "It's worth making the Tape at the *start* of an occasion, even before anything interesting happens. Adding to it costs a tap; gathering scattered clips afterwards isn't possible.",
       "A Tape can grow for years. “Milo's First Year” filmed once a month is one of the nicest things Videflo does.",
-      "On a Shared Tape, everyone who's joined has their own **Continue Recording**, and each recording shows who filmed it.",
+      "On a Group Tape, everyone who's joined has their own **Continue Recording**, and each recording shows who filmed it.",
     ],
     pitfalls: [
       {
@@ -290,7 +290,7 @@ export const recordingArticles: readonly HelpArticle[] = [
         problem: "I can't find Continue Recording on a Tape.",
         solutions: [
           "Press and hold the Tape's picture rather than tapping it. Tapping opens playback, holding opens the menu.",
-          "On a Shared Tape, the owner may have chosen **Stop Accepting Recordings**. The Tape can still be watched, but nobody can add to it until they start accepting again.",
+          "On a Group Tape, the owner may have chosen **Stop Accepting Recordings**. The Tape can still be watched, but nobody can add to it until they start accepting again.",
         ],
       },
     ],
@@ -305,7 +305,7 @@ export const recordingArticles: readonly HelpArticle[] = [
         question: "Can I add to a Tape from a different phone?",
         answer: [
           "Yes. Sign in to the same Videflo account on the other phone and your Tapes appear from Videflo Cloud; Continue Recording works exactly as it does on the first phone, and the new recording is protected the same way.",
-          "Somebody else can add to your Tape from their own phone too, once you've invited them. See **Shared Tapes**.",
+          "Somebody else can add to your Tape from their own phone too, once you've invited them. See **Group Tapes**.",
         ],
       },
       {

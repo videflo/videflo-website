@@ -35,7 +35,7 @@ export const appScreens = {
     src: "/images/app-screens/shared-tapes.jpg",
     width: 900,
     height: 1759,
-    alt: "Your Tapes with the Shared filter on, showing Shared Tapes such as Grandma's Stories and Beach Day by Mike.",
+    alt: "Your Tapes with the Shared filter on, showing Group Tapes such as Grandma's Stories and Beach Day by Mike.",
   },
   yourTapes: {
     src: "/images/app-screens/your-tapes.jpg",

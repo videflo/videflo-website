@@ -39,10 +39,10 @@ export const gettingStartedArticles: readonly HelpArticle[] = [
               {
                 term: "Videflo Cloud",
                 description:
-                  "Where your recordings are protected. Backup is automatic, and it's what brings your Tapes to a new phone and lets other people add to a Shared Tape.",
+                  "Where your recordings are protected. Backup is automatic, and it's what brings your Tapes to a new phone and lets other people add to a Group Tape.",
               },
               {
-                term: "Shared Tape",
+                term: "Group Tape",
                 description:
                   "A Tape you've invited someone to. Everyone on it can watch the whole thing and add their own recordings.",
               },
@@ -256,7 +256,7 @@ export const gettingStartedArticles: readonly HelpArticle[] = [
       {
         question: "Is Videflo free?",
         answer: [
-          "Yes, with Videflo Free: record, import, watch and export personal Tapes on your phone, and have one Collaborative Tape with 1 GB in Videflo Cloud. Premium, a subscription billed monthly or, where offered, yearly, adds 50 GB of Videflo Cloud and backs up your personal Tapes. The store shows the price in your own currency before you commit to anything.",
+          "Yes, with Videflo Free: record, import, watch and export your Tapes, back them up with 5 GB of Videflo Cloud storage in total, and make Group Tapes and Share Links. Premium, a subscription billed monthly or yearly, gives you 50 GB in total, ten times the room. The store shows the price in your own currency before you commit to anything.",
         ],
       },
       {
@@ -302,7 +302,7 @@ export const gettingStartedArticles: readonly HelpArticle[] = [
     ],
     overview: [
       "Videflo has an account, and it's created with **Sign in with Apple**: one tap and Face ID. There's no Videflo password to invent and nothing to remember.",
-      "Your account is what makes Videflo Cloud work: it's where your Tapes are protected, it's how they follow you to a new phone, and it's how the people you invite to a Shared Tape know who you are.",
+      "Your account is what makes Videflo Cloud work: it's where your Tapes are protected, it's how they follow you to a new phone, and it's how the people you invite to a Group Tape know who you are.",
     ],
     sections: [
       {
@@ -332,7 +332,7 @@ export const gettingStartedArticles: readonly HelpArticle[] = [
             kind: "note",
             title: "The account is separate from the subscription",
             text: [
-              "Your Videflo account is who you are. Premium, bought from Apple, is what adds Videflo Cloud backup and storage. Both use your Apple Account, and both come back on a new phone: the account when you sign in, the subscription when you tap **Restore Purchases**.",
+              "Your Videflo account is who you are. Premium, bought from Apple, is what adds more Videflo Cloud storage. Both use your Apple Account, and both come back on a new phone: the account when you sign in, the subscription when you tap **Restore Purchases**.",
             ],
           },
         ],
@@ -401,8 +401,8 @@ export const gettingStartedArticles: readonly HelpArticle[] = [
             kind: "warning",
             title: "What Delete Account does",
             text: [
-              "It deletes your account and Profile, your Friends & Family connections, and every Tape you own from Videflo Cloud, including recordings other people added to your Shared Tapes.",
-              "Recordings you added to somebody else's Shared Tape stay in that Tape, because it's their memory, but they're no longer attributed to you.",
+              "It deletes your account and Profile, your Friends & Family connections, and every Tape you own from Videflo Cloud, including recordings other people added to your Group Tapes.",
+              "Recordings you added to somebody else's Group Tape stay in that Tape, because it's their memory, but they're no longer attributed to you.",
               "In Videflo 1.0.2 or later on iPhone, and in Videflo for Android, the Tapes and recordings stored in Videflo on this phone are deleted too, including any not yet backed up, and **Recently Deleted** is cleared. Videos you exported to Photos are never deleted. Your subscription is not cancelled either. That lives in your Apple Account.",
             ],
           },
@@ -453,7 +453,7 @@ export const gettingStartedArticles: readonly HelpArticle[] = [
       {
         question: "Can two people share one account?",
         answer: [
-          "Videflo's subscription isn't set up for Family Sharing today, so it applies to the Apple Account that bought it. Each person needs their own Videflo account to appear on a Shared Tape under their own name.",
+          "Videflo's subscription isn't set up for Family Sharing today, so it applies to the Apple Account that bought it. Each person needs their own Videflo account to appear on a Group Tape under their own name.",
           "You don't need to share an account to share memories. Make a Tape and invite them to it.",
         ],
       },
@@ -559,7 +559,7 @@ export const gettingStartedArticles: readonly HelpArticle[] = [
               {
                 term: "Invite to Tape",
                 description:
-                  "Choose people to invite the moment the Tape exists, so they can add their own recordings. See **Shared Tapes**.",
+                  "Choose people to invite the moment the Tape exists, so they can add their own recordings. See **Group Tapes**.",
               },
             ],
           },
@@ -814,7 +814,7 @@ export const gettingStartedArticles: readonly HelpArticle[] = [
               "**Together**: a row of the people you share memories with. Tap someone to see what you share, or the **+** circle to add someone.",
               "**Recent Tapes**: the next few Tapes you've been working on. Tap one to open it.",
               "**See All Tapes**: jumps you over to the Tapes tab.",
-              "**The bell**: notifications, meaning invitations, requests, and new memories on Shared Tapes.",
+              "**The bell**: notifications, meaning invitations, requests, and new memories on Group Tapes.",
               "**The gear icon**: Settings.",
             ],
           },
@@ -830,7 +830,7 @@ export const gettingStartedArticles: readonly HelpArticle[] = [
           },
           {
             kind: "text",
-            text: "In the header there's a magnifying glass for searching, filters (**All**, **On iPhone**, **Cloud**, **Shared**), and a button that switches between the picture grid and a tighter list.",
+            text: "In the header there's a magnifying glass for searching, filters (**All**, **On iPhone**, **Cloud**, **Group**), and a button that switches between the picture grid and a tighter list.",
           },
         ],
       },
@@ -881,7 +881,7 @@ export const gettingStartedArticles: readonly HelpArticle[] = [
     tips: [
       "Videflo shows a warm branded screen while it starts up. It's loading your library, and it's quick. There's no progress to wait on.",
       "A small cloud mark on a Tape's card tells you how it's protected: being backed up, backed up, or stored only in Videflo Cloud. See **Videflo Cloud: how backup works**.",
-      "A Tape's card lights up gently at the edge when somebody else has added a new memory to a Shared Tape since you last opened it.",
+      "A Tape's card lights up gently at the edge when somebody else has added a new memory to a Group Tape since you last opened it.",
     ],
     faqs: [
       {

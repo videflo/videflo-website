@@ -43,7 +43,7 @@ export const faq: readonly FaqItem[] = [
   {
     question: "Is there a free version?",
     answer: [
-      "Yes. Videflo Free lets you record, import, watch and export Tapes on your phone, and have one Collaborative Tape with 1 GB in Videflo Cloud. Premium adds 50 GB of Videflo Cloud and backs up your personal Tapes, billed monthly or, where offered, yearly.",
+      "Yes. Videflo Free lets you record, import, watch and export Tapes, make Group Tapes and share links, with 5 GB of Videflo Cloud storage in total. Premium gives you 50 GB in total, billed monthly or yearly. Everything else is the same on both plans.",
     ],
     link: { href: "/help/free-and-premium", label: "Videflo Free and Premium" },
   },
@@ -60,7 +60,7 @@ export const faq: readonly FaqItem[] = [
   {
     question: "Does Videflo back up my videos to the cloud?",
     answer: [
-      "With Premium, yes: Videflo Cloud is included and backup is automatic. With Videflo Free, your one Collaborative Tape is in Videflo Cloud and personal Tapes stay on your phone. A recording is protected once its upload has finished; until then it exists only on your phone, so it is still worth keeping a phone backup switched on as well.",
+      "Yes, on both plans: backup is automatic, up to 5 GB in total on Videflo Free and 50 GB on Premium. If your Tapes need more than your plan holds, new backups pause until you free up space or get more storage. A recording is protected once its upload has finished; until then it exists only on your phone, so it is still worth keeping a phone backup switched on as well.",
       "Once a Tape is fully protected you can remove its files from your phone to free space and it will play by streaming. You can download it again whenever you like.",
     ],
     link: {
@@ -74,7 +74,7 @@ export const faq: readonly FaqItem[] = [
       "Yes. Open the Tape’s menu and choose Invite to Tape. You can pick people from Friends & Family, search Videflo by @username, or send a link by text message. Everyone who joins can watch the whole Tape and add their own recordings to it.",
       "You can also export any Tape to Photos as one video and share the file from there, exactly as you would any other video.",
     ],
-    link: { href: "/support#sharing", label: "Shared Tapes" },
+    link: { href: "/support#sharing", label: "Group Tapes" },
   },
   {
     question: "How do I export a Tape?",
@@ -94,7 +94,7 @@ export const faq: readonly FaqItem[] = [
     question: "How do I cancel my subscription?",
     answer: [
       "Subscriptions are billed and managed by Apple, not inside Videflo. On your iPhone, open the Settings app, tap your name at the top, then Subscriptions, and select Videflo.",
-      "Cancelling stops the next renewal; you keep access until the end of the period you have already paid for. When Premium ends, your account moves to Videflo Free. Your Tapes stay on your phone. In Videflo Cloud you keep one Collaborative Tape, and the others stay available for 30 days, after which they are no longer available from Videflo Cloud. If the option is somewhere else on your version of iOS, Apple Support has the current steps.",
+      "Cancelling stops the next renewal; you keep access until the end of the period you have already paid for. When Premium ends, your account moves to Videflo Free. Nothing is locked or deleted. If your Tapes use more than the 5 GB Videflo Free includes, new backups pause until you free up space or get more storage. If the option is somewhere else on your version of iOS, Apple Support has the current steps.",
     ],
     link: {
       href: "https://support.apple.com",

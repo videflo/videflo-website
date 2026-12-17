@@ -17,7 +17,7 @@ export default function ShareLinkNotFound() {
   return (
     <Section>
       <Container className="max-w-xl text-center">
-        <Eyebrow className="justify-center">Shared Tape</Eyebrow>
+        <Eyebrow className="justify-center">Shared with you</Eyebrow>
         <h1 className="text-ink mt-4 text-3xl font-semibold tracking-tight">This link isn’t available any more</h1>
         <p className="text-ink-muted mt-4 text-lg">
           The person who shared it may have turned the link off. Ask them for a new one.

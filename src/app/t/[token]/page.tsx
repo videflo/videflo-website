@@ -74,7 +74,7 @@ export default async function SharedTapePage({ params }: { params: Promise<{ tok
     return (
       <Section>
         <Container className="max-w-xl text-center">
-          <Eyebrow className="justify-center">Shared Tape</Eyebrow>
+          <Eyebrow className="justify-center">Shared with you</Eyebrow>
           <h1 className="text-ink mt-4 text-3xl font-semibold tracking-tight">This Tape couldn’t be loaded</h1>
           <p className="text-ink-muted mt-4 text-lg">Check your connection and try again in a moment.</p>
         </Container>

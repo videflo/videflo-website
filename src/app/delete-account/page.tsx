@@ -54,7 +54,7 @@ export default function DeleteAccountPage() {
             </LI>
             <LI>
               Every Tape you own in {site.name} Cloud, with all of its
-              recordings, including every Shared Tape you own and the recordings
+              recordings, including every Group Tape you own and the recordings
               other people added to it. This happens immediately, with no
               recovery period.
             </LI>
@@ -71,7 +71,7 @@ export default function DeleteAccountPage() {
           <H3>What is kept</H3>
           <UL>
             <LI>
-              Recordings you added to somebody else&rsquo;s Shared Tape stay in
+              Recordings you added to somebody else&rsquo;s Group Tape stay in
               that Tape, no longer attributed to you.
             </LI>
             <LI>

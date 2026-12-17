@@ -18,7 +18,7 @@ import { buttonStyles } from "@/components/ui/buttonStyles";
 export const metadata = pageMetadata({
   title: "Help Center",
   description:
-    "Everything you need to capture, organize, and relive life’s memories with Videflo: guides for recording, Tapes, Shared Tapes, Videflo Cloud, playback, exporting, and subscriptions.",
+    "Everything you need to capture, organize, and relive life’s memories with Videflo: guides for recording, Tapes, Group Tapes, Videflo Cloud, playback, exporting, and subscriptions.",
   path: "/help",
 });
 

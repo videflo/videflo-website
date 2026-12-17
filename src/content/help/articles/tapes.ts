@@ -47,9 +47,9 @@ export const tapeArticles: readonly HelpArticle[] = [
                   "Opens the list of individual recordings inside the Tape, where you can play, rename, export or delete them one at a time.",
               },
               {
-                term: "Invite to Tape / Manage Invites / Manage Shared Tape",
+                term: "Invite to Tape / Manage Invites / Manage Group Tape",
                 description:
-                  "The same row, named for where the Tape is: personal, invitations out, or shared. It opens the people screen. See **Shared Tapes**.",
+                  "The same row, named for where the Tape is: personal, invitations out, or a Group Tape. It opens the people screen. See **Group Tapes**.",
               },
               {
                 term: "Add to Collection / Move to Collection / Remove from Collection",
@@ -93,7 +93,7 @@ export const tapeArticles: readonly HelpArticle[] = [
           },
           {
             kind: "text",
-            text: "Rename as often as you like. It only changes the label. The recordings, the order, the quality and the cover are all untouched, and the new name reaches Videflo Cloud and every member of a Shared Tape. You can also rename from the three-dot menu while watching a Tape.",
+            text: "Rename as often as you like. It only changes the label. The recordings, the order, the quality and the cover are all untouched, and the new name reaches Videflo Cloud and every member of a Group Tape. You can also rename from the three-dot menu while watching a Tape.",
           },
         ],
       },
@@ -105,7 +105,7 @@ export const tapeArticles: readonly HelpArticle[] = [
             kind: "warning",
             title: "You have 30 days to change your mind",
             text: [
-              "Deleting a Tape removes every recording inside it from your phone **and** from Videflo Cloud, in one step. On a Collaborative Tape it disappears for every member, including recordings they added.",
+              "Deleting a Tape removes every recording inside it from your phone **and** from Videflo Cloud, in one step. On a Group Tape it disappears for every member, including recordings they added.",
               "It waits in **Settings → Recently Deleted** for 30 days, where you can recover it with Videflo 1.0.2 for iPhone or 1.0.1 for Android, or later. After that, or after **Delete Now**, it's gone for good.",
               "If there's any chance you'll want it, export it first. That leaves a copy in your Photos library that survives the deletion.",
             ],
@@ -195,7 +195,7 @@ export const tapeArticles: readonly HelpArticle[] = [
       {
         question: "Can I sort my Tapes alphabetically?",
         answer: [
-          "Not today. The library is ordered by recent activity. Search is the quickest way to find a specific one, the filters narrow it to Shared or cloud-only Tapes, and Collections are the way to group them.",
+          "Not today. The library is ordered by recent activity. Search is the quickest way to find a specific one, the filters narrow it to Group or cloud-only Tapes, and Collections are the way to group them.",
         ],
       },
     ],
@@ -244,7 +244,7 @@ export const tapeArticles: readonly HelpArticle[] = [
               {
                 title: "Each recording appears in the order it was filmed.",
                 detail:
-                  "Numbered, with its length, who filmed it on a Shared Tape, and its own row of actions.",
+                  "Numbered, with its length, who filmed it on a Group Tape, and its own row of actions.",
               },
             ],
           },
@@ -284,7 +284,7 @@ export const tapeArticles: readonly HelpArticle[] = [
             title: "Deleting one recording, and Videflo Cloud",
             text: [
               "Deleting a recording removes it from the Tape everywhere: this phone, your other phones, and Videflo Cloud. It stops counting toward your storage straight away.",
-              "On a **Collaborative** Tape, the owner can delete any recording, and you can delete the ones you added. Either way it goes to the owner's **Recently Deleted** for 30 days, not yours. Renaming stays with the person who filmed it.",
+              "On a **Group** Tape, the owner can delete any recording, and you can delete the ones you added. Either way it goes to the owner's **Recently Deleted** for 30 days, not yours. Renaming stays with the person who filmed it.",
             ],
           },
         ],
@@ -429,7 +429,7 @@ export const tapeArticles: readonly HelpArticle[] = [
               {
                 title: "The cover updates everywhere that Tape appears.",
                 detail:
-                  "A Tape's cover is backed up with it, so it's there on a new phone and on every member's copy of a Shared Tape.",
+                  "A Tape's cover is backed up with it, so it's there on a new phone and on every member's copy of a Group Tape.",
               },
             ],
           },
@@ -501,7 +501,7 @@ export const tapeArticles: readonly HelpArticle[] = [
         ],
       },
       {
-        question: "Who can change the cover of a Shared Tape?",
+        question: "Who can change the cover of a Group Tape?",
         answer: ["The Tape's owner. Members see the cover the owner chose."],
       },
     ],
@@ -564,7 +564,7 @@ export const tapeArticles: readonly HelpArticle[] = [
                   "Tapes stored only in Videflo Cloud, either removed from this phone or not yet downloaded on a new one.",
               },
               {
-                term: "Shared",
+                term: "Group",
                 description:
                   "Tapes with more than one person on them, whether you own them or joined them.",
               },
@@ -669,8 +669,8 @@ export const tapeArticles: readonly HelpArticle[] = [
             kind: "list",
             items: [
               "**Only the Tape's owner.** Recently Deleted shows the Tapes you own and the recordings from them.",
-              "**On your Collaborative Tape**, if a member deletes a recording they added, it goes to your Recently Deleted, not theirs. Videflo tells them that when they delete it.",
-              "**When you recover a Collaborative Tape**, it comes back for the people who had joined it.",
+              "**On your Group Tape**, if a member deletes a recording they added, it goes to your Recently Deleted, not theirs. Videflo tells them that when they delete it.",
+              "**When you recover a Group Tape**, it comes back for the people who had joined it.",
             ],
           },
         ],
@@ -702,7 +702,7 @@ export const tapeArticles: readonly HelpArticle[] = [
           },
           {
             kind: "text",
-            text: "Recovering something doesn't change its 30 days, or any deadline after Premium ends. On Videflo Free, once that deadline has passed, items from Tapes you didn't keep can no longer be recovered or saved.",
+            text: "Recovering something doesn't change its 30 days.",
           },
         ],
       },
@@ -715,7 +715,6 @@ export const tapeArticles: readonly HelpArticle[] = [
             items: [
               "**Deleting your account.** Everything goes straight away, including what's in Recently Deleted, in Videflo Cloud and on the phone where you delete the account.",
               "**Things we delete because you asked us to.** They're removed straight away.",
-              "**Tapes you didn't keep after Premium ended.** If Videflo starts deleting them from Videflo Cloud after your deadline, they won't come here first. See **Videflo Free and Premium**.",
             ],
           },
         ],

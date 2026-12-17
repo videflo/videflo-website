@@ -16,11 +16,10 @@
  *
  * ACCURACY RULE (inherited from `src/content/faq.ts`, and the reason this file
  * exists at all): every sentence must describe Videflo as it actually behaves
- * today — Videflo 1.0.2 for iPhone / 1.0.1 for Android: Sign in with Apple or
- * Google, Videflo Free (personal Tapes on the phone, one Collaborative Tape
- * with up to 1 GB) and Premium (Videflo Cloud at three capacities, billed
- * monthly or, where the store offers it, yearly, same storage either way),
- * automatic backup, Collaborative (Shared) Tapes, Recently Deleted (30 days),
+ * today — Videflo 1.0.3 for iPhone and Android: Sign in with Apple or Google,
+ * Videflo Free (5 GB of Videflo Cloud in total, backup, Group Tapes and Share
+ * Links) and Premium (50 GB in total, billed monthly or yearly, same storage
+ * either way), automatic backup, Group Tapes, Recently Deleted (30 days),
  * Friends & Family, notifications, Export Tape to Photos. Nothing here may
  * promise playback speed control, trimming, a "Prepare Tape" step, a free
  * trial, Family Sharing, or iPad, or print a yearly price. Android is live on Google Play
