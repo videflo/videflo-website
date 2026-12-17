@@ -3,6 +3,7 @@ import Image from "next/image";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { SharedTapePlayer } from "@/components/share/SharedTapePlayer";
+import { RecordedDate } from "@/components/share/RecordedDate";
 import { CampaignAppStoreLink } from "@/components/ui/CampaignAppStoreLink";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -87,7 +88,6 @@ export default async function SharedTapePage({ params }: { params: Promise<{ tok
   }
 
   const title = playlist.tape.title?.trim() || "A Videflo Tape";
-  const recorded = formatRecordedDate(playlist.tape.date_recorded);
 
   return (
     <Section>
@@ -95,7 +95,7 @@ export default async function SharedTapePage({ params }: { params: Promise<{ tok
         <div className="text-center">
           <Eyebrow className="justify-center">Shared with you</Eyebrow>
           <h1 className="text-ink mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{title}</h1>
-          {recorded && <p className="text-ink-muted mt-2">{recorded}</p>}
+          <RecordedDate value={playlist.tape.date_recorded} />
         </div>
 
         <div className="mt-8">
@@ -161,12 +161,4 @@ function AddMyVideo({ token, phone }: { token: string; phone: "appStore" | "goog
       )}
     </section>
   );
-}
-
-/** "December 13, 2026", from the server's date (YYYY-MM-DD), read as a calendar date with no time zone shift. */
-function formatRecordedDate(value: string | null): string | null {
-  const match = value?.match(/^(\d{4})-(\d{2})-(\d{2})/);
-  if (!match) return null;
-  const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
-  return new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }).format(date);
 }

@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { SharePlaylist } from "@/lib/sharePlaylist";
+import { oneLineStamp, parseInstant, viewerOffsetSeconds } from "@/lib/shareTime";
+import { useHydrated } from "@/lib/useHydrated";
 
 type Ready = Extract<SharePlaylist, { status: "ok" }>;
 
@@ -263,20 +265,12 @@ export function SharedTapePlayer({ token, initial }: { token: string; initial: R
   );
 }
 
-/** "DEC 15 2026 · 10:11 PM" in the zone the Recording was filmed in, as the apps draw it. */
-export function oneLineStamp(capturedAt: string | null, utcOffsetSeconds: number | null): string | null {
-  if (!capturedAt) return null;
-  const at = new Date(capturedAt);
-  if (Number.isNaN(at.getTime())) return null;
-  const local = new Date(at.getTime() + (utcOffsetSeconds ?? 0) * 1000);
-  const month = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"][local.getUTCMonth()];
-  const hours = local.getUTCHours();
-  const minutes = String(local.getUTCMinutes()).padStart(2, "0");
-  return `${month} ${local.getUTCDate()} ${local.getUTCFullYear()} · ${hours % 12 || 12}:${minutes} ${hours < 12 ? "AM" : "PM"}`;
-}
 
 function StampLine({ recording, showWordmark }: { recording: { captured_at: string | null; utc_offset_seconds: number | null } | undefined; showWordmark: boolean }) {
-  const stamp = recording ? oneLineStamp(recording.captured_at, recording.utc_offset_seconds) : null;
+  // A gallery video carries no zone: the viewer's own zone presents it, and only in the browser (shareTime.ts).
+  const hydrated = useHydrated();
+  const at = recording ? parseInstant(recording.captured_at) : null;
+  const stamp = recording ? oneLineStamp(recording.captured_at, recording.utc_offset_seconds, hydrated && at ? viewerOffsetSeconds(at) : null) : null;
   if (!stamp && !showWordmark) return null;
   return (
     <div className="pointer-events-none absolute bottom-[4%] left-[4%] flex max-w-[92%] items-baseline gap-[0.35em] text-[11px] font-semibold tracking-[0.5px] whitespace-nowrap text-white [text-shadow:0_1px_3px_rgb(0_0_0/0.5)] sm:text-[13px]">
