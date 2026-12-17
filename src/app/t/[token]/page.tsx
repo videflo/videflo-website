@@ -67,21 +67,16 @@ export default async function SharedTapePage({ params }: { params: Promise<{ tok
   const [playlist, requestHeaders] = await Promise.all([fetchSharePlaylist(token), headers()]);
   const phone = inviteStoreFor(requestHeaders.get("user-agent"));
 
+  // A link that was turned off (or never existed) is a real 404, drawn by ./not-found.tsx with the same words.
+  if (playlist.status === "not_found") notFound();
+
   if (playlist.status !== "ok") {
     return (
       <Section>
         <Container className="max-w-xl text-center">
           <Eyebrow className="justify-center">Shared Tape</Eyebrow>
-          <h1 className="text-ink mt-4 text-3xl font-semibold tracking-tight">
-            {playlist.status === "not_found"
-              ? "This link isn’t available any more"
-              : "This Tape couldn’t be loaded"}
-          </h1>
-          <p className="text-ink-muted mt-4 text-lg">
-            {playlist.status === "not_found"
-              ? "The person who shared it may have turned the link off. Ask them for a new one."
-              : "Check your connection and try again in a moment."}
-          </p>
+          <h1 className="text-ink mt-4 text-3xl font-semibold tracking-tight">This Tape couldn’t be loaded</h1>
+          <p className="text-ink-muted mt-4 text-lg">Check your connection and try again in a moment.</p>
         </Container>
       </Section>
     );
