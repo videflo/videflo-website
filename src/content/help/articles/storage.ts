@@ -308,7 +308,7 @@ export const storageArticles: readonly HelpArticle[] = [
             kind: "list",
             items: [
               "**Tap Get More Storage**, or go to **Manage Storage → Storage Options**. Premium gives you 50 GB in total, ten times the room of Videflo Free, and takes effect straight away.",
-              "**Delete Tapes you don't want**, which frees their space in Videflo Cloud as well as on the phone. Deleted Tapes stop counting straight away, even while they wait in **Recently Deleted**.",
+              "**Delete Tapes you don't want**, then empty **Recently Deleted**. Deleted Tapes keep counting toward Videflo Cloud while they wait there, for up to 30 days.",
               "**On a Group Tape you own**, every member's recording counts against your allowance, so deleting a recording you don't want frees it for everyone.",
             ],
           },

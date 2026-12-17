@@ -178,7 +178,7 @@ export const subscriptionArticles: readonly HelpArticle[] = [
       },
       {
         question: "Does Recently Deleted count toward my 5 GB?",
-        answer: ["No."],
+        answer: ["Yes. Items there count until they're permanently deleted. Empty Recently Deleted to free the space straight away."],
       },
       {
         question:

@@ -698,7 +698,7 @@ export const tapeArticles: readonly HelpArticle[] = [
         blocks: [
           {
             kind: "text",
-            text: "Deleted items stop counting toward your Videflo Cloud storage straight away. Recovering one counts it again, so it can only come back if it fits your plan's storage. If it doesn't, make room first, then recover it. If it doesn't fit, you can still **Save a Copy** to Photos while it waits.",
+            text: "Items in Recently Deleted still count toward your Videflo Cloud storage until they're permanently deleted, after 30 days or sooner if you delete them yourself. To make room straight away, empty Recently Deleted. You can **Save a Copy** to Photos of anything there first.",
           },
           {
             kind: "text",
@@ -732,8 +732,8 @@ export const tapeArticles: readonly HelpArticle[] = [
         fix: "Recover it now. It can go sooner if the phone runs low on space.",
       },
       {
-        mistake: "Using Delete Now to free space in Videflo Cloud.",
-        fix: "There's no need. Deleted items already stop counting toward Videflo Cloud. To free space on the phone, use **Remove from This iPhone** on a backed-up Tape.",
+        mistake: "Expecting a deleted Tape to free Videflo Cloud space straight away.",
+        fix: "It still counts while it waits in Recently Deleted. Empty Recently Deleted to free the space now. To free space on the phone instead, use **Remove from This iPhone** on a backed-up Tape.",
       },
     ],
     troubleshooting: [
@@ -768,7 +768,7 @@ export const tapeArticles: readonly HelpArticle[] = [
       },
       {
         question: "Does Recently Deleted use my storage?",
-        answer: ["No. Deleted items stop counting straight away."],
+        answer: ["Yes. Items in Recently Deleted count toward your Videflo Cloud storage until they're permanently deleted. Empty Recently Deleted to free the space straight away."],
       },
       {
         question: "Can a member recover a recording they deleted from my Tape?",
