@@ -216,16 +216,15 @@ export const googlePlay = {
  *  Subscription and Videflo Cloud
  *
  *  Product facts mirrored from the shipping app (`SubscriptionProducts.swift`,
- *  `CloudStorageCapacity.swift`, `Videflo.storekit`). Videflo sells ONE
- *  auto-renewing monthly subscription that includes Videflo Cloud, at three
- *  storage capacities that are upgrades within the same subscription group.
- *  There is no yearly plan, no lifetime purchase, no free trial and no Family
- *  Sharing. Change these only when the app and App Store Connect change.
+ *  `Videflo.storekit`) and production (free5gb1, Dec 16, 2026). Videflo Free
+ *  includes 5 GB of Videflo Cloud in total; Premium is ONE 50 GB allowance,
+ *  billed monthly or yearly. There are no larger capacities, no lifetime
+ *  purchase, no free trial and no Family Sharing. Change these only when the
+ *  app and App Store Connect change.
  *
- *  `basePriceUSD` is the US App Store price of the 50 GB subscription. It is
- *  the only price written on the site; the App Store shows every price in the
- *  visitor's own currency, and the larger capacities are priced there rather
- *  than here.
+ *  `basePriceUSD` is the US monthly price of Premium ($49.99 a year is written
+ *  as text where it appears); the stores show every price in the visitor's own
+ *  currency.
  *  --------------------------------------------------------------------- */
 export const subscription = {
   basePriceUSD: "$5.99",
@@ -351,7 +350,7 @@ export const legal = {
    * `display` is what visitors read; `iso` feeds <time dateTime>.
    */
   privacy: { display: "December 16, 2026", iso: "2026-12-16" },
-  terms: { display: "December 12, 2026", iso: "2026-12-12" },
+  terms: { display: "December 16, 2026", iso: "2026-12-16" },
 } as const;
 
 /** ------------------------------------------------------------------------

@@ -20,7 +20,10 @@
  *    - A Profile (display name, username, photo or preset avatar) is required.
  *    - Recordings are made on the phone and, while "Back Up to Videflo Cloud"
  *      is on (the default), copied to Videflo Cloud with their Tape details.
- *    - Shared Tapes let invited people add recordings and watch the whole Tape.
+ *    - Group Tapes (earlier "Shared Tapes", then "Collaborative Tapes") let
+ *      invited people add recordings and watch the whole Tape.
+ *    - A Tape's owner can turn on a share link: anyone with it watches the Tape
+ *      in a browser on this website, without an account, until it is turned off.
  *    - Purchases go through Apple; subscription status is verified server-side
  *      with Apple and through RevenueCat.
  *    - Third-party code in the app is limited to the Supabase and RevenueCat
@@ -37,6 +40,19 @@
  *  Deleted (30 days), Collaborative Tape terminology. No Cloudflare text, no
  *  24-hour Delete Now promise and no backup-retention sentence (deferred to
  *  legal review).
+ *
+ *  REVISION (December 16, 2026, production since Dec 16): Free is 5 GB of
+ *  Videflo Cloud storage in total for the account, shared by all its Tapes,
+ *  personal and Group; Premium is 50 GB in total, monthly or yearly, with no
+ *  larger sizes. Backup is automatic on both plans, within the allowance. When
+ *  Premium ends the account moves to Free and nothing is locked or deleted:
+ *  the "choose one Tape to keep" deadline, its reminders and its removal are
+ *  retired (migration free5gb0); over 5 GB, everything is kept and new uploads
+ *  pause. Recently Deleted counts toward the allowance (free5gb2). Group Tape
+ *  storage follows the owner's plan (Owner-Pays). Share links (share1). The
+ *  old keep, reminder and one-free-Tape tables (cloud_free_keeps,
+ *  cloud_free_keep_reminders, cloud_free_tape_claims) are kept in the database,
+ *  unused, so "Your plan" discloses them as records from an earlier version.
  *
  *  This document is a carefully written statement of that behaviour. It is not
  *  legal advice and has not been reviewed by counsel. Before publication:
@@ -84,10 +100,11 @@ export const privacySections: readonly LegalSection[] = [
         <P>
           {site.name} is a camcorder and a private memory archive. The videos
           you record are created on your device and kept there. With{" "}
-          {site.name} Premium, they are also protected in {site.name} Cloud.
-          With {site.name} Free or Premium, a Tape can be shared with people you
-          invite as a Collaborative Tape, so that they can add their own
-          recordings to it. This policy describes
+          {site.name} Free or Premium, they are also protected in {site.name}{" "}
+          Cloud, within your plan’s storage allowance. A Tape can be shared with
+          people you invite as a Group Tape, so that they can add their own
+          recordings to it, and its owner can share it with a link so that
+          anyone who has the link can watch it. This policy describes
           the information each of those parts involves, who can see it, and the
           controls you have.
         </P>
@@ -118,13 +135,13 @@ export const privacySections: readonly LegalSection[] = [
               You choose {site.name} Free or Premium.
             </strong>{" "}
             {site.name} Free costs nothing. It lets you record, import, watch
-            and export personal Tapes kept on your device, and have one
-            Collaborative Tape with up to 1 GB in {site.name} Cloud. Premium is
-            a paid subscription, billed monthly or, where offered, yearly, and
-            bought from Apple on iPhone or from Google Play on Android. It
-            includes {subscription.includedStorageLabel} of {site.name} Cloud,
-            with larger capacities available, backs up your personal Tapes, and
-            lets you have more Collaborative Tapes.
+            and export Tapes, back them up to {site.name} Cloud, make as many
+            Group Tapes as you like, and share links to your Tapes, with 5 GB of{" "}
+            {site.name} Cloud storage in total for your account, shared by all
+            your Tapes. Premium is a paid subscription, billed monthly or, where
+            offered, yearly, and bought from Apple on iPhone or from Google Play
+            on Android. It includes {subscription.includedStorageLabel} of{" "}
+            {site.name} Cloud storage in total.
           </LI>
           <LI>
             <strong className="text-ink">You set up a Profile.</strong> A
@@ -135,25 +152,27 @@ export const privacySections: readonly LegalSection[] = [
             <strong className="text-ink">You record Tapes.</strong> Recordings
             are saved on your device first. While{" "}
             <strong className="text-ink">Back Up to {site.name} Cloud</strong>{" "}
-            is on (it is on by default), recordings in a Collaborative Tape,
-            and with Premium your personal Tapes too, are also copied to{" "}
-            {site.name} Cloud with their Tape details. With {site.name} Free,
-            personal Tapes stay on your device only.
+            is on (it is on by default), your recordings are also copied to{" "}
+            {site.name} Cloud with their Tape details automatically, on either
+            plan, up to your storage allowance.
           </LI>
           <LI>
             <strong className="text-ink">You can share a Tape.</strong> Inviting
-            someone to a Collaborative Tape lets them see it, watch it, and add
-            their own recordings to it, whether they use {site.name} Free or
-            Premium. The Tape’s owner controls it, and its storage counts
-            against the owner’s {site.name} Cloud allowance.
+            someone to a Group Tape lets them see it, watch it, and add their
+            own recordings to it, whether they use {site.name} Free or Premium.
+            The Tape’s owner controls it, and its storage counts against the
+            owner’s {site.name} Cloud allowance. The owner can also share a Tape
+            with a link that anyone who has it can watch in a web browser,
+            without a {site.name} account, until the owner turns the link off.
           </LI>
         </UL>
         <P>
-          In the app, a Tape you share is called a{" "}
-          <strong className="text-ink">Collaborative Tape</strong>. Earlier
-          versions of {site.name}, and parts of this policy, call it a{" "}
-          <strong className="text-ink">Shared Tape</strong>. Both names mean the
-          same thing.
+          In the app, a Tape you share with people you invite is called a{" "}
+          <strong className="text-ink">Group Tape</strong>. Earlier versions of{" "}
+          {site.name} called it a{" "}
+          <strong className="text-ink">Shared Tape</strong> or a{" "}
+          <strong className="text-ink">Collaborative Tape</strong>. All of these
+          names mean the same thing.
         </P>
       </>
     ),
@@ -239,22 +258,22 @@ export const privacySections: readonly LegalSection[] = [
         </P>
         <P>
           All of this is stored on your device. While Back Up to {site.name}{" "}
-          Cloud is on, it is also uploaded to and stored in {site.name} Cloud:
-          for every Tape if you have Premium, and for your Collaborative Tapes
-          if you use {site.name} Free. The original files on your device are
+          Cloud is on, it is also uploaded to and stored in {site.name} Cloud,
+          on either plan, up to your storage allowance. The original files on
+          your device are
           never modified. They are
           removed from your device when you choose{" "}
           <strong className="text-ink">Remove from This iPhone</strong> (on
           Android, <strong className="text-ink">Remove from This Phone</strong>)
           for a Tape that is already protected in {site.name} Cloud, and in two
           cases
-          involving Shared Tapes: a recording you add to a Shared Tape is
+          involving Group Tapes: a recording you add to a Group Tape is
           removed from your device automatically once its upload to{" "}
           {site.name} Cloud is confirmed complete (a recording whose upload is
           unfinished, failed or unconfirmed stays, and copies you download with
           Download to This iPhone are not removed this way), after which you can
           reach it only through {site.name} Cloud while you have access to the
-          Tape; and when the owner of a Shared Tape uses Delete for Everyone,
+          Tape; and when the owner of a Group Tape uses Delete for Everyone,
           its recordings are removed from {site.name} on every member’s device,
           on iPhone and on Android. Videos you have exported to Apple Photos,
           or saved to your Android phone’s gallery, are never removed by{" "}
@@ -277,7 +296,7 @@ export const privacySections: readonly LegalSection[] = [
           preferences stay on your device and are not uploaded.
         </P>
 
-        <H3>Shared Tapes, invitations and Friends &amp; Family</H3>
+        <H3>Group Tapes, share links, invitations and Friends &amp; Family</H3>
         <P>
           When you share a Tape, {site.name} Cloud records who owns it, who has
           been invited, who accepted, which recordings each person added, and,
@@ -287,10 +306,17 @@ export const privacySections: readonly LegalSection[] = [
           single-use link; the link identifies the invitation, not you, and the
           page it opens on this website names no Tape and no person.
         </P>
+        <P>
+          When you share a Tape with a link, {site.name} Cloud records the link,
+          the Tape it belongs to, who turned it on and when. Turning the link
+          off removes that record, and turning it on again makes a new link.
+          Anyone who opens the link watches the Tape on this website; see{" "}
+          <A href="/privacy#visibility">Who can see what</A>.
+        </P>
 
         <H3>Reports and blocks</H3>
         <P>
-          When you report a person, a Shared Tape or a recording, {site.name}{" "}
+          When you report a person, a Group Tape or a recording, {site.name}{" "}
           Cloud records your account, what you reported, the reason you chose,
           any details you add, and when you reported it. It also stores the
           reported person’s display name and username and the Tape’s title as
@@ -305,7 +331,7 @@ export const privacySections: readonly LegalSection[] = [
           identifiers, display names and usernames of the person who made the
           report and the person reported, the reason chosen, any details
           written, when the report was made and its status, and how many other
-          reports concern the same account. Where a Shared Tape or a recording
+          reports concern the same account. Where a Group Tape or a recording
           was reported, it also includes the Tape’s title and identifier and
           information that identifies the recording, such as its title, its
           length, when it was recorded and who added it. Report emails never
@@ -314,7 +340,7 @@ export const privacySections: readonly LegalSection[] = [
         </P>
         <P>
           When you block somebody, {site.name} Cloud records that you blocked
-          them and when. Display names, usernames and Shared Tape titles are
+          them and when. Display names, usernames and Group Tape titles are
           checked against a list of words that are not allowed; this check looks
           only at that text.
         </P>
@@ -323,9 +349,7 @@ export const privacySections: readonly LegalSection[] = [
         <P>
           {site.name} keeps a record of the notifications it shows you inside
           the app, for example that somebody invited you to a Tape, accepted
-          your request, added a recording to a Collaborative Tape, or that the
-          deadline to choose which Collaborative Tape you keep after Premium
-          ends is near. Each notification
+          your request, or added a recording to a Group Tape. Each notification
           stores the name and username of the person it is about and the title
           of the Tape it concerns, as they were at the time, so the notification
           reads correctly even when you are offline.
@@ -375,15 +399,13 @@ export const privacySections: readonly LegalSection[] = [
         <P>
           {site.name} Cloud records whether your account uses {site.name} Free
           or Premium. If Premium has ended, it records when your paid access
-          ended and the deadline described under{" "}
-          <A href="/privacy#videflo-cloud">When Premium ends</A>, which
-          Collaborative Tape you chose to keep (or that {site.name} chose for
-          you), and which reminders it has sent you about that deadline. It
-          also records that your account has used its one free Collaborative
-          Tape. That record holds no recording, title or other content. It is
-          kept while your account exists, even if that Tape is later deleted,
-          so that the free Collaborative Tape is given only once, and it is
-          deleted with your account.
+          ended. Records from an earlier version of {site.name} Free may remain
+          on your account until it is deleted: which Group Tape you chose to
+          keep after Premium ended (or that {site.name} chose for you), any
+          reminders sent about the deadline that version set for that choice,
+          and that your account had used its one free Group Tape. These records
+          hold no recording, title or other content, no longer affect what you
+          can store, watch or share, and are deleted with your account.
         </P>
 
         <H3>Device and technical information</H3>
@@ -412,6 +434,12 @@ export const privacySections: readonly LegalSection[] = [
           pages you request, in order to serve the site and keep it secure. This
           website uses no analytics service, no advertising trackers, and sets
           no tracking cookies.
+        </P>
+        <P>
+          When you open a link to a Tape shared with you, the page that shows
+          the Tape keeps no log of its own. Our hosting provider’s request logs
+          record the address of the page, which contains the link, for a short
+          time.
         </P>
       </>
     ),
@@ -477,9 +505,10 @@ export const privacySections: readonly LegalSection[] = [
             to you, including on a new phone, and let you download them again;
           </LI>
           <LI>
-            operate Shared Tapes: deliver invitations, show members the Tape and
+            operate Group Tapes: deliver invitations, show members the Tape and
             its recordings, and attribute recordings to the people who made
-            them;
+            them; and, while a Tape’s owner keeps its share link on, show the
+            Tape to anyone who opens that link;
           </LI>
           <LI>
             confirm whether you use {site.name} Free or Premium, apply the{" "}
@@ -487,17 +516,14 @@ export const privacySections: readonly LegalSection[] = [
             that allowance is nearly or fully used;
           </LI>
           <LI>
-            when Premium ends, keep the Collaborative Tape you choose, or the
-            one {site.name} chooses for you, remind you 7 days and 1 day before
-            your deadline, and then stop making your other Tapes available from{" "}
-            {site.name} Cloud, as described under{" "}
+            when Premium ends, move your account to {site.name} Free and keep
+            everything you have stored, as described under{" "}
             <A href="/privacy#videflo-cloud">When Premium ends</A>;
           </LI>
           <LI>
             send you service messages about your account, in the app and, if
             you allow notifications, as push notifications, for example when
-            Premium is scheduled to end or has ended, and before Tapes in{" "}
-            {site.name} Cloud stop being available. We may also send them by
+            Premium is scheduled to end or has ended. We may also send them by
             email to the address associated with your account. These are not
             marketing;
           </LI>
@@ -586,30 +612,37 @@ export const privacySections: readonly LegalSection[] = [
             followers, and no way to search by real name or email address.
           </LI>
           <LI>
-            <strong className="text-ink">A Shared Tape</strong> (its title,
+            <strong className="text-ink">A Group Tape</strong> (its title,
             cover, every recording in it, and who added each recording) can be
             seen and watched by the Tape’s owner and every member who has
-            accepted an invitation. Recordings you add to somebody else’s Shared
+            accepted an invitation. Recordings you add to somebody else’s Group
             Tape become part of that Tape. Members can download and export the
             recordings they made, and the whole Tape only if the owner allows
             it. That permission is not copy protection: anyone who can watch a
             recording could capture it by other means, so share Tapes only with
-            people you trust. If the owner deletes a Collaborative Tape, its
-            members can no longer see it. If the owner recovers it from Recently
-            Deleted, the members who had joined it can see it again. A recording
-            a member deletes from a Collaborative Tape can be recovered by the
-            Tape’s owner for 30 days, and the member is told this when they
-            delete it. A member does not need Premium. Recordings any member
-            adds count against the Tape owner’s {site.name} Cloud storage, not
-            the member’s. If the owner’s Premium ends, members can keep watching
-            the Tape until the owner’s deadline described under{" "}
-            <A href="/privacy#videflo-cloud">When Premium ends</A>. After it, a
-            Collaborative Tape the owner did not keep is no longer available to
-            them.
+            people you trust. If the owner deletes a Group Tape, its members can
+            no longer see it. If the owner recovers it from Recently Deleted,
+            the members who had joined it can see it again. A recording a member
+            deletes from a Group Tape can be recovered by the Tape’s owner for
+            30 days, and the member is told this when they delete it. A member
+            does not need Premium. A Group Tape’s storage follows its owner’s
+            plan: recordings any member adds count against the Tape owner’s{" "}
+            {site.name} Cloud allowance, not the member’s. Members keep their
+            access for as long as they are members, including if the owner’s
+            Premium ends.
+          </LI>
+          <LI>
+            <strong className="text-ink">A Tape shared with a link</strong> (its
+            title, date and recordings) can be watched in a web browser by
+            anyone who has the link, without a {site.name} account, until the
+            owner turns the link off. A link can be passed on, so share it only
+            with people you trust. The page does not show who owns the Tape or
+            who added each recording, and it does not let anyone download or
+            change the Tape.
           </LI>
           <LI>
             <strong className="text-ink">A personal Tape</strong> is visible to
-            nobody but you.
+            nobody but you, unless you share it with a link.
           </LI>
           <LI>
             A Friends &amp; Family connection on its own gives nobody access to
@@ -743,11 +776,12 @@ export const privacySections: readonly LegalSection[] = [
     content: (
       <>
         <P>
-          With Premium, your personal Tapes are backed up to {site.name} Cloud,
-          and for them {site.name} Cloud is a copy, never a replacement. A
-          recording is written to your device first, and the
+          On {site.name} Free and Premium, your Tapes are backed up to{" "}
+          {site.name} Cloud automatically, up to your storage allowance, and for
+          your personal Tapes {site.name} Cloud is a copy, never a replacement.
+          A recording is written to your device first, and the
           original file there is never modified by a backup, a download, or
-          playback. Recordings in a Shared Tape are the exception: once their
+          playback. Recordings in a Group Tape are the exception: once their
           upload is confirmed, the copy in {site.name} Cloud is the one{" "}
           {site.name} keeps, and the copy on your device is removed, as
           described in{" "}
@@ -792,36 +826,16 @@ export const privacySections: readonly LegalSection[] = [
             {site.name}, and nothing on your device is deleted.
           </p>
           <p className="mt-3">
-            You keep one Collaborative Tape, up to 1 GB including its cover, as
-            your free Collaborative Tape. Your other Tapes in {site.name} Cloud,
-            personal and Collaborative, stay available to play, download and
-            export for 30 days from the end of your paid access. During those 30
-            days, new uploads and new invitations to your Tapes are paused. We
-            remind you 7 days and 1 day before that deadline and show you the
-            exact date and time.
+            Nothing is locked or deleted because Premium ended. Your Tapes in{" "}
+            {site.name} Cloud, personal and Group, stay available to play,
+            download and export, and members of your Group Tapes keep their
+            access.
           </p>
           <p className="mt-3">
-            If you don’t choose by the deadline, {site.name} keeps your most
-            recently updated Collaborative Tape that fits within 1 GB. If none
-            fits, none is kept.
-          </p>
-          <p className="mt-3">
-            After the deadline, the Tapes you did not keep are no longer
-            available from {site.name} Cloud, and their copies there may be
-            permanently deleted. {site.name} does not yet delete them
-            automatically, and we will tell you before we begin. When it does,
-            they will not go to Recently Deleted. Subscribing to Premium again
-            before the deadline keeps everything.
-          </p>
-          <p className="mt-3">
-            Members of your Collaborative Tapes can keep watching them until the
-            deadline. After it, a Tape you did not keep is no longer available
-            to them.
-          </p>
-          <p className="mt-3">
-            If your Premium had already ended before {site.name} Free became
-            available on iPhone and Android, your 30 days began on the day it
-            became available. See the{" "}
+            If you have more stored than the 5 GB {site.name} Free includes,{" "}
+            {site.name} keeps everything already stored and pauses new uploads
+            until you free up space or get more storage. Recordings that have
+            not been uploaded stay on your device in the meantime. See the{" "}
             <A href="/terms#videflo-cloud">Terms of Service</A>.
           </p>
         </Callout>
@@ -837,22 +851,18 @@ export const privacySections: readonly LegalSection[] = [
           <LI>
             <strong className="text-ink">Recordings and Tapes</strong> in{" "}
             {site.name} Cloud are kept while your account exists, until you
-            delete them, within your plan: with {site.name} Free, that is your
-            one Collaborative Tape. If Premium ends, the Tapes you do not keep
-            are kept for 30 days from the end of your paid access. After that
-            they are no longer available and may be permanently deleted;{" "}
-            {site.name} does not yet do this automatically, and we will tell you
-            before we begin. Deleting a Tape removes it from your library
-            when you delete it, and from every member’s view of a Collaborative
-            Tape. What happens to its copies in {site.name} Cloud is described
-            under Recently Deleted, below. When the owner deletes a Collaborative Tape with Delete for
+            delete them. They are not deleted because Premium ends. Deleting a
+            Tape removes it from your library
+            when you delete it, and from every member’s view of a Group Tape.
+            What happens to its copies in {site.name} Cloud is described
+            under Recently Deleted, below. When the owner deletes a Group Tape with Delete for
             Everyone, it disappears for every member at once, including
             recordings other members added. Copies on members’ devices inside{" "}
             {site.name} are removed the next time each device connects to{" "}
             {site.name} Cloud; on a device that is offline, or that has the Tape
             open or is recording, this happens as soon as it safely can. Videos
             already saved to Apple Photos, or to an Android phone’s gallery, are
-            not affected. On a Collaborative Tape, the owner can delete any
+            not affected. On a Group Tape, the owner can delete any
             single recording, and a member can delete a recording they added,
             for everyone. On a personal Tape, deleting a single recording
             removes it from your device and from the Tape everywhere. In both
@@ -889,15 +899,16 @@ export const privacySections: readonly LegalSection[] = [
               or later, you can see these items in Settings → Recently Deleted,
               recover them, or delete them permanently with Delete Now. Only the owner of a Tape
             can see and recover its deleted Tape or recordings there. That
-            includes a recording a member deleted from the owner’s Collaborative
-            Tape: it is kept for the owner for 30 days in the same way, and the
+            includes a recording a member deleted from the owner’s Group Tape:
+            it is kept for the owner for 30 days in the same way, and the
             member who deleted it cannot recover it. So that a Tape can be
             restored as it was, {site.name} Cloud also keeps its details for
             those 30 days: its title and cover, the names, order and captions of
             its recordings, and who its members and invited people were (their
             account identifiers, not their Profiles). These details are visible
             to nobody but the owner, in Recently Deleted. Items in Recently
-            Deleted do not count toward your storage allowance. A recording that
+            Deleted count toward your storage allowance until they are
+            permanently deleted. A recording that
             was never backed up is kept only on the device where you deleted it,
             as described under{" "}
             <A href="/privacy#information-we-process">
@@ -906,21 +917,16 @@ export const privacySections: readonly LegalSection[] = [
             .
             </span>
             <span className="mt-3 block">
-              You can recover an item from {site.name} Cloud if it fits your
-            plan’s storage. If recovering it would take you over your allowance,
-            it is not recovered. Each item’s 30 days keep running whatever your
-            plan, and recovering an item does not change any deadline described
-            under <A href="/privacy#videflo-cloud">When Premium ends</A>. On{" "}
-            {site.name} Free, after that deadline, items from Tapes you did not
-            keep can no longer be recovered.
+              Items in Recently Deleted already count toward your allowance, so
+            recovering one does not use more storage. Each item’s 30 days keep
+            running whatever your plan.
             </span>
             <span className="mt-3 block">
               After its 30 days, or as soon as you choose Delete Now, a Tape or
             recording and these details are permanently deleted from{" "}
             {site.name} Cloud. Recently Deleted does not apply when you delete
-            your account or when we delete information because you asked us to,
-            and it will not apply if {site.name} begins deleting the Tapes you
-            did not keep after Premium ended. In those cases there is no recovery period,
+            your account or when we delete information because you asked us to.
+            In those cases there is no recovery period,
             and content is permanently deleted as described below.
             </span>
           </LI>
@@ -972,8 +978,12 @@ export const privacySections: readonly LegalSection[] = [
           <LI>
             <strong className="text-ink">Subscription and plan records</strong>{" "}
             are kept while your account exists, so that your plan, access and
-            allowance can be confirmed and the free Collaborative Tape is given
-            only once.
+            allowance can be confirmed. Records from an earlier version of{" "}
+            {site.name} Free, described under{" "}
+            <A href="/privacy#information-we-process">
+              Information {site.name} processes
+            </A>
+            , are kept until your account is deleted.
           </LI>
           <LI>
             <strong className="text-ink">Support emails</strong> are kept for as
@@ -1019,7 +1029,7 @@ export const privacySections: readonly LegalSection[] = [
           </LI>
           <LI>
             every Tape you own is deleted from {site.name} Cloud, together with
-            all of its recordings, including every Shared Tape you own and the
+            all of its recordings, including every Group Tape you own and the
             recordings other people contributed to it. This takes effect
             immediately, with no recovery period, and their files are then
             removed from our storage as described under How long information is
@@ -1030,7 +1040,7 @@ export const privacySections: readonly LegalSection[] = [
             Recordings from those Tapes already stored on members’ iPhones are preserved when their devices synchronize. Members can save them to Photos, keep them as personal Tapes, or delete them. Recordings that were kept only in {site.name} Cloud cannot be recovered;
           </LI>
           <LI>
-            recordings you added to somebody else’s Shared Tape stay in that
+            recordings you added to somebody else’s Group Tape stay in that
             Tape, because they are part of that person’s memory, but they are no
             longer attributed to you;
           </LI>
@@ -1114,8 +1124,8 @@ export const privacySections: readonly LegalSection[] = [
             <strong className="text-ink">Sharing.</strong> Choose whom to
             invite, cancel an invitation, remove a member from a Tape you own,
             choose whether each member may download and export the whole Tape,
-            stop a Tape you own from accepting new recordings, or leave a Tape
-            somebody else shared with you.
+            stop a Tape you own from accepting new recordings, turn a Tape’s
+            share link on or off, or leave a Tape somebody else shared with you.
           </LI>
           <LI>
             <strong className="text-ink">Profile.</strong> Change your display
@@ -1138,12 +1148,10 @@ export const privacySections: readonly LegalSection[] = [
           </LI>
           <LI>
             <strong className="text-ink">Your plan.</strong> Use {site.name}{" "}
-            Free, or subscribe to Premium. Change your storage or billing period
-            in the app, and view, change or cancel Premium in your Apple Account
+            Free, or subscribe to Premium. Change your billing period in the
+            app, and view, change or cancel Premium in your Apple Account
             settings, or on Android in the Google Play Store under Payments
-            &amp; subscriptions; see the <A href="/support">Support</A> page. If
-            Premium ends, choose in the app which Collaborative Tape to keep
-            before your deadline.
+            &amp; subscriptions; see the <A href="/support">Support</A> page.
           </LI>
           <LI>
             <strong className="text-ink">Sign out and delete.</strong> Sign out
@@ -1201,9 +1209,12 @@ export const privacySections: readonly LegalSection[] = [
           Information travelling between the app and {site.name} Cloud is
           encrypted in transit. Access to {site.name} Cloud is enforced on the
           server for every request, so that your personal Tapes are reachable
-          only by your account and a Shared Tape only by its members. Recordings
-          stream from {site.name} Cloud through links that are issued to your
-          account and expire after two minutes. We hold no password for you,
+          only by your account and a Group Tape only by its members, and a Tape
+          you share with a link also by anyone who has that link. Recordings
+          stream from {site.name} Cloud through short-lived links: in the app
+          they are issued to your account and expire after two minutes, and on
+          a shared Tape’s web page they are issued for that link only and stop
+          working when the owner turns the link off. We hold no password for you,
           and we never see your payment details.
         </P>
         <P>
