@@ -771,21 +771,18 @@ export const privacySections: readonly LegalSection[] = [
           </LI>
           <LI>
             <strong className="text-ink">Your allowance.</strong>{" "}
-            {site.name} Free includes up to 1 GB of {site.name} Cloud for your
-            one Collaborative Tape, including its cover. Premium includes{" "}
-            {subscription.includedStorageLabel} of {site.name} Cloud, and larger
-            capacities are available. The owner of a Collaborative Tape pays for
-            that Tape’s storage, including recordings members add, whether those
-            members use Free or Premium. Tapes and recordings waiting in
-            Recently Deleted do not count toward your allowance. If your account
-            goes over its allowance, for
-            example after moving to a smaller capacity, {site.name} keeps
-            everything already stored and stops accepting new uploads until you
-            are back within it. You have {subscription.overAllowanceGraceDays}{" "}
-            days to free up space or choose a larger capacity; {site.name} does
-            not delete your content automatically because you are over your
-            allowance. What happens when Premium ends is different, and is
-            described below.
+            {site.name} Free includes 5 GB of {site.name} Cloud storage in
+            total, shared by all your Tapes, including their covers. Premium
+            includes {subscription.includedStorageLabel} of {site.name} Cloud
+            storage in total. The owner of a Group Tape pays for that Tape’s
+            storage, including recordings members add, whether those members
+            use Free or Premium. Tapes and recordings waiting in Recently
+            Deleted count toward your allowance until they are permanently
+            deleted. If your account goes over its allowance, {site.name} keeps
+            everything already stored and pauses new uploads until you free up
+            space or get more storage; {site.name} does not delete your content
+            automatically because you are over your allowance. What happens
+            when Premium ends is described below.
           </LI>
         </UL>
         <Callout title="When Premium ends">

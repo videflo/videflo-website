@@ -350,7 +350,7 @@ export const legal = {
    * Dates shown on the legal pages. Update whenever the documents change.
    * `display` is what visitors read; `iso` feeds <time dateTime>.
    */
-  privacy: { display: "December 12, 2026", iso: "2026-12-12" },
+  privacy: { display: "December 16, 2026", iso: "2026-12-16" },
   terms: { display: "December 12, 2026", iso: "2026-12-12" },
 } as const;
 
